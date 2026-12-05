@@ -1,0 +1,20 @@
+{
+  "$id": "organization",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["kind", "id", "layer", "name", "org_kind", "illustrative"],
+  "properties": {
+    "kind": { "const": "organization" },
+    "id": { "allOf": [{ "$ref": "common#/$defs/slug" }, { "pattern": "^org-" }] },
+    "layer": { "$ref": "common#/$defs/layer" },
+    "name": { "type": "string", "minLength": 2 },
+    "short_name": { "type": "string" },
+    "org_kind": { "enum": ["company", "subsidiary", "trust", "partner", "grantee", "funder", "group", "employer", "government", "publisher"] },
+    "parent_id": { "$ref": "common#/$defs/slug" },
+    "city": { "type": "string" },
+    "state": { "type": "string" },
+    "url": { "type": "string", "format": "uri" },
+    "description": { "type": "string" },
+    "illustrative": { "type": "boolean" }
+  }
+}

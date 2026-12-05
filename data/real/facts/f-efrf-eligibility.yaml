@@ -1,0 +1,10 @@
+kind: fact
+id: f-efrf-eligibility
+layer: real
+subject_id: cm-economic-futures-research-fund
+field: eligibility
+value: institutions
+display: Universities and degree-granting institutions, independent research and policy institutes, and nonprofits experienced in field experiments at scale; not individuals
+as_of: '2026-07-22'
+citation_id: cit-efrf-eligibility
+change_reason: new

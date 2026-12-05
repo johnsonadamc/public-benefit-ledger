@@ -1,0 +1,12 @@
+kind: disclosure
+id: dq-pbf-milestones
+layer: real
+subject_id: cm-public-benefit-fund
+question: Valuation milestones that may add to the Fund’s stake
+created_by_citation_id: cit-pbf-blog-coming-months
+status: resolved
+resolved_by_fact_id: f-pbf-escalator-trigger
+checked_sources:
+- src-anthropic-public-benefit-fund
+- src-sec-prospectus-424b4
+last_checked: '2026-12-05'

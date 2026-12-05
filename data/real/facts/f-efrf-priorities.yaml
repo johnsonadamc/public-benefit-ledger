@@ -1,0 +1,11 @@
+kind: fact
+id: f-efrf-priorities
+layer: real
+subject_id: cm-economic-futures-research-fund
+field: research_priorities
+value: 5
+unit: areas
+display: 'Five areas: AI’s impact on workers at the firm level; navigating AI-driven transitions; income support for AI-driven displacement; worker stakes in AI-driven growth; evidence on public investments'
+as_of: '2026-07-22'
+citation_id: cit-efrf-priorities
+change_reason: new

@@ -1,0 +1,11 @@
+kind: fact
+id: f-pbf-possible-uses
+layer: real
+subject_id: cm-public-benefit-fund
+field: possible_uses
+value: donations_or_direct_distributions
+display: 'Possible uses named: large donations to traditional nonprofits, or direct distributions to specific populations'
+condition: Stated as possibilities ("might explore"), not commitments
+as_of: '2026-10-18'
+citation_id: cit-pbf-blog-uses
+change_reason: new

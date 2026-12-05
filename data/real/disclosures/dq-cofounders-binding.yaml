@@ -1,0 +1,9 @@
+kind: disclosure
+id: dq-cofounders-binding
+layer: real
+subject_id: cm-cofounder-pledges
+question: Whether the pledges are legally binding
+status: pending_check
+checked_sources:
+- src-anthropic-public-benefit-fund
+last_checked: '2026-12-05'

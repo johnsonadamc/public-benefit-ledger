@@ -1,0 +1,11 @@
+kind: commitment
+id: cm-public-benefit-fund
+layer: real
+title: Anthropic Public Benefit Fund
+order: 1
+summary: Anthropic committed a share of its equity to a wholly owned LLC for public benefit purposes, with a framework for further contributions as the share price rises.
+committer_id: org-anthropic
+manager_id: org-public-benefit-fund
+type: equity
+phase: 1
+headline_field: equity

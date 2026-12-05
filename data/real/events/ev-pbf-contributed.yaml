@@ -1,0 +1,10 @@
+kind: event
+id: ev-pbf-contributed
+layer: real
+subject_id: cm-public-benefit-fund
+event_type: transferred
+date: '2026-11-18'
+date_qualifier: on_or_before
+actor_id: org-anthropic
+citation_id: cit-pro-pbf-contributed
+summary: 846,840,960 Class N shares stated as contributed to the Fund. The prospectus is dated November 18, 2026; it does not give a separate contribution date.

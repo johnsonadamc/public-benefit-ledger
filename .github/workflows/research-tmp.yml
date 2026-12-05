@@ -1,0 +1,20 @@
+name: research (temporary)
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['.github/workflows/research-tmp.yml']
+permissions:
+  contents: read
+jobs:
+  sec:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pyyaml pypdf
+      - name: Quotes and context from the prospectus
+        env:
+          SOURCE_USER_AGENT: 'PublicBenefitLedger research (github.com/johnsonadamc/public-benefit-ledger) ledger-bot@users.noreply.github.com'
+        run: |
+          python3 scripts/verify_quotes.py --only src-sec-prospectus-424b4,src-sec-fwp-pricing \
+            --context "Public Benefit Fund" --context "Jack Clark" --context "Donation Matching" \
+            --context "pledged" --context "Class N common stock held by" --context-chars 900 || true

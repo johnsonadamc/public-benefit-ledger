@@ -1,0 +1,10 @@
+kind: disclosure
+id: dq-cc-hosts
+layer: real
+subject_id: cm-claude-corps
+question: Full list of host organizations
+detail: The announcement names examples, not the full list.
+status: open
+checked_sources:
+- src-anthropic-claude-corps
+last_checked: '2026-12-05'

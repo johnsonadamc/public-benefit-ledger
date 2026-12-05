@@ -1,0 +1,11 @@
+kind: fact
+id: f-cc-salary
+layer: real
+subject_id: cm-claude-corps
+field: fellow_salary
+value: 85000
+unit: USD_per_year
+display: $85,000 a year plus benefits
+as_of: '2026-06-11'
+citation_id: cit-cc-salary
+change_reason: new

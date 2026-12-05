@@ -1,0 +1,13 @@
+kind: commitment
+id: cm-economic-futures-research-fund
+layer: real
+title: Economic Futures Research Fund
+order: 2
+summary: A fund for external research on interventions to prepare society for the economic effects of AI.
+committer_id: org-anthropic
+type: cash
+phase: 1
+headline_field: amount
+links:
+- label: Request for proposals and application form
+  url: https://docs.google.com/forms/d/e/1FAIpQLSfQySlKGRi_xqRRz2ZGy-1aC5eUf-fK-j0iJun2m6Fu5pqSOg/viewform

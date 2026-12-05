@@ -1,0 +1,97 @@
+{
+  "$id": "commitment",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "kind",
+    "id",
+    "layer",
+    "title",
+    "summary",
+    "committer_id",
+    "type",
+    "phase"
+  ],
+  "properties": {
+    "kind": {
+      "const": "commitment"
+    },
+    "id": {
+      "allOf": [
+        {
+          "$ref": "common#/$defs/slug"
+        },
+        {
+          "pattern": "^cm-"
+        }
+      ]
+    },
+    "layer": {
+      "$ref": "common#/$defs/layer"
+    },
+    "title": {
+      "type": "string"
+    },
+    "summary": {
+      "type": "string",
+      "description": "Neutral one-sentence description. No judgment words."
+    },
+    "committer_id": {
+      "$ref": "common#/$defs/slug"
+    },
+    "manager_id": {
+      "$ref": "common#/$defs/slug"
+    },
+    "type": {
+      "enum": [
+        "equity",
+        "cash",
+        "program",
+        "governance",
+        "disclosure",
+        "safety"
+      ]
+    },
+    "phase": {
+      "enum": [
+        1,
+        2,
+        3
+      ]
+    },
+    "related_pledge": {
+      "type": "boolean",
+      "description": "Personal pledges shown beside, but never added to, company commitments."
+    },
+    "parent_commitment_id": {
+      "$ref": "common#/$defs/slug"
+    },
+    "headline_field": {
+      "type": "string",
+      "description": "Which fact field to show in the overview's 'what was committed' column."
+    },
+    "order": {
+      "type": "integer"
+    },
+    "links": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "label",
+          "url"
+        ],
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          }
+        }
+      }
+    }
+  }
+}

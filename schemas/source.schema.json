@@ -1,0 +1,25 @@
+{
+  "$id": "source",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["kind", "id", "layer", "title", "publisher", "doc_type", "published_date", "primary", "illustrative"],
+  "properties": {
+    "kind": { "const": "source" },
+    "id": { "allOf": [{ "$ref": "common#/$defs/slug" }, { "pattern": "^src-" }] },
+    "layer": { "$ref": "common#/$defs/layer" },
+    "title": { "type": "string" },
+    "publisher": { "type": "string" },
+    "publisher_is_committer": { "type": "boolean", "description": "True when the publisher is the organization whose commitments are tracked (needed for AI-effect tags on the real layer)." },
+    "url": { "type": "string", "format": "uri" },
+    "archive_url": { "type": "string", "format": "uri" },
+    "doc_type": { "enum": ["announcement", "sec_filing", "report", "job_posting", "statistical_release", "research_paper", "demo_document"] },
+    "format": { "enum": ["html", "pdf"] },
+    "published_date": { "$ref": "common#/$defs/date" },
+    "modified_date": { "$ref": "common#/$defs/date" },
+    "retrieved_at": { "$ref": "common#/$defs/date" },
+    "content_hash": { "type": "string" },
+    "primary": { "type": "boolean" },
+    "illustrative": { "type": "boolean" },
+    "note": { "type": "string" }
+  }
+}

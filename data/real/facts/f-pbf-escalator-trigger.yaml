@@ -1,0 +1,10 @@
+kind: fact
+id: f-pbf-escalator-trigger
+layer: real
+subject_id: cm-public-benefit-fund
+field: escalator_trigger
+value: share_price_up_50pct_from_prior_milestone
+display: Each time the share price rises 50% above the prior milestone, starting from the IPO price
+as_of: '2026-11-18'
+citation_id: cit-pro-pbf-trigger
+change_reason: new

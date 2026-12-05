@@ -1,0 +1,11 @@
+kind: fact
+id: f-cc-cohort-1
+layer: real
+subject_id: cm-claude-corps
+field: cohort_1
+value: 100
+unit: fellows
+display: 'First cohort: 100 fellows, starting October 2026'
+as_of: '2026-06-11'
+citation_id: cit-cc-cohort1
+change_reason: new

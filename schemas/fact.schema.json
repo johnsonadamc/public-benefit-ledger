@@ -1,0 +1,26 @@
+{
+  "$id": "fact",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["kind", "id", "layer", "subject_id", "field", "value", "display", "as_of", "citation_id", "change_reason"],
+  "properties": {
+    "kind": { "const": "fact" },
+    "id": { "allOf": [{ "$ref": "common#/$defs/slug" }, { "pattern": "^f-" }] },
+    "layer": { "$ref": "common#/$defs/layer" },
+    "subject_id": { "$ref": "common#/$defs/slug" },
+    "field": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+    "value": { "type": ["string", "number", "boolean", "null"] },
+    "unit": { "type": "string" },
+    "display": { "type": "string", "description": "Plain-language rendering of the value, e.g. '$200 million'." },
+    "condition": { "type": "string" },
+    "as_of": { "$ref": "common#/$defs/date" },
+    "citation_id": { "$ref": "common#/$defs/slug" },
+    "supersedes_fact_id": { "$ref": "common#/$defs/slug" },
+    "change_reason": { "enum": ["new", "update", "correction", "retraction"] },
+    "reason_note": { "type": "string" }
+  },
+  "allOf": [
+    { "if": { "properties": { "change_reason": { "const": "retraction" } } }, "then": { "properties": { "value": { "type": "null" } }, "required": ["supersedes_fact_id"] } },
+    { "if": { "properties": { "change_reason": { "enum": ["update", "correction"] } } }, "then": { "required": ["supersedes_fact_id"] } }
+  ]
+}

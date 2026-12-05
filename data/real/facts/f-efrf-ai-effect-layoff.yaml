@@ -1,0 +1,10 @@
+kind: fact
+id: f-efrf-ai-effect-layoff
+layer: real
+subject_id: cm-economic-futures-research-fund
+field: ai_effect
+value: layoff
+display: Layoffs
+as_of: '2026-07-22'
+citation_id: cit-efrf-displacement
+change_reason: new

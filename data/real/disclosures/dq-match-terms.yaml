@@ -1,0 +1,9 @@
+kind: disclosure
+id: dq-match-terms
+layer: real
+subject_id: cm-employee-equity-match
+question: Match ratio and limits
+status: pending_check
+checked_sources:
+- src-anthropic-public-benefit-fund
+last_checked: '2026-12-05'

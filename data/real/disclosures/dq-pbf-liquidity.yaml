@@ -1,0 +1,10 @@
+kind: disclosure
+id: dq-pbf-liquidity
+layer: real
+subject_id: cm-public-benefit-fund
+question: When and how the Fund may sell or transfer its shares
+detail: Any schedule, lock-up or method for turning the Fund’s shares into money for giving.
+status: pending_check
+checked_sources:
+- src-anthropic-public-benefit-fund
+last_checked: '2026-12-05'

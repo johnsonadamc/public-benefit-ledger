@@ -1,0 +1,9 @@
+kind: disclosure
+id: dq-cc-targets
+layer: real
+subject_id: cm-claude-corps
+question: Outcome targets for host organizations and fellows
+status: open
+checked_sources:
+- src-anthropic-claude-corps
+last_checked: '2026-12-05'

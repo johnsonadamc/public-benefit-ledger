@@ -1,0 +1,10 @@
+kind: event
+id: ev-pbf-announced
+layer: real
+subject_id: cm-public-benefit-fund
+event_type: announced
+date: '2026-10-18'
+date_qualifier: 'on'
+actor_id: org-anthropic
+citation_id: cit-pbf-blog-announce
+summary: Anthropic announces the Public Benefit Fund.

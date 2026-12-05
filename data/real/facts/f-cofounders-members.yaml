@@ -1,0 +1,11 @@
+kind: fact
+id: f-cofounders-members
+layer: real
+subject_id: org-anthropic-cofounders
+field: members
+value: 7
+unit: people
+display: Dario Amodei, Daniela Amodei, Tom Brown, Jack Clark, Jared Kaplan, Sam McCandlish and Christopher Olah
+as_of: '2026-11-18'
+citation_id: cit-pro-cofounder-names
+change_reason: new

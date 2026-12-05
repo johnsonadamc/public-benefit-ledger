@@ -1,0 +1,11 @@
+kind: fact
+id: f-cc-fellows
+layer: real
+subject_id: cm-claude-corps
+field: fellows
+value: 1000
+unit: fellows
+display: 1,000 fellows
+as_of: '2026-06-11'
+citation_id: cit-cc-fellows
+change_reason: new

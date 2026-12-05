@@ -1,0 +1,8 @@
+kind: organization
+id: org-codepath
+layer: real
+name: CodePath
+org_kind: partner
+url: https://www.codepath.org
+illustrative: false
+description: Nonprofit computer science education provider; employer of record for Claude Corps fellows.

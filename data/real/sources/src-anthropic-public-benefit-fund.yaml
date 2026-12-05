@@ -1,0 +1,14 @@
+kind: source
+id: src-anthropic-public-benefit-fund
+layer: real
+title: Investing in the public benefit
+publisher: Anthropic
+publisher_is_committer: true
+url: https://www.anthropic.com/news/public-benefit-fund
+doc_type: announcement
+format: html
+published_date: '2026-10-18'
+modified_date: '2026-11-16'
+retrieved_at: '2026-12-05'
+primary: true
+illustrative: false

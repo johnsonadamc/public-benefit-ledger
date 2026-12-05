@@ -1,0 +1,11 @@
+kind: fact
+id: f-anthropic-ipo-price
+layer: real
+subject_id: org-anthropic
+field: ipo_price
+value: 83
+unit: USD_per_share
+display: $83.00 per share
+as_of: '2026-11-18'
+citation_id: cit-fwp-ipo-price
+change_reason: new

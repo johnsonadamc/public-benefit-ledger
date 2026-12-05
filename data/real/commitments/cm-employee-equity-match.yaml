@@ -1,0 +1,10 @@
+kind: commitment
+id: cm-employee-equity-match
+layer: real
+title: Employee equity donation match
+order: 4
+summary: Anthropic matches equity that employees pledge to donate. The announcement gives no amount or match ratio.
+committer_id: org-anthropic
+type: equity
+phase: 1
+headline_field: amount

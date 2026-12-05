@@ -1,0 +1,10 @@
+kind: event
+id: ev-efrf-agenda
+layer: real
+subject_id: cm-economic-futures-research-fund
+event_type: announced
+date: '2026-07-22'
+date_qualifier: 'on'
+actor_id: org-anthropic
+citation_id: cit-efrf-200m
+summary: Anthropic publishes the research agenda and request for proposals for the $200 million fund.

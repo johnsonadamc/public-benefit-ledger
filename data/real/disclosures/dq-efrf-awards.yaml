@@ -1,0 +1,9 @@
+kind: disclosure
+id: dq-efrf-awards
+layer: real
+subject_id: cm-economic-futures-research-fund
+question: 'Grants awarded: recipients, amounts and dates'
+status: open
+checked_sources:
+- src-anthropic-efrf-agenda
+last_checked: '2026-12-05'

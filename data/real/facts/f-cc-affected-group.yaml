@@ -1,0 +1,10 @@
+kind: fact
+id: f-cc-affected-group
+layer: real
+subject_id: cm-claude-corps
+field: affected_group
+value: early_career_people
+display: People early in their careers, and the nonprofits that host them
+as_of: '2026-06-11'
+citation_id: cit-cc-early-career
+change_reason: new

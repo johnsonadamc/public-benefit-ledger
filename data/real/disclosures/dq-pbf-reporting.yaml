@@ -1,0 +1,10 @@
+kind: disclosure
+id: dq-pbf-reporting
+layer: real
+subject_id: cm-public-benefit-fund
+question: Reporting on the Fund’s activity
+detail: Whether the Fund will publish its own reports, and how often.
+status: open
+checked_sources:
+- src-anthropic-public-benefit-fund
+last_checked: '2026-12-05'

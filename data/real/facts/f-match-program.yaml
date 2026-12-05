@@ -1,0 +1,10 @@
+kind: fact
+id: f-match-program
+layer: real
+subject_id: cm-employee-equity-match
+field: program
+value: equity_donation_match
+display: Employees pledge equity; Anthropic matches it
+as_of: '2026-10-18'
+citation_id: cit-pbf-blog-match
+change_reason: new

@@ -1,0 +1,9 @@
+kind: disclosure
+id: dq-efrf-timeline
+layer: real
+subject_id: cm-economic-futures-research-fund
+question: Application deadlines and decision timeline
+status: open
+checked_sources:
+- src-anthropic-efrf-agenda
+last_checked: '2026-12-05'

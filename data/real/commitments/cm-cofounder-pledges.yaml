@@ -1,0 +1,11 @@
+kind: commitment
+id: cm-cofounder-pledges
+layer: real
+title: Co-founders’ equity pledges
+order: 5
+related_pledge: true
+summary: Personal pledges by Anthropic’s co-founders to give most of their equity to philanthropy. Shown beside the company’s commitments, never added to them.
+committer_id: org-anthropic-cofounders
+type: equity
+phase: 1
+headline_field: pledge

@@ -1,0 +1,10 @@
+kind: fact
+id: f-cc-evaluator
+layer: real
+subject_id: cm-claude-corps
+field: evaluator
+value: org-social-finance
+display: Social Finance leads measurement and evaluation
+as_of: '2026-06-11'
+citation_id: cit-cc-socialfinance
+change_reason: new

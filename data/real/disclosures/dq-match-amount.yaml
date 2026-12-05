@@ -1,0 +1,9 @@
+kind: disclosure
+id: dq-match-amount
+layer: real
+subject_id: cm-employee-equity-match
+question: Shares pledged and matched to date
+status: pending_check
+checked_sources:
+- src-anthropic-public-benefit-fund
+last_checked: '2026-12-05'

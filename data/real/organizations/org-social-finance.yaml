@@ -1,0 +1,8 @@
+kind: organization
+id: org-social-finance
+layer: real
+name: Social Finance
+org_kind: partner
+url: https://socialfinance.org
+illustrative: false
+description: Nonprofit and registered investment advisor; leads measurement and evaluation for Claude Corps.

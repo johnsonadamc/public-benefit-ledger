@@ -1,0 +1,10 @@
+kind: disclosure
+id: dq-efrf-findings
+layer: real
+subject_id: cm-economic-futures-research-fund
+question: Where milestone findings from grantees will be published
+created_by_citation_id: cit-efrf-milestones
+status: open
+checked_sources:
+- src-anthropic-efrf-agenda
+last_checked: '2026-12-05'

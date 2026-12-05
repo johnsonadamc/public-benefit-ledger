@@ -1,0 +1,10 @@
+kind: fact
+id: f-cc-eligibility
+layer: real
+subject_id: cm-claude-corps
+field: eligibility
+value: early_career
+display: Over 18, with under two years of full-time work experience; US work authorization required
+as_of: '2026-06-11'
+citation_id: cit-cc-eligibility
+change_reason: new

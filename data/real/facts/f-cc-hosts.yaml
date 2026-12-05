@@ -1,0 +1,12 @@
+kind: fact
+id: f-cc-hosts
+layer: real
+subject_id: cm-claude-corps
+field: host_organizations
+value: 400
+unit: organizations
+display: At least 400 host nonprofits over the next 12 months
+condition: At least
+as_of: '2026-06-11'
+citation_id: cit-cc-hosts
+change_reason: new

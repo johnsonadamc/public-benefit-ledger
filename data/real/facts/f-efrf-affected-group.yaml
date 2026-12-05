@@ -1,0 +1,10 @@
+kind: fact
+id: f-efrf-affected-group
+layer: real
+subject_id: cm-economic-futures-research-fund
+field: affected_group
+value: workers_firms_governments
+display: Workers, firms and governments
+as_of: '2026-07-22'
+citation_id: cit-efrf-adapt
+change_reason: new

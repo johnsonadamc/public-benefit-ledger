@@ -1,0 +1,11 @@
+kind: disclosure
+id: dq-pbf-grants
+layer: real
+subject_id: cm-public-benefit-fund
+question: Grants or distributions made by the Fund
+detail: Recipients, amounts and dates of any giving by the Fund.
+status: open
+checked_sources:
+- src-anthropic-public-benefit-fund
+- src-sec-prospectus-424b4
+last_checked: '2026-12-05'

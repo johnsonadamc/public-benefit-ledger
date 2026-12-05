@@ -1,0 +1,14 @@
+kind: source
+id: src-sec-prospectus-424b4
+layer: real
+title: Prospectus, Class A common stock (Form 424(b)(4))
+publisher: Anthropic, PBC, filed with the U.S. Securities and Exchange Commission
+publisher_is_committer: true
+url: https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm
+doc_type: sec_filing
+format: html
+published_date: '2026-11-18'
+retrieved_at: '2026-12-05'
+primary: true
+illustrative: false
+note: Final prospectus for the initial public offering. EDGAR CIK 2130357.
