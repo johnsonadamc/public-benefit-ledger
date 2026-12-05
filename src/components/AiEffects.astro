@@ -1,0 +1,11 @@
+---
+import { ledger, AI_EFFECT_LABELS } from '../lib/data';
+interface Props { subjectId?: string; tags?: string[]; link?: boolean }
+const { subjectId, tags, link = false } = Astro.props;
+const items = tags ? tags.map((t) => ({ value: t })) : ledger.aiEffects(subjectId);
+---
+<ul class="filters" aria-label="AI effects">
+  {items.map((t: any) => (
+    <li>{link ? <a href={`/demo/effect/${t.value}/`}>{AI_EFFECT_LABELS[t.value]}</a> : <span class="badge">{AI_EFFECT_LABELS[t.value]}</span>}</li>
+  ))}
+</ul>

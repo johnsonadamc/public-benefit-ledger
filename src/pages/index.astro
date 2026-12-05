@@ -1,0 +1,91 @@
+---
+import Base from '../layouts/Base.astro';
+import NotDisclosed from '../components/NotDisclosed.astro';
+import Cite from '../components/Cite.astro';
+import { ledger, formatDate, formatUsd, commitmentUrl, factUrl, docTypeLabel, lastChecked } from '../lib/data';
+
+const rows = ledger.commitments().map((c: any) => {
+  const headline = ledger.current(c.id, c.headline_field);
+  const announced = ledger.eventsFor(c.id)[0];
+  const dq = ledger.disclosuresFor(c.id);
+  return {
+    c, headline, src: headline && ledger.sourceOf(headline), announced,
+    open: dq.filter((d: any) => d.status === 'open').length,
+    pending: dq.filter((d: any) => d.status === 'pending_check').length,
+    resolved: dq.filter((d: any) => d.status === 'resolved').length,
+  };
+});
+const company = rows.filter((r: any) => !r.c.related_pledge);
+const related = rows.filter((r: any) => r.c.related_pledge);
+const combined = ledger.current('org-anthropic', 'stated_share_for_public_good');
+const usd = ledger.statedUsdTotal();
+const value = ledger.derived('pbf-value-at-ipo-price');
+const typeLabel: Record<string, string> = { equity: 'Equity', cash: 'Cash', program: 'Program' };
+---
+<Base title="Overview">
+  <h1>Anthropic’s public benefit commitments, as stated</h1>
+  <p class="lede">A record of the money and equity Anthropic has publicly committed to the public benefit, built only from its own announcements and SEC filings. Every figure links to the exact words that support it. Where something has not been made public, the ledger says so.</p>
+
+  <div class="callout">
+    <p style="margin:0">This ledger records statements. It does not grade them. It compares only against what Anthropic itself said it would do, with both sides shown as dated facts. Records last checked {formatDate(lastChecked)}.</p>
+  </div>
+
+  <h2 id="company">Company commitments</h2>
+  <div class="table-wrap">
+    <table>
+      <caption class="sr-only">Commitments made by Anthropic</caption>
+      <thead><tr><th scope="col">Commitment</th><th scope="col">What was committed</th><th scope="col">Type</th><th scope="col">First stated</th><th scope="col">Items not yet disclosed</th></tr></thead>
+      <tbody>
+        {company.map((r: any) => (
+          <tr>
+            <th scope="row"><a href={commitmentUrl(r.c.id)}>{r.c.title}</a></th>
+            <td>
+              {r.headline
+                ? <><a href={factUrl(r.headline.id)} class="num"><strong>{r.headline.display}</strong></a><div class="cite">{docTypeLabel(r.src.doc_type)}, {formatDate(r.src.published_date)}</div></>
+                : <NotDisclosed label="Amount not disclosed" />}
+            </td>
+            <td>{typeLabel[r.c.type] ?? r.c.type}</td>
+            <td class="num">{r.announced ? formatDate(r.announced.date) : <span class="muted">Not dated</span>}</td>
+            <td class="num"><a href={`/disclosures/#${r.c.id}`}>{r.open + r.pending} open</a>{r.resolved > 0 && <span class="muted small"> · {r.resolved} answered</span>}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="small muted">
+    Commitments stated in dollars add up to <strong class="num">{formatUsd(usd.value)}</strong> <span class="badge calc">calculated by this site</span>
+    ({usd.inputs.map((f: any, i: number) => <>{i > 0 && ' + '}<a href={factUrl(f.id)}>{f.display}</a></>)}). Equity is shown in shares, as filed, and is not converted into this total.
+    {value && <> At the IPO price, the Fund’s shares would be worth {formatUsd(value.value, { compact: true })}; see <a href={commitmentUrl('cm-public-benefit-fund') + '#calculated'}>how that is calculated</a>. Anthropic did not state that figure.</>}
+  </p>
+
+  {combined && (
+    <>
+      <h2 id="combined">Anthropic’s own summary</h2>
+      <p>When it announced the Fund, Anthropic described the combined effect of the Fund, the co-founders’ pledges and the employee match:</p>
+      <Cite fact={combined} />
+    </>
+  )}
+
+  <h2 id="related">Related personal pledges</h2>
+  <p class="muted">Pledges made by individuals, not the company. They are listed for completeness and never added to company totals.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">Pledge</th><th scope="col">What was pledged</th><th scope="col">Items not yet disclosed</th></tr></thead>
+      <tbody>
+        {related.map((r: any) => (
+          <tr>
+            <th scope="row"><a href={commitmentUrl(r.c.id)}>{r.c.title}</a></th>
+            <td>{r.headline ? <a href={factUrl(r.headline.id)}><strong>{r.headline.display}</strong></a> : <NotDisclosed />}</td>
+            <td class="num"><a href={`/disclosures/#${r.c.id}`}>{r.open + r.pending} open</a></td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="demo">What tracking could look like</h2>
+  <div class="card demo-frame">
+    <p><span class="demo-tag">Illustrative</span></p>
+    <p>No grants, tranches or outcome data have been published for these commitments. The <a href="/demo/">demonstration portfolio</a> shows, with fictional organizations in Pensacola, Florida, how staged grants, release criteria and outcome measures could be recorded and reported if they were.</p>
+  </div>
+</Base>

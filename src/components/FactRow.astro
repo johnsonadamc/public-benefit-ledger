@@ -1,0 +1,18 @@
+---
+import Cite from './Cite.astro';
+import { fieldLabel } from '../lib/data';
+interface Props { facts: any[]; field: string }
+const { facts, field } = Astro.props;
+---
+<div class="fact">
+  <dt>{fieldLabel(field)}</dt>
+  <dd>
+    {facts.map((f) => (
+      <div>
+        <div><strong>{f.display}</strong></div>
+        {f.condition && <div class="condition">Condition as stated: {f.condition}</div>}
+        <Cite fact={f} />
+      </div>
+    ))}
+  </dd>
+</div>

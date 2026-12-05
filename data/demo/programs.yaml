@@ -1,0 +1,58 @@
+# Illustrative data. These organizations and figures are fictional.
+- kind: program
+  id: prg-demo-early-notice
+  layer: demo
+  commitment_id: cm-demo-bayline-fund
+  name: Early-notice transition service
+  when_it_acts: before
+  order: 1
+  budget: 1200000
+  evidence_level: promising
+  mirrors: Modeled on Sweden's job security councils, which start work during the notice period. No real program is represented.
+  theory_of_change: If workers get counseling, job matching and training during their notice period, more of them move to a new job without a spell of unemployment, and at closer to their old pay.
+  ai_effect:
+  - layoff
+  affected_group: Workers at local employers that file a layoff notice
+- kind: program
+  id: prg-demo-direct-support
+  layer: demo
+  commitment_id: cm-demo-bayline-fund
+  name: Direct support pilot
+  when_it_acts: during
+  order: 2
+  budget: 2400000
+  evidence_level: pilot
+  mirrors: Mirrors the Public Benefit Fund's stated option of direct distributions to specific populations.
+  theory_of_change: Predictable bridge payments to displaced workers whose unemployment benefits have run out protect housing and household stability while they retrain or search, which supports a better job match.
+  ai_effect:
+  - layoff
+  affected_group: Displaced workers whose unemployment benefits have run out
+- kind: program
+  id: prg-demo-transition-research
+  layer: demo
+  commitment_id: cm-demo-bayline-fund
+  name: Workforce transition research and training
+  when_it_acts: after
+  order: 3
+  budget: 3000000
+  evidence_level: moderate
+  mirrors: Mirrors the Economic Futures Research Fund (research) and sectoral training programs (delivery).
+  theory_of_change: Sector-based training plus paid apprenticeships gives displaced workers and young people locked out of entry-level hiring a credential and a first rung, and an independent evaluation tells the funder which parts work.
+  ai_effect:
+  - layoff
+  - reduced_entry_hiring
+  affected_group: Displaced workers, and people aged 22 to 25 seeking a first full-time job
+- kind: program
+  id: prg-demo-nonprofit-ai
+  layer: demo
+  commitment_id: cm-demo-bayline-fund
+  name: Nonprofit AI capacity
+  when_it_acts: throughout
+  order: 4
+  budget: 2500000
+  evidence_level: pilot
+  mirrors: Mirrors Claude Corps (fellows placed with nonprofits), plus one unrestricted anchor gift.
+  theory_of_change: Local nonprofits that adopt AI tools with hands-on help can serve more people with the same staff, and the tools keep working after the help ends.
+  ai_effect:
+  - sharing_gains
+  affected_group: Local nonprofits and the people they serve

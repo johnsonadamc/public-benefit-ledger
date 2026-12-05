@@ -1,0 +1,62 @@
+---
+import '../styles/global.css';
+import Disclaimer from '../components/Disclaimer.astro';
+import DemoBanner from '../components/DemoBanner.astro';
+import { SITE } from '../lib/data';
+
+interface Props { title: string; description?: string; demo?: boolean; }
+const { title, description = 'An independent, unofficial record of Anthropic’s public benefit commitments, with every figure linked to its primary source.', demo = false } = Astro.props;
+const path = Astro.url.pathname;
+const nav = [
+  { href: '/', label: 'Overview' },
+  { href: '/disclosures/', label: 'Not yet disclosed' },
+  { href: '/sources/', label: 'Sources' },
+  { href: '/demo/', label: 'Demonstration portfolio' },
+  { href: '/methodology/', label: 'Methodology and data' },
+];
+const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+const fullTitle = path === '/' ? `${SITE.name}: an independent record of Anthropic’s public benefit commitments` : `${title} · ${SITE.name}${demo ? ' (illustrative)' : ''}`;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content={demo ? 'noindex' : 'index,follow'} />
+    <link rel="canonical" href={new URL(path, Astro.site)} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+  </head>
+  <body data-layer={demo ? 'demo' : 'real'}>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+    <Disclaimer placement="header" />
+    <div class="site-header">
+      <div class="wrap">
+        <a class="brand" href="/">Public Benefit <span>Ledger</span></a>
+        <nav class="site-nav" aria-label="Main">
+          <ul>
+            {nav.map((n) => <li><a href={n.href} aria-current={isCurrent(n.href) ? 'page' : undefined}>{n.label}</a></li>)}
+          </ul>
+        </nav>
+      </div>
+    </div>
+    {demo && <DemoBanner />}
+    </header>
+    <main id="main" class={demo ? 'demo' : undefined}>
+      <div class="wrap">
+        <slot />
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <Disclaimer placement="footer" />
+        <p>Maintained by {SITE.maintainer}. Code under the MIT license; data written for this site under CC BY 4.0. Quotations remain the property of their sources and are used as citations.</p>
+        <p><a href={SITE.repo}>Source and full history on GitHub</a> · <a href={SITE.issues}>Report an error</a> · <a href="/methodology/">How this ledger works</a></p>
+      </div>
+    </footer>
+  </body>
+</html>

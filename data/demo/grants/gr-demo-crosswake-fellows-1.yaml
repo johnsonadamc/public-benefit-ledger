@@ -1,0 +1,226 @@
+# Illustrative data. These organizations and figures are fictional.
+- kind: grant
+  id: gr-demo-crosswake-fellows-1
+  layer: demo
+  currency: USD
+  program_id: prg-demo-nonprofit-ai
+  grantee_id: org-demo-crosswake
+  title: 'AI fellows for local nonprofits: pilot'
+  description: Twelve early-career fellows placed for a year with local nonprofits to build and hand over AI tools.
+  purpose: Test whether hands-on placements leave tools that nonprofits keep using.
+  funding_model: staged
+  evidence_level: pilot
+  approval_event_id: ev-demo-crosswake1-approved
+  planned_start: '2025-07-01'
+  planned_end: '2026-06-30'
+  beneficiary_location: Pensacola, Florida
+  ai_effect:
+  - sharing_gains
+  affected_group: Twelve local nonprofits and their clients
+  scenario: A pilot that graduates to a larger second grant because its evidence improved.
+- kind: fact
+  id: f-demo-crosswake-fellows-1-total
+  layer: demo
+  subject_id: gr-demo-crosswake-fellows-1
+  field: total_amount
+  value: 400000
+  unit: USD
+  display: $400,000
+  as_of: '2025-07-01'
+  citation_id: cit-demo-records
+  change_reason: new
+- kind: event
+  id: ev-demo-crosswake1-approved
+  layer: demo
+  citation_id: cit-demo-records
+  subject_id: gr-demo-crosswake-fellows-1
+  event_type: approved
+  date: '2025-06-20'
+  actor_id: org-demo-bayline
+  summary: 'Pilot grant approved: $400,000 in two stages.'
+  rationale: No local evidence yet; small pilot with a clear graduation test agreed in advance.
+- kind: event
+  id: ev-demo-crosswake1-s1
+  layer: demo
+  citation_id: cit-demo-records
+  subject_id: st-demo-crosswake1-1
+  event_type: released
+  date: '2025-07-10'
+  actor_id: org-demo-bayline
+  summary: 'Stage 1 released: $200,000.'
+- kind: event
+  id: ev-demo-crosswake1-s2
+  layer: demo
+  citation_id: cit-demo-records
+  subject_id: st-demo-crosswake1-2
+  event_type: released
+  date: '2026-01-13'
+  actor_id: org-demo-bayline
+  summary: 'Stage 2 released: $200,000.'
+- kind: event
+  id: ev-demo-crosswake1-graduated
+  layer: demo
+  citation_id: cit-demo-records
+  subject_id: gr-demo-crosswake-fellows-1
+  event_type: graduated
+  date: '2026-08-25'
+  actor_id: org-demo-bayline
+  summary: 'Pilot graduates: 78% of tools still in use at six months, above the 70% test. Evidence level raised from pilot to promising.'
+  rationale: The independent check confirmed tool use. People served by hosts rose too, but that is shown as context only; it is not attributed to the fellows.
+- kind: metric
+  id: m-demo-crosswake1-placed
+  layer: demo
+  grant_id: gr-demo-crosswake-fellows-1
+  name: Placements filled
+  definition: Fellows placed with a host nonprofit.
+  measure_type: unit
+  unit: placements
+  direction: higher_is_better
+  level: output
+  rba_question: How much
+  grantee_controls: 'yes'
+  data_owner: Crosswake Nonprofit Tech Fellows
+  measurements:
+  - period: 2025-Q3
+    value: 9
+    verification: self_reported
+  - period: 2025-Q4
+    value: 12
+    verification: self_reported
+  - period: 2026-Q1
+    value: 12
+    verification: self_reported
+  - period: 2026-Q2
+    value: 11
+    verification: self_reported
+  frequency: quarterly
+- kind: metric
+  id: m-demo-crosswake1-tools
+  layer: demo
+  grant_id: gr-demo-crosswake-fellows-1
+  name: AI tools still in use six months after the fellow leaves
+  definition: Tools built by fellows that hosts still use six months after the placement ends ÷ tools handed over.
+  measure_type: percentage
+  unit: '%'
+  direction: higher_is_better
+  level: outcome
+  rba_question: Is anyone better off
+  grantee_controls: partly
+  data_owner: Saltmeadow Institute for Work Research (independent check)
+  frequency: once
+  measurements:
+  - period: 2026-Q3
+    value: 78
+    verification: independently_verified
+- kind: metric
+  id: m-demo-crosswake1-served
+  layer: demo
+  grant_id: gr-demo-crosswake-fellows-1
+  name: People served by host nonprofits
+  definition: Unduplicated clients served by host nonprofits in the quarter.
+  measure_type: unit
+  unit: people
+  direction: higher_is_better
+  level: output
+  rba_question: How much
+  grantee_controls: 'no'
+  data_owner: Host nonprofits (self-reported)
+  baseline:
+    value: 4100
+    period: 2025-Q2
+  measurements:
+  - period: 2025-Q2
+    value: 4100
+    verification: self_reported
+  - period: 2025-Q3
+    value: 4180
+    verification: self_reported
+  - period: 2025-Q4
+    value: 4420
+    verification: self_reported
+  - period: 2026-Q1
+    value: 4690
+    verification: self_reported
+  - period: 2026-Q2
+    value: 4810
+    verification: self_reported
+  frequency: quarterly
+- kind: stage
+  id: st-demo-crosswake1-1
+  layer: demo
+  grant_id: gr-demo-crosswake-fellows-1
+  sequence: 1
+  label: Recruitment and placement
+  amount: 200000
+  planned_date: '2025-07-15'
+  payout_rule:
+    type: threshold
+  release_trigger:
+    type: date
+  state: released
+  released_amount: 200000
+  state_event_ids:
+  - ev-demo-crosswake1-s1
+- kind: stage
+  id: st-demo-crosswake1-2
+  layer: demo
+  grant_id: gr-demo-crosswake-fellows-1
+  sequence: 2
+  label: Second half
+  amount: 200000
+  planned_date: '2026-01-15'
+  payout_rule:
+    type: threshold
+  release_trigger:
+    type: criteria
+  state: released
+  released_amount: 200000
+  state_event_ids:
+  - ev-demo-crosswake1-s2
+- kind: fact
+  id: f-demo-crosswake1-placed-threshold
+  layer: demo
+  subject_id: cr-demo-crosswake1-placed
+  field: threshold
+  value: 10
+  unit: placements
+  display: 10 placements
+  as_of: '2025-07-01'
+  citation_id: cit-demo-records
+  change_reason: new
+- kind: criterion
+  id: cr-demo-crosswake1-placed
+  layer: demo
+  stage_id: st-demo-crosswake1-2
+  description: At least 10 of 12 placements filled
+  criterion_kind: output
+  grantee_controls: 'yes'
+  metric_id: m-demo-crosswake1-placed
+  operator: at_least
+  period: 2025-Q4
+  evidence_required: Host agreements
+  threshold_fact_id: f-demo-crosswake1-placed-threshold
+- kind: fact
+  id: f-demo-crosswake1-graduation-threshold
+  layer: demo
+  subject_id: cr-demo-crosswake1-graduation
+  field: threshold
+  value: 70
+  unit: '%'
+  display: 70% of tools in use
+  as_of: '2025-07-01'
+  citation_id: cit-demo-records
+  change_reason: new
+- kind: criterion
+  id: cr-demo-crosswake1-graduation
+  layer: demo
+  stage_id: st-demo-crosswake1-2
+  description: 'Graduation test: at least 70% of tools still in use six months after the fellow leaves'
+  criterion_kind: outcome
+  grantee_controls: partly
+  metric_id: m-demo-crosswake1-tools
+  operator: at_least
+  period: 2026-Q3
+  evidence_required: Host survey and usage logs, checked by the evaluator
+  graduation: true
+  threshold_fact_id: f-demo-crosswake1-graduation-threshold

@@ -1,0 +1,10 @@
+kind: event
+id: ev-cofounders-prospectus
+layer: real
+subject_id: cm-cofounder-pledges
+event_type: disclosed
+date: '2026-11-18'
+date_qualifier: 'on'
+actor_id: org-anthropic
+citation_id: cit-pro-cofounders
+summary: The prospectus describes the pledges.

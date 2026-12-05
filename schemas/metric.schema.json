@@ -2,40 +2,190 @@
   "$id": "metric",
   "type": "object",
   "additionalProperties": false,
-  "required": ["kind", "id", "layer", "name", "definition", "measure_type", "unit", "direction", "level", "frequency", "data_owner", "grantee_controls", "measurements"],
+  "required": [
+    "kind",
+    "id",
+    "layer",
+    "name",
+    "definition",
+    "measure_type",
+    "unit",
+    "direction",
+    "level",
+    "frequency",
+    "data_owner",
+    "grantee_controls",
+    "measurements"
+  ],
   "properties": {
-    "kind": { "const": "metric" },
-    "id": { "allOf": [{ "$ref": "common#/$defs/slug" }, { "pattern": "^m-" }] },
-    "layer": { "$ref": "common#/$defs/layer" },
-    "grant_id": { "$ref": "common#/$defs/slug" },
-    "program_id": { "$ref": "common#/$defs/slug" },
-    "name": { "type": "string" },
-    "definition": { "type": "string" },
-    "measure_type": { "enum": ["unit", "percentage", "ratio", "currency", "qualitative"] },
-    "unit": { "type": "string" },
-    "direction": { "enum": ["higher_is_better", "lower_is_better"] },
-    "level": { "enum": ["implementation", "output", "outcome", "impact", "context"] },
-    "rba_question": { "enum": ["How much", "How well", "Is anyone better off"] },
-    "framework_ref": { "type": "string" },
-    "framework_url": { "type": "string", "format": "uri" },
-    "core_set": { "enum": ["ai_transition"] },
-    "baseline": { "type": "object", "additionalProperties": false, "required": ["value", "period"], "properties": { "value": { "type": "number" }, "period": { "type": "string" } } },
-    "target_fact_id": { "$ref": "common#/$defs/slug" },
-    "frequency": { "enum": ["quarterly", "semiannual", "annual", "once"] },
-    "data_owner": { "type": "string" },
-    "grantee_controls": { "enum": ["yes", "partly", "no"] },
+    "kind": {
+      "const": "metric"
+    },
+    "id": {
+      "allOf": [
+        {
+          "$ref": "common#/$defs/slug"
+        },
+        {
+          "pattern": "^m-"
+        }
+      ]
+    },
+    "layer": {
+      "$ref": "common#/$defs/layer"
+    },
+    "grant_id": {
+      "$ref": "common#/$defs/slug"
+    },
+    "program_id": {
+      "$ref": "common#/$defs/slug"
+    },
+    "name": {
+      "type": "string"
+    },
+    "definition": {
+      "type": "string"
+    },
+    "measure_type": {
+      "enum": [
+        "unit",
+        "percentage",
+        "ratio",
+        "currency",
+        "qualitative"
+      ]
+    },
+    "unit": {
+      "type": "string"
+    },
+    "direction": {
+      "enum": [
+        "higher_is_better",
+        "lower_is_better"
+      ]
+    },
+    "level": {
+      "enum": [
+        "implementation",
+        "output",
+        "outcome",
+        "impact",
+        "context"
+      ]
+    },
+    "rba_question": {
+      "enum": [
+        "How much",
+        "How well",
+        "Is anyone better off"
+      ]
+    },
+    "framework_ref": {
+      "type": "string"
+    },
+    "framework_url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "core_set": {
+      "enum": [
+        "ai_transition"
+      ]
+    },
+    "baseline": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "value",
+        "period"
+      ],
+      "properties": {
+        "value": {
+          "type": "number"
+        },
+        "period": {
+          "type": "string"
+        }
+      }
+    },
+    "target_fact_id": {
+      "$ref": "common#/$defs/slug"
+    },
+    "frequency": {
+      "enum": [
+        "quarterly",
+        "semiannual",
+        "annual",
+        "once"
+      ]
+    },
+    "data_owner": {
+      "type": "string"
+    },
+    "grantee_controls": {
+      "enum": [
+        "yes",
+        "partly",
+        "no"
+      ]
+    },
     "measurements": {
       "type": "array",
       "items": {
-        "type": "object", "additionalProperties": false, "required": ["period", "value", "verification"],
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "period",
+          "value",
+          "verification"
+        ],
         "properties": {
-          "period": { "type": "string", "pattern": "^[0-9]{4}-(Q[1-4]|H[12]|FY)$" },
-          "value": { "type": "number" },
-          "verification": { "enum": ["self_reported", "independently_verified", "audited"] },
-          "note": { "type": "string" }
+          "period": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-(Q[1-4]|H[12]|FY)$"
+          },
+          "value": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "verification": {
+            "enum": [
+              "self_reported",
+              "independently_verified",
+              "audited"
+            ]
+          },
+          "note": {
+            "type": "string"
+          }
+        },
+        "if": {
+          "properties": {
+            "value": {
+              "type": "null"
+            }
+          }
+        },
+        "then": {
+          "required": [
+            "note"
+          ]
         }
       }
     }
   },
-  "oneOf": [ { "required": ["grant_id"] }, { "required": ["program_id"] } ]
+  "oneOf": [
+    {
+      "required": [
+        "grant_id"
+      ]
+    },
+    {
+      "required": [
+        "program_id"
+      ]
+    }
+  ]
 }

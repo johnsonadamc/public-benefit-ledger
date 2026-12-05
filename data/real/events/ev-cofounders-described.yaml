@@ -1,0 +1,10 @@
+kind: event
+id: ev-cofounders-described
+layer: real
+subject_id: cm-cofounder-pledges
+event_type: disclosed
+date: '2026-10-18'
+date_qualifier: 'on'
+actor_id: org-anthropic
+citation_id: cit-pbf-blog-cofounders
+summary: Anthropic describes the co-founders’ pledges, made at founding, in the Fund announcement.

@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE, ledger, formatDate, lastChecked } from '../lib/data';
+const counts = { facts: ledger.all('fact').filter((f: any) => f.layer === 'real').length, sources: ledger.all('source').filter((s: any) => s.layer === 'real').length };
+---
+<Base title="Methodology and data">
+  <h1>How this ledger works</h1>
+  <p class="lede">The ledger records assertions, not current values. Each fact says who stated it, where, when and in what exact words. When a statement changes, a new fact supersedes the old one, and both stay visible.</p>
+
+  <h2 id="independence">Independence</h2>
+  <p>This is an independent, unofficial project by {SITE.maintainer}. It is not affiliated with, endorsed by or produced by Anthropic, and it uses no Anthropic logos, colors or typefaces. It uses no information from the maintainer’s employer.</p>
+
+  <h2 id="rules">Rules</h2>
+  <ul>
+    <li><strong>What counts as a commitment.</strong> A dated, public statement by Anthropic, in a primary source, that it will give, fund, do or disclose something specific. This first version covers commitments with money or equity attached; governance and safety commitments can be added later without changing the data model.</li>
+    <li><strong>Primary sources only.</strong> Facts come from Anthropic’s own announcements and its SEC filings. Press coverage is never the source of a figure.</li>
+    <li><strong>Exact words.</strong> Every fact carries a quotation from its source and where to find it. An automated check fetches each source and fails if a quotation cannot be found word for word.</li>
+    <li><strong>Nothing is overwritten.</strong> Facts are append-only. Updates, corrections and retractions are new entries that point to what they replace, and corrections are labeled as such.</li>
+    <li><strong>No judgments.</strong> The ledger compares only against yardsticks Anthropic set itself. It does not use words such as “late”, “overdue” or “on track”, show red or green status, or count days. The build rejects those words on the real layer.</li>
+    <li><strong>Calculations are labeled.</strong> Totals and derived values are computed when the site is built, shown with their formula and inputs, and marked “calculated by this site”. Equity is shown in shares, as filed.</li>
+    <li><strong>“Not disclosed” is drawn, not left blank.</strong> An open question appears as a dashed item with the date it was last checked, never as zero.</li>
+    <li><strong>AI-effect tags quote Anthropic.</strong> A commitment is tagged with an effect of AI on work only where Anthropic’s own words name it; otherwise it shows “Not stated”.</li>
+    <li><strong>Two layers that never mix.</strong> The demonstration portfolio is fictional and labeled on every screen. No fictional record can link to a real one; the build checks this.</li>
+  </ul>
+
+  <h2 id="changes">How changes are made</h2>
+  <p>The data lives in a <a href={SITE.repo}>public GitHub repository</a>. Every change is a pull request that passes the validation, test and build checks and is approved by the maintainer before it reaches this site. The repository history is the full audit trail.</p>
+
+  <h2 id="errors">Report an error</h2>
+  <p>Open an issue on <a href={SITE.issues}>GitHub</a> with the page, the figure and, if you can, the source that shows the correct value. Corrections are published as labeled corrections.</p>
+
+  <h2 id="data">Download the data</h2>
+  <ul>
+    <li><a href="/data/ledger.json">ledger.json</a>: every real-layer record, plus the current value of each field ({counts.facts} facts from {counts.sources} sources).</li>
+    <li><a href="/data/facts.csv">facts.csv</a>: one row per fact with its quotation and source.</li>
+    <li><a href="/data/demo-360giving.json">demo-360giving.json</a> and <a href="/data/demo-iati-results.json">demo-iati-results.json</a>: the fictional portfolio in 360Giving and IATI-style formats, labeled as fictional.</li>
+  </ul>
+  <p class="small muted">Code: MIT license. Data written for this ledger: CC BY 4.0. Quotations remain the property of their sources and are used as citations. Records last checked {formatDate(lastChecked)}.</p>
+</Base>

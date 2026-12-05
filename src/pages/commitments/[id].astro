@@ -1,0 +1,110 @@
+---
+import Base from '../../layouts/Base.astro';
+import FactRow from '../../components/FactRow.astro';
+import Cite from '../../components/Cite.astro';
+import Disclosures from '../../components/Disclosures.astro';
+import NotDisclosed from '../../components/NotDisclosed.astro';
+import { ledger, formatDate, formatUsd, factUrl, fieldLabel, AI_EFFECT_LABELS } from '../../lib/data';
+
+export function getStaticPaths() {
+  return ledger.commitments().map((c: any) => ({ params: { id: c.id }, props: { c } }));
+}
+const { c } = Astro.props as any;
+const committer = ledger.get(c.committer_id);
+const manager = c.manager_id && ledger.get(c.manager_id);
+const current = ledger.currentFacts(c.id).filter((f: any) => !['ai_effect', 'affected_group'].includes(f.field));
+const fields = [...new Set(current.map((f: any) => f.field))] as string[];
+const headlineFirst = [c.headline_field, ...fields.filter((f) => f !== c.headline_field)].filter((f) => fields.includes(f));
+const effects = ledger.aiEffects(c.id);
+const group = ledger.current(c.id, 'affected_group');
+const superseded = ledger.supersededFacts(c.id);
+const events = ledger.eventsFor(c.id);
+const disclosures = ledger.disclosuresFor(c.id);
+const headline = ledger.current(c.id, c.headline_field);
+const derived = c.id === 'cm-public-benefit-fund' ? ['pbf-value-at-ipo-price', 'pbf-first-milestone-price'].map((n) => ledger.derived(n)).filter(Boolean) : [];
+const recipientsLabel = c.related_pledge ? 'Recipients and timing' : 'Grants or payments: recipients, amounts, dates';
+const memberFact = ledger.current(c.committer_id, 'members');
+---
+<Base title={c.title} description={c.summary}>
+  <p class="small muted"><a href="/">Overview</a> / Commitment</p>
+  <h1>{c.title}</h1>
+  <p class="lede">{c.summary}</p>
+  <p class="small">
+    <span class="badge">{c.related_pledge ? 'Personal pledge' : `Phase ${c.phase}: ${c.type}`}</span>
+    {' '}Committed by <strong>{committer.name}</strong>{manager && <>; held by <strong>{manager.name}</strong></>}.
+  </p>
+  {memberFact && <div class="small"><Cite fact={memberFact} /></div>}
+
+  <h2 id="flow">Where the money goes, as far as the record shows</h2>
+  <div class="flow" role="list" aria-label="Money flow">
+    <div class="flow-node" role="listitem"><span class="small muted">From</span><strong>{committer.name}</strong></div>
+    <div class="flow-arrow" aria-hidden="true">→</div>
+    <div class="flow-node" role="listitem"><span class="small muted">{manager ? manager.name : c.title}</span><strong>{headline ? <a href={factUrl(headline.id)}>{headline.display}</a> : 'Amount not disclosed'}</strong></div>
+    <div class="flow-arrow nd-arrow" aria-hidden="true">⇢</div>
+    <div class="flow-node nd-node" role="listitem"><span class="small">{recipientsLabel}</span><strong>Not disclosed</strong></div>
+  </div>
+  <p class="small muted">A dashed box marks where the public record stops.</p>
+
+  <h2 id="facts">What has been stated</h2>
+  <dl>
+    {headlineFirst.map((field) => <FactRow field={field} facts={current.filter((f: any) => f.field === field)} />)}
+  </dl>
+
+  <h2 id="ai-effect">AI effect named by Anthropic</h2>
+  <p class="small muted">Tags appear only where Anthropic’s own words name the effect. This site does not infer a purpose.</p>
+  {effects[0].synthetic
+    ? <p><span class="badge">Not stated</span> No statement about an AI effect was found in the sources for this commitment.</p>
+    : <dl>
+        {effects.map((f: any) => <div class="fact"><dt>{AI_EFFECT_LABELS[f.value]}</dt><dd><Cite fact={f} /></dd></div>)}
+        {group && <div class="fact"><dt>Who it is for</dt><dd><strong>{group.display}</strong><Cite fact={group} /></dd></div>}
+      </dl>}
+
+  {derived.length > 0 && (
+    <>
+      <h2 id="calculated">Calculated by this site</h2>
+      <p class="small muted">Anthropic did not state these figures. They are calculations from stated facts, shown with their inputs.</p>
+      {derived.map((d: any) => (
+        <div class="card" style="margin-bottom:.75rem">
+          <p style="margin-top:0"><span class="badge calc">calculated by this site</span> <strong>{d.label}</strong></p>
+          <p class="num" style="font-size:1.2rem;margin:.25rem 0">{d.unit === 'USD' ? formatUsd(d.value) : `${formatUsd(d.value)} per share`}</p>
+          <p class="small">Formula: {d.formula}. Inputs: {d.inputs.map((f: any, i: number) => <>{i > 0 && '; '}<a href={factUrl(f.id)}>{fieldLabel(f.field)}: {f.display}</a></>)}.</p>
+        </div>
+      ))}
+    </>
+  )}
+
+  <h2 id="disclosures">Not yet disclosed</h2>
+  <Disclosures items={disclosures} />
+
+  <h2 id="history">History of statements</h2>
+  {superseded.length === 0
+    ? <p class="muted">No statement about this commitment has been superseded.</p>
+    : <ol class="timeline">
+        {superseded.map((f: any) => {
+          const next = ledger.supersededBy.get(f.id);
+          return (
+            <li class="superseded">
+              <div class="when">{formatDate(f.as_of)} · {fieldLabel(f.field)}</div>
+              <div><s>{f.display}</s>{f.condition && <span class="condition"> ({f.condition})</span>}</div>
+              <Cite fact={f} showQuote={false} />
+              {next && <div class="small">Superseded on {formatDate(next.as_of)} by <a href={factUrl(next.id)}>{next.display}</a>{next.reason_note && <> — {next.reason_note}</>}</div>}
+            </li>
+          );
+        })}
+      </ol>}
+
+  <h2 id="events">Events</h2>
+  <ol class="timeline">
+    {events.map((e: any) => {
+      const cit = ledger.get(e.citation_id); const src = ledger.get(cit.source_id);
+      return <li><div class="when">{e.date_qualifier === 'on_or_before' ? 'On or before ' : ''}{formatDate(e.date)}</div><div>{e.summary}</div><div class="cite">Source: <a href={src.url}>{src.title}</a></div></li>;
+    })}
+  </ol>
+
+  {c.links?.length > 0 && (
+    <>
+      <h2 id="links">Links from the source</h2>
+      <ul>{c.links.map((l: any) => <li><a href={l.url}>{l.label}</a></li>)}</ul>
+    </>
+  )}
+</Base>

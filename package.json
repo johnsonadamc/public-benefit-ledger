@@ -5,13 +5,15 @@
   "description": "An independent, unofficial, read-only ledger of Anthropic's public benefit commitments, with every figure linked to its primary source.",
   "license": "MIT",
   "type": "module",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "dev": "astro dev",
     "build": "astro build && node scripts/check-dist.mjs",
     "preview": "astro preview",
     "validate": "node scripts/validate.mjs",
-    "test": "node --test tests/",
+    "test": "node --test tests/*.test.mjs",
     "verify-quotes": "node scripts/verify-quotes.mjs",
     "check": "npm run validate && npm test && npm run build"
   },
@@ -21,6 +23,7 @@
   "devDependencies": {
     "ajv": "8.20.0",
     "ajv-formats": "3.0.1",
+    "axe-core": "^4.14.1",
     "html-entities": "2.6.0",
     "js-yaml": "4.1.0"
   }

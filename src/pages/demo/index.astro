@@ -1,0 +1,75 @@
+---
+import Base from '../../layouts/Base.astro';
+import StageStrip from '../../components/StageStrip.astro';
+import AiEffects from '../../components/AiEffects.astro';
+import { ledger, formatUsd, grantUrl, AI_EFFECT_LABELS, CORE } from '../../lib/demo-data';
+import { WHEN, MODEL_LABEL, EVIDENCE_LABEL, programs, totals, latest } from '../../lib/demo';
+
+const t = totals();
+const progs = programs();
+const allTags = [...new Set(ledger.all('grant').flatMap((g: any) => g.ai_effect))] as string[];
+const coreGrants = ledger.all('grant').filter((g: any) => ledger.metricsOf(g.id).some((m: any) => m.core_set === 'ai_transition'));
+const coreValue = (g: any, name: string) => latest(ledger.metricsOf(g.id).find((m: any) => m.core_set === 'ai_transition' && m.name === name));
+const cases = ledger.all('grant').filter((g: any) => g.scenario);
+---
+<Base title="Demonstration portfolio" demo description="A fictional AI transition portfolio in Pensacola, Florida, showing staged grants, release criteria and outcome measures end to end.">
+  <h1>AI transition portfolio <span class="demo-tag" style="vertical-align:middle">Illustrative</span></h1>
+  <p class="lede">A fictional fund, the Bayline Transition Fund, making grants in the real city of Pensacola, Florida, to help people through job changes driven by AI. Every organization and figure here is invented. It shows how staged funding, release criteria and outcome measures could be recorded and reported in public. <a href="/demo/about/">Why this exists</a>.</p>
+
+  <div class="cards">
+    <div class="card"><div class="small muted">Committed (fictional)</div><div class="num" style="font-size:1.5rem">{formatUsd(t.committed)}</div></div>
+    <div class="card"><div class="small muted">Awarded in {t.grants} grants</div><div class="num" style="font-size:1.5rem">{formatUsd(t.awarded)}</div></div>
+    <div class="card"><div class="small muted">Released to date</div><div class="num" style="font-size:1.5rem">{formatUsd(t.released)}</div><div class="meter" aria-hidden="true"><span style={`width:${Math.round((t.released / t.awarded) * 100)}%`}></span></div><div class="small muted">{Math.round((t.released / t.awarded) * 100)}% of awarded. Totals calculated from stage records.</div></div>
+  </div>
+
+  <h2 id="filter">Filter by the AI effect each grant addresses</h2>
+  <ul class="filters">
+    <li><a href="/demo/" aria-current="page">All grants</a></li>
+    {allTags.map((tag) => <li><a href={`/demo/effect/${tag}/`}>{AI_EFFECT_LABELS[tag]}</a></li>)}
+  </ul>
+
+  {WHEN.map((w) => progs.filter((p: any) => p.when_it_acts === w.key).map((p: any) => (
+    <section id={p.id} class="demo-frame" style="margin:2rem 0">
+      <p class="small muted" style="margin:0;text-transform:uppercase;letter-spacing:.06em">{w.label}</p>
+      <h2 style="margin-top:.2rem">{p.name}</h2>
+      <p>{p.theory_of_change}</p>
+      <p class="small muted">Budget {formatUsd(p.budget)} · Evidence level: {EVIDENCE_LABEL[p.evidence_level]} · For: {p.affected_group}<br />{p.mirrors}</p>
+      <AiEffects tags={p.ai_effect} />
+      <div class="table-wrap"><table>
+        <thead><tr><th scope="col">Grant</th><th scope="col">Grantee</th><th scope="col">Model</th><th scope="col" class="num">Total</th><th scope="col" class="num">Released</th><th scope="col">Stages</th></tr></thead>
+        <tbody>
+          {ledger.grantsOf(p.id).map((g: any) => (
+            <tr>
+              <th scope="row"><a href={grantUrl(g.id)}>{g.title}</a></th>
+              <td>{ledger.get(g.grantee_id).name}</td>
+              <td>{MODEL_LABEL[g.funding_model]}</td>
+              <td class="num">{formatUsd(ledger.grantTotal(g.id))}</td>
+              <td class="num">{formatUsd(ledger.releasedForGrant(g.id))}</td>
+              <td><StageStrip stages={ledger.stagesOf(g.id)} /></td>
+            </tr>
+          ))}
+        </tbody>
+      </table></div>
+    </section>
+  )))}
+
+  <h2 id="core">AI transition core measures, compared across grants</h2>
+  <p>Every delivery grant that addresses displacement reports the same four outcome measures, so results compare across the portfolio. These are reported, not used to release money: the grantee only partly controls them. Latest value shown.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th scope="col">Grant</th>{CORE.map((n: string) => <th scope="col" class="num">{n}</th>)}</tr></thead>
+    <tbody>
+      {coreGrants.map((g: any) => (
+        <tr><th scope="row"><a href={grantUrl(g.id)}>{g.title}</a></th>
+          {CORE.map((n: string) => { const v = coreValue(g, n); const m = ledger.metricsOf(g.id).find((x: any) => x.name === n);
+            return <td class="num">{v ? `${v.value}${m.unit === '%' ? '%' : ` ${m.unit}`}` : <span class="small muted">Too few to report</span>}</td>; })}
+        </tr>
+      ))}
+    </tbody>
+  </table></div>
+
+  <h2 id="cases">What each grant demonstrates</h2>
+  <ul>{cases.map((g: any) => <li><a href={grantUrl(g.id)}>{g.title}</a>: {g.scenario}</li>)}</ul>
+
+  <h2 id="data">Data</h2>
+  <p>Download the portfolio as <a href="/data/demo-360giving.json">360Giving-style JSON</a> or its results as <a href="/data/demo-iati-results.json">IATI-style results JSON</a>. Both carry the label that the data is fictional.</p>
+</Base>

@@ -1,0 +1,6 @@
+---
+import { formatDate, lastChecked } from '../lib/data';
+interface Props { asOf?: string; label?: string }
+const { asOf = lastChecked, label = 'Not disclosed' } = Astro.props;
+---
+<span class="nd">{label} as of {formatDate(asOf)}</span>

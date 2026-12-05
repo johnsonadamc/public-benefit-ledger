@@ -1,0 +1,230 @@
+# Illustrative data. These organizations and figures are fictional.
+- kind: grant
+  id: gr-demo-saltmeadow-evaluation
+  layer: demo
+  currency: USD
+  program_id: prg-demo-transition-research
+  grantee_id: org-demo-saltmeadow
+  title: Independent evaluation of the transition portfolio
+  description: A pre-registered evaluation of the early-notice, bridge-payment and apprenticeship grants, using state wage records.
+  purpose: Tell the fund which parts of the portfolio change outcomes, and publish what it learns at each milestone.
+  funding_model: research
+  evidence_level: moderate
+  approval_event_id: ev-demo-saltmeadow-approved
+  planned_start: '2025-07-01'
+  planned_end: '2027-06-30'
+  beneficiary_location: Pensacola metro area, Florida
+  ai_effect:
+  - layoff
+  - reduced_entry_hiring
+  affected_group: Participants in the portfolio’s delivery grants
+  scenario: A milestone renegotiated, with the old and new thresholds both kept and the reason recorded.
+- kind: fact
+  id: f-demo-saltmeadow-evaluation-total
+  layer: demo
+  subject_id: gr-demo-saltmeadow-evaluation
+  field: total_amount
+  value: 750000
+  unit: USD
+  display: $750,000
+  as_of: '2025-07-01'
+  citation_id: cit-demo-records
+  change_reason: new
+- kind: event
+  id: ev-demo-saltmeadow-approved
+  layer: demo
+  citation_id: cit-demo-records
+  subject_id: gr-demo-saltmeadow-evaluation
+  event_type: approved
+  date: '2025-06-20'
+  actor_id: org-demo-bayline
+  summary: 'Grant approved: $750,000 in three stages.'
+  rationale: The portfolio needs an evaluator independent of the grantees. Milestones are research outputs the grantee controls, not the portfolio’s outcomes.
+- kind: event
+  id: ev-demo-saltmeadow-s1
+  layer: demo
+  citation_id: cit-demo-records
+  subject_id: st-demo-saltmeadow-1
+  event_type: released
+  date: '2025-07-10'
+  actor_id: org-demo-bayline
+  summary: 'Stage 1 released: $250,000.'
+- kind: event
+  id: ev-demo-saltmeadow-prereg
+  layer: demo
+  citation_id: cit-demo-records
+  subject_id: st-demo-saltmeadow-2
+  event_type: report_received
+  date: '2025-12-02'
+  actor_id: org-demo-saltmeadow
+  summary: Pre-registered evaluation plan published.
+- kind: event
+  id: ev-demo-saltmeadow-s2
+  layer: demo
+  citation_id: cit-demo-records
+  subject_id: st-demo-saltmeadow-2
+  event_type: released
+  date: '2025-12-09'
+  actor_id: org-demo-bayline
+  summary: 'Stage 2 released: $300,000.'
+- kind: event
+  id: ev-demo-saltmeadow-renegotiated
+  layer: demo
+  citation_id: cit-demo-records
+  subject_id: st-demo-saltmeadow-3
+  event_type: renegotiated
+  date: '2026-03-18'
+  actor_id: org-demo-bayline
+  summary: Interim milestone revised from three briefs by Q2 2026 to two briefs by Q3 2026.
+  rationale: The delay was in state data access, outside the grantee’s control. Moving the date keeps the milestone meaningful; waiving it would not.
+- kind: metric
+  id: m-demo-saltmeadow-briefs
+  layer: demo
+  grant_id: gr-demo-saltmeadow-evaluation
+  name: Interim findings published
+  definition: Cumulative public research briefs released.
+  measure_type: unit
+  unit: briefs
+  direction: higher_is_better
+  level: output
+  rba_question: How much
+  grantee_controls: 'yes'
+  framework_ref: NIH phased award practice (milestone deliverables)
+  framework_url: https://www.niaid.nih.gov/research/phased-award-sop
+  data_owner: Saltmeadow Institute for Work Research
+  measurements:
+  - period: 2025-Q4
+    value: 0
+    verification: independently_verified
+  - period: 2026-Q1
+    value: 0
+    verification: independently_verified
+  - period: 2026-Q2
+    value: 1
+    verification: independently_verified
+  - period: 2026-Q3
+    value: 2
+    verification: independently_verified
+  frequency: quarterly
+- kind: metric
+  id: m-demo-saltmeadow-datasets
+  layer: demo
+  grant_id: gr-demo-saltmeadow-evaluation
+  name: Datasets and code released openly
+  definition: Cumulative datasets or code packages released under an open license.
+  measure_type: unit
+  unit: releases
+  direction: higher_is_better
+  level: output
+  rba_question: How much
+  grantee_controls: 'yes'
+  framework_ref: UKRI common outcome types
+  framework_url: https://www.ukri.org/manage-your-award/reporting-your-projects-outcomes/what-you-need-to-report/
+  data_owner: Saltmeadow Institute for Work Research
+  measurements:
+  - period: 2025-Q4
+    value: 0
+    verification: self_reported
+  - period: 2026-Q1
+    value: 1
+    verification: self_reported
+  - period: 2026-Q2
+    value: 1
+    verification: self_reported
+  - period: 2026-Q3
+    value: 2
+    verification: self_reported
+  frequency: quarterly
+- kind: stage
+  id: st-demo-saltmeadow-1
+  layer: demo
+  grant_id: gr-demo-saltmeadow-evaluation
+  sequence: 1
+  label: Design
+  amount: 250000
+  planned_date: '2025-07-15'
+  payout_rule:
+    type: threshold
+  release_trigger:
+    type: date
+  state: released
+  released_amount: 250000
+  state_event_ids:
+  - ev-demo-saltmeadow-s1
+- kind: stage
+  id: st-demo-saltmeadow-2
+  layer: demo
+  grant_id: gr-demo-saltmeadow-evaluation
+  sequence: 2
+  label: Pre-registration
+  amount: 300000
+  planned_date: '2025-12-31'
+  payout_rule:
+    type: on_receipt
+  release_trigger:
+    type: criteria
+  state: released
+  released_amount: 300000
+  state_event_ids:
+  - ev-demo-saltmeadow-prereg
+  - ev-demo-saltmeadow-s2
+- kind: criterion
+  id: cr-demo-saltmeadow-prereg
+  layer: demo
+  stage_id: st-demo-saltmeadow-2
+  description: Evaluation plan pre-registered and published
+  criterion_kind: implementation
+  grantee_controls: 'yes'
+  operator: delivered
+  evidence_required: Public pre-registration link
+- kind: stage
+  id: st-demo-saltmeadow-3
+  layer: demo
+  grant_id: gr-demo-saltmeadow-evaluation
+  sequence: 3
+  label: Interim findings
+  amount: 200000
+  planned_date: '2026-12-10'
+  payout_rule:
+    type: threshold
+  release_trigger:
+    type: criteria
+  state: eligible
+  state_event_ids:
+  - ev-demo-saltmeadow-renegotiated
+- kind: fact
+  id: f-demo-saltmeadow-interim-threshold-original
+  layer: demo
+  subject_id: cr-demo-saltmeadow-interim
+  field: threshold
+  value: 3
+  unit: briefs
+  display: 3 public briefs by end of Q2 2026
+  as_of: '2025-07-01'
+  citation_id: cit-demo-records
+  change_reason: new
+- kind: fact
+  id: f-demo-saltmeadow-interim-threshold
+  layer: demo
+  subject_id: cr-demo-saltmeadow-interim
+  field: threshold
+  value: 2
+  unit: briefs
+  display: 2 public briefs by end of Q3 2026
+  as_of: '2026-03-18'
+  citation_id: cit-demo-records
+  supersedes_fact_id: f-demo-saltmeadow-interim-threshold-original
+  change_reason: update
+  reason_note: State wage-record data arrived four months late. Committee agreed to two briefs by Q3 2026 instead of three by Q2 2026; the third moves to the final stage.
+- kind: criterion
+  id: cr-demo-saltmeadow-interim
+  layer: demo
+  stage_id: st-demo-saltmeadow-3
+  description: Interim findings published (count of public briefs)
+  criterion_kind: output
+  grantee_controls: 'yes'
+  metric_id: m-demo-saltmeadow-briefs
+  operator: at_least
+  period: 2026-Q3
+  evidence_required: Links to published briefs
+  threshold_fact_id: f-demo-saltmeadow-interim-threshold
