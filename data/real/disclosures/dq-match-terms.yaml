@@ -3,7 +3,9 @@ id: dq-match-terms
 layer: real
 subject_id: cm-employee-equity-match
 question: Match ratio and limits
-status: pending_check
+status: resolved
+resolved_by_fact_id: f-match-terms
 checked_sources:
 - src-anthropic-public-benefit-fund
-last_checked: '2026-12-05'
+- src-sec-prospectus-424b4
+last_checked: '2026-12-06'

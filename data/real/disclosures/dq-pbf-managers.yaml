@@ -4,7 +4,9 @@ layer: real
 subject_id: cm-public-benefit-fund
 question: Who manages the Fund
 detail: The people or body that manage the Fund and approve its giving.
-status: pending_check
+status: resolved
+resolved_by_fact_id: f-pbf-managers
 checked_sources:
 - src-anthropic-public-benefit-fund
-last_checked: '2026-12-05'
+- src-sec-prospectus-424b4
+last_checked: '2026-12-06'

@@ -1,0 +1,10 @@
+kind: fact
+id: f-pbf-transfer-methods
+layer: real
+subject_id: cm-public-benefit-fund
+field: transfer_methods
+value: transfer_donate_or_sell
+display: The Fund’s shares may be transferred or donated to a third party, or sold in a registered public offering or private placement
+as_of: '2026-11-18'
+citation_id: cit-pro-pbf-transfer
+change_reason: new

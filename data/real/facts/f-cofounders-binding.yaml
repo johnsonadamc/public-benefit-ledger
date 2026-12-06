@@ -1,0 +1,10 @@
+kind: fact
+id: f-cofounders-binding
+layer: real
+subject_id: cm-cofounder-pledges
+field: legally_binding
+value: false
+display: Voluntary and revocable; the filing states the pledges are not legally binding obligations
+as_of: '2026-11-18'
+citation_id: cit-pro-cofounders-not-binding
+change_reason: new

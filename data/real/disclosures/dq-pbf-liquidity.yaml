@@ -4,7 +4,8 @@ layer: real
 subject_id: cm-public-benefit-fund
 question: When and how the Fund may sell or transfer its shares
 detail: Any schedule, lock-up or method for turning the Fund’s shares into money for giving.
-status: pending_check
+status: open
 checked_sources:
 - src-anthropic-public-benefit-fund
-last_checked: '2026-12-05'
+- src-sec-prospectus-424b4
+last_checked: '2026-12-06'

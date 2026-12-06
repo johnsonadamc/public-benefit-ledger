@@ -1,0 +1,11 @@
+kind: fact
+id: f-match-expense-2026-9m
+layer: real
+subject_id: cm-employee-equity-match
+field: expense_nine_months_2026
+value: 2100000000
+unit: usd
+display: $2.1 billion of donation matching expense in the nine months to September 30, 2026 (about 6% of operating expenses)
+as_of: '2026-11-18'
+citation_id: cit-pro-match-expense
+change_reason: new

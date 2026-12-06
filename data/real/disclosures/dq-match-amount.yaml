@@ -3,7 +3,8 @@ id: dq-match-amount
 layer: real
 subject_id: cm-employee-equity-match
 question: Shares pledged and matched to date
-status: pending_check
+status: open
 checked_sources:
 - src-anthropic-public-benefit-fund
-last_checked: '2026-12-05'
+- src-sec-prospectus-424b4
+last_checked: '2026-12-06'

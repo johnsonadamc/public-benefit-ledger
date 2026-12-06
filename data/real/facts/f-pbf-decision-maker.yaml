@@ -1,0 +1,10 @@
+kind: fact
+id: f-pbf-decision-maker
+layer: real
+subject_id: cm-public-benefit-fund
+field: decision_maker
+value: board_of_directors
+display: Anthropic’s board of directors decides the Fund’s allocations and distributions, until it approves a governance structure for the Fund; decisions are then expected to move to the Fund’s designated managers
+as_of: '2026-11-18'
+citation_id: cit-pro-pbf-decisions
+change_reason: new
