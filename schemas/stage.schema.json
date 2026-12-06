@@ -1,0 +1,36 @@
+{
+  "$id": "stage",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["kind", "id", "layer", "grant_id", "sequence", "amount", "planned_date", "payout_rule", "release_trigger", "state"],
+  "properties": {
+    "kind": { "const": "stage" },
+    "id": { "allOf": [{ "$ref": "common#/$defs/slug" }, { "pattern": "^st-" }] },
+    "layer": { "$ref": "common#/$defs/layer" },
+    "grant_id": { "$ref": "common#/$defs/slug" },
+    "sequence": { "type": "integer", "minimum": 1 },
+    "label": { "type": "string" },
+    "amount": { "$ref": "common#/$defs/money" },
+    "planned_date": { "$ref": "common#/$defs/date" },
+    "payout_rule": {
+      "type": "object", "additionalProperties": false, "required": ["type"],
+      "properties": {
+        "type": { "enum": ["threshold", "pro_rata", "on_receipt"] },
+        "floor_share": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 }
+      },
+      "if": { "properties": { "type": { "const": "pro_rata" } } }, "then": { "required": ["floor_share"] }
+    },
+    "release_trigger": {
+      "type": "object", "additionalProperties": false, "required": ["type"],
+      "properties": {
+        "type": { "enum": ["date", "criteria", "external_event"] },
+        "event_type": { "type": "string" },
+        "description": { "type": "string" }
+      },
+      "if": { "properties": { "type": { "const": "external_event" } } }, "then": { "required": ["event_type", "description"] }
+    },
+    "state": { "enum": ["planned", "eligible", "released", "partly_released", "withheld", "cancelled"] },
+    "released_amount": { "$ref": "common#/$defs/money" },
+    "state_event_ids": { "type": "array", "items": { "$ref": "common#/$defs/slug" } }
+  }
+}

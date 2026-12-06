@@ -1,0 +1,22 @@
+{
+  "$id": "disclosure",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["kind", "id", "layer", "subject_id", "question", "status", "last_checked"],
+  "properties": {
+    "kind": { "const": "disclosure" },
+    "id": { "allOf": [{ "$ref": "common#/$defs/slug" }, { "pattern": "^dq-" }] },
+    "layer": { "$ref": "common#/$defs/layer" },
+    "subject_id": { "$ref": "common#/$defs/slug" },
+    "question": { "type": "string" },
+    "detail": { "type": "string" },
+    "created_by_citation_id": { "$ref": "common#/$defs/slug" },
+    "status": { "enum": ["open", "resolved", "pending_check"] },
+    "resolved_by_fact_id": { "$ref": "common#/$defs/slug" },
+    "last_checked": { "$ref": "common#/$defs/date" },
+    "checked_sources": { "type": "array", "items": { "$ref": "common#/$defs/slug" } }
+  },
+  "allOf": [
+    { "if": { "properties": { "status": { "const": "resolved" } } }, "then": { "required": ["resolved_by_fact_id"] } }
+  ]
+}

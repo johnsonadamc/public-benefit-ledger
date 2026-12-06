@@ -1,0 +1,10 @@
+kind: fact
+id: f-pbf-use-restriction
+layer: real
+subject_id: cm-public-benefit-fund
+field: use_restriction
+value: no_lobbying_or_political_giving
+display: Equity held by the LLC will not be used for lobbying or political giving, in the US or abroad
+as_of: '2026-10-18'
+citation_id: cit-pbf-blog-no-lobbying
+change_reason: new

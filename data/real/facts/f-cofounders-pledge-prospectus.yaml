@@ -1,0 +1,11 @@
+kind: fact
+id: f-cofounders-pledge-prospectus
+layer: real
+subject_id: cm-cofounder-pledges
+field: pledge
+value: 80
+unit: percent_of_personal_equity
+display: 'Each co-founder: 80% of personal Anthropic equity, to philanthropic causes'
+as_of: '2026-11-18'
+citation_id: cit-pro-cofounders
+change_reason: new

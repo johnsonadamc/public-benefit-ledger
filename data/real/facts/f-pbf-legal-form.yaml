@@ -1,0 +1,10 @@
+kind: fact
+id: f-pbf-legal-form
+layer: real
+subject_id: cm-public-benefit-fund
+field: legal_form
+value: llc
+display: An LLC, not a 501(c)(3), chosen for flexibility between forms of giving
+as_of: '2026-10-18'
+citation_id: cit-pbf-blog-llc
+change_reason: new

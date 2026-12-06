@@ -1,0 +1,10 @@
+kind: event
+id: ev-cc-announced
+layer: real
+subject_id: cm-claude-corps
+event_type: announced
+date: '2026-06-11'
+date_qualifier: 'on'
+actor_id: org-anthropic
+citation_id: cit-cc-150m
+summary: Anthropic announces Claude Corps with an initial $150 million.

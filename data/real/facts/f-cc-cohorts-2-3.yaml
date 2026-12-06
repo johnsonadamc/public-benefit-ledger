@@ -1,0 +1,10 @@
+kind: fact
+id: f-cc-cohorts-2-3
+layer: real
+subject_id: cm-claude-corps
+field: later_cohorts
+value: 2027-03,2027-08
+display: Two further cohorts, starting March 2027 and August 2027
+as_of: '2026-06-11'
+citation_id: cit-cc-cohorts23
+change_reason: new

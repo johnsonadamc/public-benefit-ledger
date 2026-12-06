@@ -1,0 +1,13 @@
+kind: fact
+id: f-pbf-escalator-2026-11-18
+layer: real
+subject_id: cm-public-benefit-fund
+field: escalator
+value: 2
+unit: percent_of_shares
+display: Up to an additional 2% of then-outstanding shares, issued at the board's discretion, to the Fund or another designee
+as_of: '2026-11-18'
+citation_id: cit-pro-pbf-escalator
+supersedes_fact_id: f-pbf-escalator-2026-10-18
+change_reason: update
+reason_note: The prospectus states the framework as approved by the board and ties it to share-price milestones rather than an undefined baseline.

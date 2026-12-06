@@ -1,0 +1,34 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+<Base title="About the demonstration portfolio" demo>
+  <h1>Why this portfolio exists</h1>
+  <p class="lede">The real record of Anthropic’s public benefit commitments does not yet include grants, tranches or outcome data. This fictional portfolio shows how they could be tracked and reported if they were.</p>
+  <h2>What is real and what is not</h2>
+  <ul>
+    <li><strong>Fictional:</strong> the Bayline Transition Fund, every grantee, the employer that files a layoff notice, every amount, date, decision and measurement.</li>
+    <li><strong>Real:</strong> the setting (Pensacola, Florida), the measurement definitions, which are borrowed from established frameworks such as the federal WIOA performance indicators and the CFPB Financial Well-Being Scale, and the national statistics in each grant’s context panel, which link to their publishers.</li>
+    <li><strong>Not linked:</strong> nothing in this portfolio connects to a real Anthropic record. The demonstration programs are modeled on the shape of real ones, described in words only.</li>
+  </ul>
+  <h2>Why invented organizations</h2>
+  <p>Attaching made-up money or results to real Pensacola nonprofits would put words in their mouths, and someone searching an organization’s name could find a fictional grant attached to it. Every name here was chosen to avoid matching a real organization; if one does, please <a href="https://github.com/johnsonadamc/public-benefit-ledger/issues/new/choose">report it</a> and it will be changed.</p>
+  <h2>Why these programs</h2>
+  <p>The portfolio’s theme is helping people through job change driven by AI, so its programs are ordered by when they act: before job loss (an early-notice service started by a layoff notice), during (bridge payments), after (training, apprenticeships and an independent evaluation), and throughout (helping local nonprofits use AI, plus one unrestricted gift to a community anchor).</p>
+  <h2>The cases it shows</h2>
+  <ul>
+    <li>A tranche released by an outside event rather than a date.</li>
+    <li>A tranche released on schedule against federal workforce measures.</li>
+    <li>A tranche withheld because a criterion was missed, with the decision and the way back recorded.</li>
+    <li>A milestone renegotiated, keeping both the old and new thresholds and the reason.</li>
+    <li>A partial, pro-rata release with a floor.</li>
+    <li>A pilot that graduates to a larger grant because its evidence improved.</li>
+    <li>An unrestricted gift, because staging is not always the right tool.</li>
+  </ul>
+  <h2>Rules the data follows</h2>
+  <ul>
+    <li>A release criterion must be something the grantee at least partly controls. Measures it cannot control are reported as context, never used to hold back money.</li>
+    <li>Stage amounts add up to the grant total, and a stage cannot show as released unless its criteria were met or a documented decision overrides them. The build checks both.</li>
+    <li>Grants that address displacement report the same four core measures so their results compare.</li>
+    <li>Groups smaller than ten people are not reported.</li>
+  </ul>
+</Base>

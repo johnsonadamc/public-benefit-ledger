@@ -1,0 +1,24 @@
+---
+import Base from '../../../layouts/Base.astro';
+import StageStrip from '../../../components/StageStrip.astro';
+import { ledger, formatUsd, grantUrl, AI_EFFECT_LABELS } from '../../../lib/demo-data';
+
+export function getStaticPaths() {
+  const tags = [...new Set(ledger.all('grant').flatMap((g: any) => g.ai_effect))] as string[];
+  return tags.map((tag) => ({ params: { tag }, props: { tag, tags } }));
+}
+const { tag, tags } = Astro.props as any;
+const gs = ledger.all('grant').filter((g: any) => g.ai_effect.includes(tag));
+---
+<Base title={`Grants addressing: ${AI_EFFECT_LABELS[tag]}`} demo>
+  <p class="small muted"><a href="/demo/">Demonstration portfolio</a> / Filter</p>
+  <h1>Grants addressing: {AI_EFFECT_LABELS[tag]}</h1>
+  <ul class="filters">
+    <li><a href="/demo/">All grants</a></li>
+    {tags.map((t: string) => <li><a href={`/demo/effect/${t}/`} aria-current={t === tag ? 'page' : undefined}>{AI_EFFECT_LABELS[t]}</a></li>)}
+  </ul>
+  <div class="table-wrap"><table>
+    <thead><tr><th scope="col">Grant</th><th scope="col">Program</th><th scope="col" class="num">Total</th><th scope="col">Stages</th></tr></thead>
+    <tbody>{gs.map((g: any) => <tr><th scope="row"><a href={grantUrl(g.id)}>{g.title}</a></th><td>{ledger.get(g.program_id).name}</td><td class="num">{formatUsd(ledger.grantTotal(g.id))}</td><td><StageStrip stages={ledger.stagesOf(g.id)} /></td></tr>)}</tbody>
+  </table></div>
+</Base>

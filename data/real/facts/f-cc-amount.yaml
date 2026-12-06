@@ -1,0 +1,12 @@
+kind: fact
+id: f-cc-amount
+layer: real
+subject_id: cm-claude-corps
+field: amount
+value: 150000000
+unit: USD
+display: $150 million (initial)
+condition: Described as an initial commitment
+as_of: '2026-06-11'
+citation_id: cit-cc-150m
+change_reason: new

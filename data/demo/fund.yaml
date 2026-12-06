@@ -1,0 +1,55 @@
+# Illustrative data. These organizations and figures are fictional.
+- kind: source
+  id: src-demo-portfolio
+  layer: demo
+  title: Bayline Transition Fund records (fictional)
+  publisher: This site (illustrative)
+  doc_type: demo_document
+  published_date: '2026-12-05'
+  primary: false
+  illustrative: true
+  note: A stand-in for the grant agreements, reports and decision memos a real funder would hold. Every figure that cites it is fictional.
+- kind: citation
+  id: cit-demo-records
+  layer: demo
+  source_id: src-demo-portfolio
+  locator: Fictional grant files
+- kind: organization
+  id: org-demo-bayline
+  layer: demo
+  name: Bayline Transition Fund
+  org_kind: funder
+  city: Pensacola
+  state: FL
+  illustrative: true
+  description: A fictional fund that helps people in the Pensacola area through job changes driven by AI. It does not exist.
+- kind: commitment
+  id: cm-demo-bayline-fund
+  layer: demo
+  title: 'Bayline Transition Fund: AI transition portfolio'
+  summary: A fictional $10 million, three-year portfolio of grants in the Pensacola area, organized by when each program acts on job change.
+  committer_id: org-demo-bayline
+  type: cash
+  phase: 1
+  headline_field: amount
+  order: 1
+- kind: fact
+  id: f-demo-fund-amount
+  layer: demo
+  subject_id: cm-demo-bayline-fund
+  field: amount
+  value: 10000000
+  unit: USD
+  display: $10 million over three years
+  as_of: '2025-05-01'
+  citation_id: cit-demo-records
+  change_reason: new
+- kind: organization
+  id: org-demo-ferrisport
+  layer: demo
+  name: Ferrisport Claims Services
+  org_kind: employer
+  city: Pensacola
+  state: FL
+  illustrative: true
+  description: A fictional insurance-claims processing office whose layoff notice triggers the early-notice grant.

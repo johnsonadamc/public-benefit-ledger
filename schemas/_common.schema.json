@@ -1,0 +1,11 @@
+{
+  "$id": "common",
+  "$defs": {
+    "slug": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "maxLength": 80 },
+    "date": { "type": "string", "format": "date" },
+    "layer": { "enum": ["real", "demo", "context"] },
+    "ai_effect": { "enum": ["layoff", "reduced_entry_hiring", "task_or_wage_change", "regional_shock", "sharing_gains", "general_labor_disruption", "not_stated"] },
+    "evidence_level": { "enum": ["none", "pilot", "promising", "moderate", "strong"] },
+    "money": { "type": "number", "minimum": 0 }
+  }
+}

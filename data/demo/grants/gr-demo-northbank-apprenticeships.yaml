@@ -1,0 +1,411 @@
+# Illustrative data. These organizations and figures are fictional.
+- kind: grant
+  id: gr-demo-northbank-apprenticeships
+  layer: demo
+  currency: USD
+  program_id: prg-demo-transition-research
+  grantee_id: org-demo-northbank
+  title: Sector training and first-job apprenticeships
+  description: Sixteen-week training in healthcare administration and building trades, plus paid one-year apprenticeships reserved for people aged 22 to 25.
+  purpose: Give displaced workers a credential and young people a first full-time job.
+  funding_model: staged
+  evidence_level: moderate
+  approval_event_id: ev-demo-northbank-approved
+  planned_start: '2025-07-01'
+  planned_end: '2026-12-31'
+  beneficiary_location: Pensacola, Florida
+  ai_effect:
+  - layoff
+  - reduced_entry_hiring
+  affected_group: Displaced adults, and people aged 22 to 25 without a first full-time job
+  scenario: Every tranche released on schedule, with criteria drawn from the federal WIOA performance measures.
+  context_indicator_ids:
+  - ind-stanford-young-workers-2026
+  - ind-bls-reemployed-jan-2026
+- kind: fact
+  id: f-demo-northbank-apprenticeships-total
+  layer: demo
+  subject_id: gr-demo-northbank-apprenticeships
+  field: total_amount
+  value: 1200000
+  unit: USD
+  display: $1,200,000
+  as_of: '2025-07-01'
+  citation_id: cit-demo-records
+  change_reason: new
+- kind: event
+  id: ev-demo-northbank-approved
+  layer: demo
+  citation_id: cit-demo-records
+  subject_id: gr-demo-northbank-apprenticeships
+  event_type: approved
+  date: '2025-06-20'
+  actor_id: org-demo-bayline
+  summary: 'Grant approved: $1,200,000 in three stages.'
+  rationale: Sector-based training has the strongest evidence in the portfolio. Apprenticeship slots reserved for ages 22 to 25 respond to evidence that AI first shows up as reduced hiring of young workers.
+- kind: event
+  id: ev-demo-northbank-s1
+  layer: demo
+  citation_id: cit-demo-records
+  subject_id: st-demo-northbank-1
+  event_type: released
+  date: '2025-07-10'
+  actor_id: org-demo-bayline
+  summary: 'Stage 1 released: $400,000.'
+- kind: event
+  id: ev-demo-northbank-s2
+  layer: demo
+  citation_id: cit-demo-records
+  subject_id: st-demo-northbank-2
+  event_type: released
+  date: '2026-01-20'
+  actor_id: org-demo-bayline
+  summary: 'Stage 2 released: $400,000.'
+- kind: event
+  id: ev-demo-northbank-s3
+  layer: demo
+  citation_id: cit-demo-records
+  subject_id: st-demo-northbank-3
+  event_type: released
+  date: '2026-10-27'
+  actor_id: org-demo-bayline
+  summary: 'Stage 3 released: $400,000. Credential attainment 61%.'
+- kind: metric
+  id: m-demo-northbank-enrolled
+  layer: demo
+  grant_id: gr-demo-northbank-apprenticeships
+  name: Participants enrolled
+  definition: Cumulative participants enrolled in training or apprenticeships.
+  measure_type: unit
+  unit: people
+  direction: higher_is_better
+  level: output
+  rba_question: How much
+  grantee_controls: 'yes'
+  data_owner: Northbank Apprenticeship Works
+  measurements:
+  - period: 2025-Q3
+    value: 31
+    verification: self_reported
+  - period: 2025-Q4
+    value: 64
+    verification: self_reported
+  - period: 2026-Q1
+    value: 88
+    verification: self_reported
+  - period: 2026-Q2
+    value: 109
+    verification: self_reported
+  - period: 2026-Q3
+    value: 124
+    verification: self_reported
+  frequency: quarterly
+- kind: metric
+  id: m-demo-northbank-skills
+  layer: demo
+  grant_id: gr-demo-northbank-apprenticeships
+  name: Measurable skill gains
+  definition: Participants with a documented skill gain ÷ participants in training.
+  measure_type: percentage
+  unit: '%'
+  direction: higher_is_better
+  level: output
+  rba_question: How well
+  grantee_controls: partly
+  framework_ref: 'WIOA primary indicator: measurable skill gains'
+  framework_url: https://www.dol.gov/agencies/eta/performance/performance-indicators
+  data_owner: Northbank Apprenticeship Works
+  measurements:
+  - period: 2025-Q3
+    value: 44
+    verification: self_reported
+  - period: 2025-Q4
+    value: 57
+    verification: self_reported
+  - period: 2026-Q1
+    value: 59
+    verification: self_reported
+  - period: 2026-Q2
+    value: 62
+    verification: self_reported
+  - period: 2026-Q3
+    value: 63
+    verification: self_reported
+  frequency: quarterly
+- kind: metric
+  id: m-demo-northbank-credential
+  layer: demo
+  grant_id: gr-demo-northbank-apprenticeships
+  name: Credential attainment
+  definition: Exiters who earn a recognized credential within a year ÷ exiters.
+  measure_type: percentage
+  unit: '%'
+  direction: higher_is_better
+  level: outcome
+  rba_question: Is anyone better off
+  grantee_controls: partly
+  framework_ref: 'WIOA primary indicator: credential attainment'
+  framework_url: https://www.dol.gov/agencies/eta/performance/performance-indicators
+  data_owner: Northbank Apprenticeship Works
+  measurements:
+  - period: 2026-Q1
+    value: 52
+    verification: independently_verified
+  - period: 2026-Q2
+    value: 58
+    verification: independently_verified
+  - period: 2026-Q3
+    value: 61
+    verification: independently_verified
+  frequency: quarterly
+- kind: metric
+  id: m-demo-northbank-employment-q2
+  layer: demo
+  grant_id: gr-demo-northbank-apprenticeships
+  name: Employment rate in the second quarter after exit
+  definition: Exiters employed in the second quarter after exit ÷ exiters.
+  measure_type: percentage
+  unit: '%'
+  direction: higher_is_better
+  level: outcome
+  rba_question: Is anyone better off
+  grantee_controls: partly
+  framework_ref: 'WIOA primary indicator: employment rate Q2 after exit'
+  framework_url: https://www.dol.gov/agencies/eta/performance/performance-indicators
+  data_owner: Northbank Apprenticeship Works
+  measurements:
+  - period: 2026-Q2
+    value: 71
+    verification: independently_verified
+  - period: 2026-Q3
+    value: 74
+    verification: independently_verified
+  frequency: quarterly
+- kind: metric
+  id: m-demo-northbank-reemployment-weeks
+  layer: demo
+  grant_id: gr-demo-northbank-apprenticeships
+  name: Time to reemployment
+  definition: Median weeks from last day of work to start of a new job, among participants reemployed in the period.
+  measure_type: unit
+  unit: weeks
+  direction: lower_is_better
+  level: outcome
+  rba_question: How well
+  framework_ref: BLS Displaced Worker Survey (weeks without work)
+  framework_url: https://www.bls.gov/news.release/archives/disp_08272026.htm
+  data_owner: Northbank Apprenticeship Works
+  measurements:
+  - period: 2026-Q1
+    value: 19
+    verification: self_reported
+  - period: 2026-Q2
+    value: 17
+    verification: self_reported
+  - period: 2026-Q3
+    value: 16
+    verification: self_reported
+  core_set: ai_transition
+  frequency: quarterly
+  grantee_controls: partly
+- kind: metric
+  id: m-demo-northbank-earnings-recovery
+  layer: demo
+  grant_id: gr-demo-northbank-apprenticeships
+  name: Earnings recovery
+  definition: Median new quarterly earnings as a share of quarterly earnings before job loss, among reemployed participants.
+  measure_type: percentage
+  unit: '%'
+  direction: higher_is_better
+  level: outcome
+  rba_question: Is anyone better off
+  framework_ref: Pre-displacement earnings baseline, as used in wage-insurance studies
+  framework_url: https://andrew.cmu.edu/user/bkovak/WI_NonTechnical_Summary.pdf
+  data_owner: Northbank Apprenticeship Works
+  measurements:
+  - period: 2026-Q1
+    value: 84
+    verification: self_reported
+  - period: 2026-Q2
+    value: 87
+    verification: self_reported
+  - period: 2026-Q3
+    value: 90
+    verification: self_reported
+  core_set: ai_transition
+  frequency: quarterly
+  grantee_controls: partly
+- kind: metric
+  id: m-demo-northbank-first-job-entry
+  layer: demo
+  grant_id: gr-demo-northbank-apprenticeships
+  name: First-job entry rate, ages 22 to 25
+  definition: Share of participants aged 22 to 25 with no prior full-time job who start one within two quarters of enrolling.
+  measure_type: percentage
+  unit: '%'
+  direction: higher_is_better
+  level: outcome
+  rba_question: Is anyone better off
+  framework_ref: Measure designed for this portfolio; motivated by Brynjolfsson, Chandar and Chen (2026), who find AI’s effect shows as reduced hiring of young workers
+  framework_url: https://digitaleconomy.stanford.edu/app/uploads/2026/08/Canaries_August2026.pdf
+  data_owner: Northbank Apprenticeship Works
+  measurements:
+  - period: 2025-Q4
+    value: 24
+    verification: self_reported
+  - period: 2026-Q1
+    value: 39
+    verification: self_reported
+  - period: 2026-Q2
+    value: 52
+    verification: self_reported
+  - period: 2026-Q3
+    value: 58
+    verification: self_reported
+  core_set: ai_transition
+  frequency: quarterly
+  grantee_controls: partly
+- kind: metric
+  id: m-demo-northbank-equal-pay
+  layer: demo
+  grant_id: gr-demo-northbank-apprenticeships
+  name: Share reemployed at equal or higher pay
+  definition: Share of reemployed participants whose new pay is at least their pay before job loss.
+  measure_type: percentage
+  unit: '%'
+  direction: higher_is_better
+  level: outcome
+  rba_question: Is anyone better off
+  framework_ref: BLS Displaced Worker Survey (earning as much or more)
+  framework_url: https://www.bls.gov/news.release/archives/disp_08272026.htm
+  data_owner: Northbank Apprenticeship Works
+  measurements:
+  - period: 2026-Q1
+    value: 35
+    verification: self_reported
+  - period: 2026-Q2
+    value: 41
+    verification: self_reported
+  - period: 2026-Q3
+    value: 44
+    verification: self_reported
+  core_set: ai_transition
+  frequency: quarterly
+  grantee_controls: partly
+- kind: stage
+  id: st-demo-northbank-1
+  layer: demo
+  grant_id: gr-demo-northbank-apprenticeships
+  sequence: 1
+  label: Cohort 1 start
+  amount: 400000
+  planned_date: '2025-07-15'
+  payout_rule:
+    type: threshold
+  release_trigger:
+    type: date
+  state: released
+  released_amount: 400000
+  state_event_ids:
+  - ev-demo-northbank-s1
+- kind: stage
+  id: st-demo-northbank-2
+  layer: demo
+  grant_id: gr-demo-northbank-apprenticeships
+  sequence: 2
+  label: Enrollment and skills
+  amount: 400000
+  planned_date: '2026-01-31'
+  payout_rule:
+    type: threshold
+  release_trigger:
+    type: criteria
+  state: released
+  released_amount: 400000
+  state_event_ids:
+  - ev-demo-northbank-s2
+- kind: fact
+  id: f-demo-northbank-enrolled-threshold
+  layer: demo
+  subject_id: cr-demo-northbank-enrolled
+  field: threshold
+  value: 60
+  unit: people
+  display: 60 participants
+  as_of: '2025-07-01'
+  citation_id: cit-demo-records
+  change_reason: new
+- kind: criterion
+  id: cr-demo-northbank-enrolled
+  layer: demo
+  stage_id: st-demo-northbank-2
+  description: At least 60 participants enrolled
+  criterion_kind: output
+  grantee_controls: 'yes'
+  metric_id: m-demo-northbank-enrolled
+  operator: at_least
+  period: 2025-Q4
+  evidence_required: Enrollment roster
+  threshold_fact_id: f-demo-northbank-enrolled-threshold
+- kind: fact
+  id: f-demo-northbank-skills-threshold
+  layer: demo
+  subject_id: cr-demo-northbank-skills
+  field: threshold
+  value: 50
+  unit: '%'
+  display: 50% of participants
+  as_of: '2025-07-01'
+  citation_id: cit-demo-records
+  change_reason: new
+- kind: criterion
+  id: cr-demo-northbank-skills
+  layer: demo
+  stage_id: st-demo-northbank-2
+  description: At least 50% achieve a measurable skill gain
+  criterion_kind: output
+  grantee_controls: partly
+  metric_id: m-demo-northbank-skills
+  operator: at_least
+  period: 2025-Q4
+  evidence_required: Assessment records
+  threshold_fact_id: f-demo-northbank-skills-threshold
+- kind: stage
+  id: st-demo-northbank-3
+  layer: demo
+  grant_id: gr-demo-northbank-apprenticeships
+  sequence: 3
+  label: Credentials
+  amount: 400000
+  planned_date: '2026-10-31'
+  payout_rule:
+    type: threshold
+  release_trigger:
+    type: criteria
+  state: released
+  released_amount: 400000
+  state_event_ids:
+  - ev-demo-northbank-s3
+- kind: fact
+  id: f-demo-northbank-credential-threshold
+  layer: demo
+  subject_id: cr-demo-northbank-credential
+  field: threshold
+  value: 55
+  unit: '%'
+  display: 55% of exiters
+  as_of: '2025-07-01'
+  citation_id: cit-demo-records
+  change_reason: new
+- kind: criterion
+  id: cr-demo-northbank-credential
+  layer: demo
+  stage_id: st-demo-northbank-3
+  description: At least 55% of exiters earn a recognized credential
+  criterion_kind: outcome
+  grantee_controls: partly
+  metric_id: m-demo-northbank-credential
+  operator: at_least
+  period: 2026-Q3
+  evidence_required: Credential records from issuing bodies
+  threshold_fact_id: f-demo-northbank-credential-threshold

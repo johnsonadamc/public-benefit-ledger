@@ -1,0 +1,8 @@
+kind: organization
+id: org-anthropic-cofounders
+layer: real
+name: Anthropic's co-founders
+org_kind: group
+parent_id: org-anthropic
+illustrative: false
+description: The seven co-founders named in the prospectus, acting in a personal capacity.

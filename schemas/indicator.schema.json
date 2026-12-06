@@ -1,0 +1,21 @@
+{
+  "$id": "indicator",
+  "description": "A dated public statistic shown beside demonstration results as context. Never a release criterion; never attributed to a grant.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["kind", "id", "layer", "name", "value", "unit", "period", "geography", "citation_id", "snapshot_date"],
+  "properties": {
+    "kind": { "const": "indicator" },
+    "id": { "allOf": [{ "$ref": "common#/$defs/slug" }, { "pattern": "^ind-" }] },
+    "layer": { "const": "context" },
+    "name": { "type": "string" },
+    "value": { "type": "number" },
+    "unit": { "type": "string" },
+    "display": { "type": "string" },
+    "period": { "type": "string" },
+    "geography": { "type": "string" },
+    "citation_id": { "$ref": "common#/$defs/slug" },
+    "snapshot_date": { "$ref": "common#/$defs/date" },
+    "related_core_metric": { "type": "string" }
+  }
+}

@@ -1,0 +1,9 @@
+kind: disclosure
+id: dq-efrf-schedule
+layer: real
+subject_id: cm-economic-futures-research-fund
+question: Period over which the $200 million will be spent
+status: open
+checked_sources:
+- src-anthropic-efrf-agenda
+last_checked: '2026-12-05'

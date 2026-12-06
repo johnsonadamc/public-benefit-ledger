@@ -1,0 +1,9 @@
+kind: organization
+id: org-public-benefit-fund
+layer: real
+name: Anthropic Public Benefit Fund, LLC
+short_name: Public Benefit Fund
+org_kind: subsidiary
+parent_id: org-anthropic
+illustrative: false
+description: A wholly owned LLC of Anthropic that holds equity committed to the public benefit.

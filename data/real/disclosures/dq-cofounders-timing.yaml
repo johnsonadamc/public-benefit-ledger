@@ -1,0 +1,9 @@
+kind: disclosure
+id: dq-cofounders-timing
+layer: real
+subject_id: cm-cofounder-pledges
+question: When pledged equity will be given, and to whom
+status: open
+checked_sources:
+- src-anthropic-public-benefit-fund
+last_checked: '2026-12-05'

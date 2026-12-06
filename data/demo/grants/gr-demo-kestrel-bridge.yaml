@@ -1,0 +1,407 @@
+# Illustrative data. These organizations and figures are fictional.
+- kind: grant
+  id: gr-demo-kestrel-bridge
+  layer: demo
+  currency: USD
+  program_id: prg-demo-direct-support
+  grantee_id: org-demo-kestrel
+  title: Monthly bridge payments after unemployment benefits end
+  description: $600 a month for up to 12 months to displaced workers whose state unemployment benefits have run out, with optional financial coaching.
+  purpose: Keep households stable while people retrain or search, so they do not take the first job out of necessity.
+  funding_model: staged
+  evidence_level: pilot
+  approval_event_id: ev-demo-kestrel-approved
+  planned_start: '2025-07-01'
+  planned_end: '2026-12-31'
+  beneficiary_location: Escambia and Santa Rosa counties, Florida
+  ai_effect:
+  - layoff
+  affected_group: About 180 displaced workers who have exhausted unemployment benefits
+  scenario: A tranche withheld because a release criterion was missed, with the decision and the path back documented.
+  context_indicator_ids:
+  - ind-bls-reemployed-jan-2026
+  - ind-bls-equal-pay-jan-2026
+- kind: fact
+  id: f-demo-kestrel-bridge-total
+  layer: demo
+  subject_id: gr-demo-kestrel-bridge
+  field: total_amount
+  value: 1500000
+  unit: USD
+  display: $1,500,000
+  as_of: '2025-07-01'
+  citation_id: cit-demo-records
+  change_reason: new
+- kind: event
+  id: ev-demo-kestrel-approved
+  layer: demo
+  citation_id: cit-demo-records
+  subject_id: gr-demo-kestrel-bridge
+  event_type: approved
+  date: '2025-06-20'
+  actor_id: org-demo-bayline
+  summary: 'Grant approved: $1,500,000 in three stages.'
+  rationale: Cash support has strong evidence for household stability, weaker evidence for job outcomes; treated as a pilot. Release tied to payment reliability, which the grantee controls, not to reemployment, which it does not.
+- kind: event
+  id: ev-demo-kestrel-s1
+  layer: demo
+  citation_id: cit-demo-records
+  subject_id: st-demo-kestrel-1
+  event_type: released
+  date: '2025-07-10'
+  actor_id: org-demo-bayline
+  summary: 'Stage 1 released: $500,000.'
+- kind: event
+  id: ev-demo-kestrel-s2
+  layer: demo
+  citation_id: cit-demo-records
+  subject_id: st-demo-kestrel-2
+  event_type: released
+  date: '2026-01-14'
+  actor_id: org-demo-bayline
+  summary: 'Stage 2 released: $500,000. On-time payments 99.1% in Q4 2025.'
+- kind: event
+  id: ev-demo-kestrel-s3-withheld
+  layer: demo
+  citation_id: cit-demo-records
+  subject_id: st-demo-kestrel-3
+  event_type: withheld
+  date: '2026-07-21'
+  actor_id: org-demo-bayline
+  summary: 'Stage 3 withheld: on-time payments were 91.4% in Q2 2026, below the 98% criterion.'
+  rationale: A payment processor change in April delayed two runs. Recipients were made whole with a one-time late-payment credit paid from the grantee’s own funds. The committee withheld the stage rather than waive the criterion, accepted a corrective plan on July 30, and will release the stage if Q3 and Q4 2026 each meet 98%. Q3 came in at 99.6%; Q4 is due in January 2027.
+- kind: metric
+  id: m-demo-kestrel-ontime
+  layer: demo
+  grant_id: gr-demo-kestrel-bridge
+  name: Scheduled payments delivered on time
+  definition: Payments deposited by the scheduled date ÷ payments scheduled.
+  measure_type: percentage
+  unit: '%'
+  direction: higher_is_better
+  level: output
+  rba_question: How well
+  grantee_controls: 'yes'
+  data_owner: Kestrel Bridge Payments
+  measurements:
+  - period: 2025-Q3
+    value: 99.4
+    verification: independently_verified
+  - period: 2025-Q4
+    value: 99.1
+    verification: independently_verified
+  - period: 2026-Q1
+    value: 97.9
+    verification: independently_verified
+  - period: 2026-Q2
+    value: 91.4
+    verification: independently_verified
+    note: Processor migration in April delayed two payment runs by four to six days.
+  - period: 2026-Q3
+    value: 99.6
+    verification: independently_verified
+  frequency: quarterly
+- kind: metric
+  id: m-demo-kestrel-enrolled
+  layer: demo
+  grant_id: gr-demo-kestrel-bridge
+  name: Recipients enrolled
+  definition: People receiving payments at quarter end.
+  measure_type: unit
+  unit: people
+  direction: higher_is_better
+  level: output
+  rba_question: How much
+  grantee_controls: partly
+  data_owner: Kestrel Bridge Payments
+  measurements:
+  - period: 2025-Q3
+    value: 96
+    verification: self_reported
+  - period: 2025-Q4
+    value: 171
+    verification: self_reported
+  - period: 2026-Q1
+    value: 182
+    verification: self_reported
+  - period: 2026-Q2
+    value: 179
+    verification: self_reported
+  - period: 2026-Q3
+    value: 168
+    verification: self_reported
+  frequency: quarterly
+- kind: metric
+  id: m-demo-kestrel-admin
+  layer: demo
+  grant_id: gr-demo-kestrel-bridge
+  name: Administrative cost per dollar delivered
+  definition: Program administration cost ÷ dollars paid to recipients, year to date.
+  measure_type: ratio
+  unit: $ per $1
+  direction: lower_is_better
+  level: output
+  rba_question: How well
+  grantee_controls: 'yes'
+  data_owner: Kestrel Bridge Payments
+  measurements:
+  - period: 2025-Q3
+    value: 0.19
+    verification: audited
+  - period: 2025-Q4
+    value: 0.12
+    verification: audited
+  - period: 2026-Q1
+    value: 0.1
+    verification: audited
+  - period: 2026-Q2
+    value: 0.11
+    verification: audited
+  - period: 2026-Q3
+    value: 0.09
+    verification: audited
+  frequency: quarterly
+- kind: metric
+  id: m-demo-kestrel-wellbeing
+  layer: demo
+  grant_id: gr-demo-kestrel-bridge
+  name: Financial well-being score
+  definition: CFPB Financial Well-Being Scale, five-item version, median score (0 to 100).
+  measure_type: unit
+  unit: score
+  direction: higher_is_better
+  level: outcome
+  rba_question: Is anyone better off
+  grantee_controls: partly
+  framework_ref: CFPB Financial Well-Being Scale
+  framework_url: https://files.consumerfinance.gov/f/201512_cfpb_financial-well-being-user-guide-scale.pdf
+  baseline:
+    value: 38
+    period: 2025-Q3
+  frequency: semiannual
+  data_owner: Kestrel Bridge Payments
+  measurements:
+  - period: 2025-Q4
+    value: 44
+    verification: self_reported
+  - period: 2026-Q2
+    value: 47
+    verification: self_reported
+- kind: metric
+  id: m-demo-kestrel-reemployment-weeks
+  layer: demo
+  grant_id: gr-demo-kestrel-bridge
+  name: Time to reemployment
+  definition: Median weeks from last day of work to start of a new job, among participants reemployed in the period.
+  measure_type: unit
+  unit: weeks
+  direction: lower_is_better
+  level: outcome
+  rba_question: How well
+  framework_ref: BLS Displaced Worker Survey (weeks without work)
+  framework_url: https://www.bls.gov/news.release/archives/disp_08272026.htm
+  data_owner: Kestrel Bridge Payments
+  measurements:
+  - period: 2025-Q4
+    value: 31
+    verification: self_reported
+  - period: 2026-Q1
+    value: 27
+    verification: self_reported
+  - period: 2026-Q2
+    value: 24
+    verification: self_reported
+  - period: 2026-Q3
+    value: 22
+    verification: self_reported
+  core_set: ai_transition
+  frequency: quarterly
+  grantee_controls: partly
+- kind: metric
+  id: m-demo-kestrel-earnings-recovery
+  layer: demo
+  grant_id: gr-demo-kestrel-bridge
+  name: Earnings recovery
+  definition: Median new quarterly earnings as a share of quarterly earnings before job loss, among reemployed participants.
+  measure_type: percentage
+  unit: '%'
+  direction: higher_is_better
+  level: outcome
+  rba_question: Is anyone better off
+  framework_ref: Pre-displacement earnings baseline, as used in wage-insurance studies
+  framework_url: https://andrew.cmu.edu/user/bkovak/WI_NonTechnical_Summary.pdf
+  data_owner: Kestrel Bridge Payments
+  measurements:
+  - period: 2025-Q4
+    value: 79
+    verification: self_reported
+  - period: 2026-Q1
+    value: 82
+    verification: self_reported
+  - period: 2026-Q2
+    value: 84
+    verification: self_reported
+  - period: 2026-Q3
+    value: 86
+    verification: self_reported
+  core_set: ai_transition
+  frequency: quarterly
+  grantee_controls: partly
+- kind: metric
+  id: m-demo-kestrel-first-job-entry
+  layer: demo
+  grant_id: gr-demo-kestrel-bridge
+  name: First-job entry rate, ages 22 to 25
+  definition: Share of participants aged 22 to 25 with no prior full-time job who start one within two quarters of enrolling.
+  measure_type: percentage
+  unit: '%'
+  direction: higher_is_better
+  level: outcome
+  rba_question: Is anyone better off
+  framework_ref: Measure designed for this portfolio; motivated by Brynjolfsson, Chandar and Chen (2026), who find AI’s effect shows as reduced hiring of young workers
+  framework_url: https://digitaleconomy.stanford.edu/app/uploads/2026/08/Canaries_August2026.pdf
+  data_owner: Kestrel Bridge Payments
+  measurements:
+  - period: 2025-Q4
+    value: null
+    verification: self_reported
+    note: 'Suppressed: fewer than 10 participants in this group'
+  - period: 2026-Q1
+    value: null
+    verification: self_reported
+    note: 'Suppressed: fewer than 10 participants in this group'
+  - period: 2026-Q2
+    value: null
+    verification: self_reported
+    note: 'Suppressed: fewer than 10 participants in this group'
+  - period: 2026-Q3
+    value: null
+    verification: self_reported
+    note: 'Suppressed: fewer than 10 participants in this group'
+  core_set: ai_transition
+  frequency: quarterly
+  grantee_controls: partly
+- kind: metric
+  id: m-demo-kestrel-equal-pay
+  layer: demo
+  grant_id: gr-demo-kestrel-bridge
+  name: Share reemployed at equal or higher pay
+  definition: Share of reemployed participants whose new pay is at least their pay before job loss.
+  measure_type: percentage
+  unit: '%'
+  direction: higher_is_better
+  level: outcome
+  rba_question: Is anyone better off
+  framework_ref: BLS Displaced Worker Survey (earning as much or more)
+  framework_url: https://www.bls.gov/news.release/archives/disp_08272026.htm
+  data_owner: Kestrel Bridge Payments
+  measurements:
+  - period: 2025-Q4
+    value: 29
+    verification: self_reported
+  - period: 2026-Q1
+    value: 33
+    verification: self_reported
+  - period: 2026-Q2
+    value: 36
+    verification: self_reported
+  - period: 2026-Q3
+    value: 39
+    verification: self_reported
+  core_set: ai_transition
+  frequency: quarterly
+  grantee_controls: partly
+- kind: stage
+  id: st-demo-kestrel-1
+  layer: demo
+  grant_id: gr-demo-kestrel-bridge
+  sequence: 1
+  label: Start-up and first payments
+  amount: 500000
+  planned_date: '2025-07-15'
+  payout_rule:
+    type: threshold
+  release_trigger:
+    type: date
+  state: released
+  released_amount: 500000
+  state_event_ids:
+  - ev-demo-kestrel-s1
+- kind: stage
+  id: st-demo-kestrel-2
+  layer: demo
+  grant_id: gr-demo-kestrel-bridge
+  sequence: 2
+  label: Second half-year
+  amount: 500000
+  planned_date: '2026-01-15'
+  payout_rule:
+    type: threshold
+  release_trigger:
+    type: criteria
+  state: released
+  released_amount: 500000
+  state_event_ids:
+  - ev-demo-kestrel-s2
+- kind: fact
+  id: f-demo-kestrel-ontime-1-threshold
+  layer: demo
+  subject_id: cr-demo-kestrel-ontime-1
+  field: threshold
+  value: 98
+  unit: '%'
+  display: 98% on time
+  as_of: '2025-07-01'
+  citation_id: cit-demo-records
+  change_reason: new
+- kind: criterion
+  id: cr-demo-kestrel-ontime-1
+  layer: demo
+  stage_id: st-demo-kestrel-2
+  description: At least 98% of scheduled payments delivered on time in the quarter
+  criterion_kind: output
+  grantee_controls: 'yes'
+  metric_id: m-demo-kestrel-ontime
+  operator: at_least
+  period: 2025-Q4
+  evidence_required: Payment processor ledger reconciled to the schedule
+  threshold_fact_id: f-demo-kestrel-ontime-1-threshold
+- kind: stage
+  id: st-demo-kestrel-3
+  layer: demo
+  grant_id: gr-demo-kestrel-bridge
+  sequence: 3
+  label: Final half-year
+  amount: 500000
+  planned_date: '2026-07-15'
+  payout_rule:
+    type: threshold
+  release_trigger:
+    type: criteria
+  state: withheld
+  released_amount: 0
+  state_event_ids:
+  - ev-demo-kestrel-s3-withheld
+- kind: fact
+  id: f-demo-kestrel-ontime-2-threshold
+  layer: demo
+  subject_id: cr-demo-kestrel-ontime-2
+  field: threshold
+  value: 98
+  unit: '%'
+  display: 98% on time
+  as_of: '2025-07-01'
+  citation_id: cit-demo-records
+  change_reason: new
+- kind: criterion
+  id: cr-demo-kestrel-ontime-2
+  layer: demo
+  stage_id: st-demo-kestrel-3
+  description: At least 98% of scheduled payments delivered on time in the quarter
+  criterion_kind: output
+  grantee_controls: 'yes'
+  metric_id: m-demo-kestrel-ontime
+  operator: at_least
+  period: 2026-Q2
+  evidence_required: Payment processor ledger reconciled to the schedule
+  threshold_fact_id: f-demo-kestrel-ontime-2-threshold

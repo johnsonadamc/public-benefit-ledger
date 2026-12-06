@@ -1,0 +1,10 @@
+kind: fact
+id: f-pbf-affected-group
+layer: real
+subject_id: cm-public-benefit-fund
+field: affected_group
+value: workers
+display: Workers who could face instability from AI
+as_of: '2026-10-18'
+citation_id: cit-pbf-blog-labor
+change_reason: new

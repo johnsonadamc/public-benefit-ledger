@@ -1,0 +1,12 @@
+kind: fact
+id: f-pbf-equity-2026-10-18
+layer: real
+subject_id: cm-public-benefit-fund
+field: equity
+value: 5
+unit: percent_of_shares
+display: 5% of Anthropic’s shares
+condition: Subject to stockholder approval
+as_of: '2026-10-18'
+citation_id: cit-pbf-blog-5pct
+change_reason: new

@@ -1,0 +1,79 @@
+# Real public statistics shown as dated context beside the demonstration. Never a release criterion.
+- kind: source
+  id: src-bls-displacement-2026
+  layer: context
+  title: 'Worker Displacement: 2023-2025'
+  publisher: U.S. Bureau of Labor Statistics
+  doc_type: statistical_release
+  format: html
+  url: https://www.bls.gov/news.release/archives/disp_08272026.htm
+  published_date: '2026-08-27'
+  retrieved_at: '2026-12-05'
+  primary: true
+  illustrative: false
+- kind: source
+  id: src-stanford-canaries-2026
+  layer: context
+  title: Canaries in the Coal Mine? Six Facts about the Recent Employment Effects of Artificial Intelligence (August 2026 update)
+  publisher: Stanford Digital Economy Lab (Brynjolfsson, Chandar and Chen)
+  doc_type: research_paper
+  format: pdf
+  url: https://digitaleconomy.stanford.edu/app/uploads/2026/08/Canaries_August2026.pdf
+  published_date: '2026-08-01'
+  retrieved_at: '2026-12-05'
+  primary: true
+  illustrative: false
+- kind: citation
+  id: cit-bls-reemployed
+  layer: context
+  source_id: src-bls-displacement-2026
+  locator: Summary
+  quote: In January 2026, 66.1 percent of long-tenured workers displaced from 2023 to 2025 were reemployed.
+- kind: citation
+  id: cit-bls-equal-pay
+  layer: context
+  source_id: src-bls-displacement-2026
+  locator: Summary
+  quote: about 49 percent were earning as much or more than they did at their lost job
+- kind: citation
+  id: cit-stanford-young
+  layer: context
+  source_id: src-stanford-canaries-2026
+  locator: Abstract
+  quote: employment of young workers (ages 22–25) in AI-exposed occupations now stands 19% below
+- kind: indicator
+  id: ind-bls-reemployed-jan-2026
+  layer: context
+  name: Long-tenured displaced workers reemployed
+  value: 66.1
+  unit: '%'
+  display: 66.1%
+  period: January 2026 (workers displaced 2023 to 2025)
+  geography: United States
+  citation_id: cit-bls-reemployed
+  snapshot_date: '2026-12-05'
+  related_core_metric: Share reemployed at equal or higher pay
+- kind: indicator
+  id: ind-bls-equal-pay-jan-2026
+  layer: context
+  name: Reemployed full-time workers earning as much or more than before
+  value: 49
+  unit: '%'
+  display: About 49%
+  period: January 2026
+  geography: United States
+  citation_id: cit-bls-equal-pay
+  snapshot_date: '2026-12-05'
+  related_core_metric: Share reemployed at equal or higher pay
+- kind: indicator
+  id: ind-stanford-young-workers-2026
+  layer: context
+  name: Employment of workers aged 22 to 25 in AI-exposed occupations, relative to less-exposed peers
+  value: -19
+  unit: '%'
+  display: 19% below
+  period: June 2026
+  geography: United States
+  citation_id: cit-stanford-young
+  snapshot_date: '2026-12-05'
+  related_core_metric: First-job entry rate, ages 22 to 25

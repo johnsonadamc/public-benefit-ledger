@@ -1,0 +1,24 @@
+{
+  "$id": "criterion",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["kind", "id", "layer", "stage_id", "description", "criterion_kind", "grantee_controls", "operator", "evidence_required"],
+  "properties": {
+    "kind": { "const": "criterion" },
+    "id": { "allOf": [{ "$ref": "common#/$defs/slug" }, { "pattern": "^cr-" }] },
+    "layer": { "$ref": "common#/$defs/layer" },
+    "stage_id": { "$ref": "common#/$defs/slug" },
+    "description": { "type": "string" },
+    "criterion_kind": { "enum": ["implementation", "output", "outcome"] },
+    "grantee_controls": { "enum": ["yes", "partly", "no"] },
+    "metric_id": { "$ref": "common#/$defs/slug" },
+    "operator": { "enum": ["at_least", "at_most", "delivered"] },
+    "threshold_fact_id": { "$ref": "common#/$defs/slug", "description": "Threshold lives in a Fact so a renegotiation supersedes it with a reason." },
+    "period": { "type": "string", "description": "Which measurement period is tested, e.g. 2026-Q1." },
+    "evidence_required": { "type": "string" },
+    "graduation": { "type": "boolean", "description": "A graduation test for a follow-on grant rather than a release test." }
+  },
+  "allOf": [
+    { "if": { "properties": { "operator": { "enum": ["at_least", "at_most"] } } }, "then": { "required": ["metric_id", "threshold_fact_id", "period"] } }
+  ]
+}

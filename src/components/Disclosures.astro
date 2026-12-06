@@ -1,0 +1,26 @@
+---
+import { ledger, formatDate, factUrl } from '../lib/data';
+import NotDisclosed from './NotDisclosed.astro';
+interface Props { items: any[] }
+const { items } = Astro.props;
+const order: Record<string, number> = { open: 0, pending_check: 1, resolved: 2 };
+const sorted = [...items].sort((a, b) => order[a.status] - order[b.status]);
+---
+<ul class="disclosures" style="padding-left:1.1rem">
+  {sorted.map((d) => {
+    const cit = d.created_by_citation_id && ledger.get(d.created_by_citation_id);
+    const src = cit && ledger.get(cit.source_id);
+    const res = d.resolved_by_fact_id && ledger.get(d.resolved_by_fact_id);
+    return (
+      <li id={d.id} style="margin-bottom:.9rem">
+        <strong>{d.question}</strong>{' '}
+        {d.status === 'open' && <NotDisclosed asOf={d.last_checked} />}
+        {d.status === 'pending_check' && <span class="nd" style="border-style:dotted">Being checked against the filings</span>}
+        {d.status === 'resolved' && <span class="badge">Answered: <a href={factUrl(res.id)}>{res.display}</a></span>}
+        {d.detail && <div class="small muted">{d.detail}</div>}
+        {cit && <div class="cite">Raised by: “{cit.quote}” ({src.title}, {formatDate(src.published_date)})</div>}
+        <div class="cite">Last checked {formatDate(d.last_checked)}{d.checked_sources?.length ? ` in ${d.checked_sources.length} source${d.checked_sources.length > 1 ? 's' : ''}` : ''}.</div>
+      </li>
+    );
+  })}
+</ul>

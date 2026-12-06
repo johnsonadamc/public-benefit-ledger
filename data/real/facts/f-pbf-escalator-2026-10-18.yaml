@@ -1,0 +1,11 @@
+kind: fact
+id: f-pbf-escalator-2026-10-18
+layer: real
+subject_id: cm-public-benefit-fund
+field: escalator
+value: 2
+unit: percent_of_shares
+display: An additional 2% at the board's discretion for every 50% increase in the company's value above a set baseline
+as_of: '2026-10-18'
+citation_id: cit-pbf-blog-5pct
+change_reason: new

@@ -1,0 +1,10 @@
+kind: fact
+id: f-cc-ai-effect-general
+layer: real
+subject_id: cm-claude-corps
+field: ai_effect
+value: general_labor_disruption
+display: Labor-market disruption (general)
+as_of: '2026-06-11'
+citation_id: cit-cc-disruption
+change_reason: new

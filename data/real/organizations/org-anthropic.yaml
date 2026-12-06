@@ -1,0 +1,11 @@
+kind: organization
+id: org-anthropic
+layer: real
+name: Anthropic, PBC
+short_name: Anthropic
+org_kind: company
+city: San Francisco
+state: CA
+url: https://www.anthropic.com
+illustrative: false
+description: A public benefit corporation that develops the Claude AI models. Listed on Nasdaq as ANT since November 19, 2026.

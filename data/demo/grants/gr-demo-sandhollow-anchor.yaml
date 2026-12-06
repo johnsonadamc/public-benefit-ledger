@@ -1,0 +1,154 @@
+# Illustrative data. These organizations and figures are fictional.
+- kind: grant
+  id: gr-demo-sandhollow-anchor
+  layer: demo
+  currency: USD
+  program_id: prg-demo-nonprofit-ai
+  grantee_id: org-demo-sandhollow
+  title: Unrestricted support for a community anchor
+  description: Two years of general operating support for the area’s largest multi-service community center, with no conditions beyond an annual narrative.
+  purpose: Strengthen an organization the whole portfolio relies on for referrals.
+  funding_model: unrestricted
+  evidence_level: promising
+  approval_event_id: ev-demo-sandhollow-approved
+  planned_start: '2025-07-01'
+  planned_end: '2027-06-30'
+  beneficiary_location: Pensacola, Florida
+  ai_effect:
+  - not_stated
+  affected_group: Residents who use the community center
+  scenario: 'When staging is the wrong tool: a trusted anchor gets flexible money and reports once a year.'
+- kind: fact
+  id: f-demo-sandhollow-anchor-total
+  layer: demo
+  subject_id: gr-demo-sandhollow-anchor
+  field: total_amount
+  value: 600000
+  unit: USD
+  display: $600,000
+  as_of: '2025-07-01'
+  citation_id: cit-demo-records
+  change_reason: new
+- kind: event
+  id: ev-demo-sandhollow-approved
+  layer: demo
+  citation_id: cit-demo-records
+  subject_id: gr-demo-sandhollow-anchor
+  event_type: approved
+  date: '2025-06-20'
+  actor_id: org-demo-bayline
+  summary: 'Unrestricted gift approved: $600,000 over two years.'
+  rationale: Long track record and audited finances. Conditions would add reporting cost without reducing risk. Annual narrative only.
+- kind: event
+  id: ev-demo-sandhollow-s1
+  layer: demo
+  citation_id: cit-demo-records
+  subject_id: st-demo-sandhollow-1
+  event_type: released
+  date: '2025-07-10'
+  actor_id: org-demo-bayline
+  summary: 'Year 1 paid: $300,000.'
+- kind: event
+  id: ev-demo-sandhollow-report
+  layer: demo
+  citation_id: cit-demo-records
+  subject_id: st-demo-sandhollow-2
+  event_type: report_received
+  date: '2026-06-30'
+  actor_id: org-demo-sandhollow
+  summary: Annual narrative received.
+- kind: event
+  id: ev-demo-sandhollow-s2
+  layer: demo
+  citation_id: cit-demo-records
+  subject_id: st-demo-sandhollow-2
+  event_type: released
+  date: '2026-07-14'
+  actor_id: org-demo-bayline
+  summary: 'Year 2 paid: $300,000.'
+- kind: metric
+  id: m-demo-sandhollow-reserves
+  layer: demo
+  grant_id: gr-demo-sandhollow-anchor
+  name: Months of operating reserves
+  definition: Unrestricted net assets ÷ average monthly expenses.
+  measure_type: unit
+  unit: months
+  direction: higher_is_better
+  level: outcome
+  rba_question: How well
+  grantee_controls: partly
+  framework_ref: CEP study of large unrestricted gifts
+  framework_url: https://cep.org/news/press-releases/research-shows-mackenzie-scotts-large-unrestricted-gifts-create-sustained-impact-for-nonprofits-and-communities/
+  baseline:
+    value: 1.5
+    period: 2025-Q2
+  frequency: annual
+  data_owner: Sandhollow Community Commons
+  measurements:
+  - period: 2026-Q2
+    value: 3.8
+    verification: self_reported
+- kind: metric
+  id: m-demo-sandhollow-served
+  layer: demo
+  grant_id: gr-demo-sandhollow-anchor
+  name: People served
+  definition: Unduplicated people served in the year, as reported.
+  measure_type: unit
+  unit: people
+  direction: higher_is_better
+  level: output
+  rba_question: How much
+  grantee_controls: partly
+  frequency: annual
+  data_owner: Sandhollow Community Commons
+  baseline:
+    value: 11800
+    period: 2025-Q2
+  measurements:
+  - period: 2026-Q2
+    value: 12900
+    verification: self_reported
+- kind: stage
+  id: st-demo-sandhollow-1
+  layer: demo
+  grant_id: gr-demo-sandhollow-anchor
+  sequence: 1
+  label: Year 1
+  amount: 300000
+  planned_date: '2025-07-15'
+  payout_rule:
+    type: on_receipt
+  release_trigger:
+    type: date
+  state: released
+  released_amount: 300000
+  state_event_ids:
+  - ev-demo-sandhollow-s1
+- kind: stage
+  id: st-demo-sandhollow-2
+  layer: demo
+  grant_id: gr-demo-sandhollow-anchor
+  sequence: 2
+  label: Year 2
+  amount: 300000
+  planned_date: '2026-07-15'
+  payout_rule:
+    type: on_receipt
+  release_trigger:
+    type: criteria
+  state: released
+  released_amount: 300000
+  state_event_ids:
+  - ev-demo-sandhollow-report
+  - ev-demo-sandhollow-s2
+- kind: criterion
+  id: cr-demo-sandhollow-narrative
+  layer: demo
+  stage_id: st-demo-sandhollow-2
+  description: Annual narrative report received
+  criterion_kind: implementation
+  grantee_controls: 'yes'
+  operator: delivered
+  evidence_required: Narrative report, any format

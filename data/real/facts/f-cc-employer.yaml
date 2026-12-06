@@ -1,0 +1,10 @@
+kind: fact
+id: f-cc-employer
+layer: real
+subject_id: cm-claude-corps
+field: employer_of_record
+value: org-codepath
+display: CodePath is the fellows’ employer of record
+as_of: '2026-06-11'
+citation_id: cit-cc-codepath
+change_reason: new

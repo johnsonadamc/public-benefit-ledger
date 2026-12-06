@@ -1,0 +1,24 @@
+---
+import Base from '../../layouts/Base.astro';
+import { ledger, formatDate, docTypeLabel, factUrl, fieldLabel } from '../../lib/data';
+const sources = ledger.all('source').filter((s: any) => s.layer !== 'demo').sort((a: any, b: any) => b.published_date.localeCompare(a.published_date));
+const citing = (sid: string) => ledger.all('fact').filter((f: any) => ledger.get(f.citation_id)?.source_id === sid);
+const indicators = (sid: string) => ledger.all('indicator').filter((i: any) => ledger.get(i.citation_id)?.source_id === sid);
+---
+<Base title="Sources">
+  <h1>Sources</h1>
+  <p class="lede">Every document this ledger cites. Facts about Anthropic’s commitments come only from Anthropic’s own announcements and its SEC filings. Public statistics shown as context in the demonstration come from their official publishers.</p>
+  {sources.map((s: any) => {
+    const facts = citing(s.id); const inds = indicators(s.id);
+    return (
+      <section id={s.id} class="card" style="margin-bottom:1rem">
+        <h2 style="margin:0 0 .25rem;font-size:1.1rem"><a href={s.url}>{s.title}</a></h2>
+        <p class="small muted" style="margin:0">{s.publisher} · {docTypeLabel(s.doc_type)} · published {formatDate(s.published_date)}{s.modified_date && <> · page modified {formatDate(s.modified_date)}</>} · retrieved {formatDate(s.retrieved_at)}</p>
+        {s.archive_url ? <p class="small"><a href={s.archive_url}>Archived copy</a></p> : <p class="small muted">Archived copy: pending.</p>}
+        {s.note && <p class="small">{s.note}</p>}
+        {facts.length > 0 && <details><summary class="small">{facts.length} fact{facts.length > 1 ? 's' : ''} cite this source</summary><ul class="small">{facts.map((f: any) => <li><a href={factUrl(f.id)}>{fieldLabel(f.field)}: {f.display}</a>{!ledger.isCurrent(f) && ' (superseded)'}</li>)}</ul></details>}
+        {inds.length > 0 && <p class="small">Used for {inds.length} context indicator{inds.length > 1 ? 's' : ''} in the demonstration portfolio.</p>}
+      </section>
+    );
+  })}
+</Base>

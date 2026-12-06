@@ -1,0 +1,9 @@
+---
+import { formatUsd } from '../lib/data';
+interface Props { stages: any[] }
+const { stages } = Astro.props;
+const label: Record<string, string> = { planned: 'Planned', eligible: 'Eligible', released: 'Released', partly_released: 'Partly released', withheld: 'Withheld', cancelled: 'Cancelled' };
+---
+<ol class="filters" style="gap:.35rem" aria-label="Stages">
+  {stages.map((s) => <li><span class={`state state-${s.state}`} title={`Stage ${s.sequence}: ${label[s.state]}, ${formatUsd(s.amount)}`}>{s.sequence}<span class="sr-only">: {label[s.state]}, {formatUsd(s.amount)}</span></span></li>)}
+</ol>

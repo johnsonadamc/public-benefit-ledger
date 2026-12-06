@@ -1,0 +1,17 @@
+---
+import { ledger, formatDate, docTypeLabel, quoteLink, factUrl } from '../lib/data';
+interface Props { fact: any; showQuote?: boolean; permalink?: boolean }
+const { fact, showQuote = true, permalink = true } = Astro.props;
+const cit = ledger.get(fact.citation_id);
+const src = cit && ledger.get(cit.source_id);
+---
+{showQuote && cit?.quote && <blockquote class="quote">“{cit.quote}”</blockquote>}
+<div class="cite">
+  {src && (src.url
+    ? <a href={quoteLink(src.url, cit.quote)} rel="noopener">{src.title}</a>
+    : <span>{src.title}</span>)}
+  {src && <span> · {docTypeLabel(src.doc_type)}, {formatDate(src.published_date)}</span>}
+  {cit?.locator && <span> · {cit.locator}</span>}
+  {src?.archive_url && <span> · <a href={src.archive_url}>archived copy</a></span>}
+  {permalink && <span> · <a href={factUrl(fact.id)}>fact record</a></span>}
+</div>

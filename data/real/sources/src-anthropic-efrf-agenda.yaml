@@ -1,0 +1,14 @@
+kind: source
+id: src-anthropic-efrf-agenda
+layer: real
+title: A research agenda for the Economic Futures Research Fund
+publisher: Anthropic
+publisher_is_committer: true
+url: https://www.anthropic.com/news/economic-futures-research-fund-agenda
+doc_type: announcement
+format: html
+published_date: '2026-07-22'
+modified_date: '2026-11-13'
+retrieved_at: '2026-12-05'
+primary: true
+illustrative: false

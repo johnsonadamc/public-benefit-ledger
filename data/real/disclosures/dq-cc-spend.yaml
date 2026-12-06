@@ -1,0 +1,9 @@
+kind: disclosure
+id: dq-cc-spend
+layer: real
+subject_id: cm-claude-corps
+question: Amount spent to date
+status: open
+checked_sources:
+- src-anthropic-claude-corps
+last_checked: '2026-12-05'

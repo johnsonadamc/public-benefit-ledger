@@ -1,0 +1,10 @@
+kind: disclosure
+id: dq-cc-beyond-initial
+layer: real
+subject_id: cm-claude-corps
+question: Funding beyond the initial $150 million
+created_by_citation_id: cit-cc-150m
+status: open
+checked_sources:
+- src-anthropic-claude-corps
+last_checked: '2026-12-05'

@@ -1,0 +1,11 @@
+kind: fact
+id: f-cc-length
+layer: real
+subject_id: cm-claude-corps
+field: fellowship_length
+value: 12
+unit: months
+display: 12 months, full-time and in person
+as_of: '2026-06-11'
+citation_id: cit-cc-length
+change_reason: new

@@ -1,0 +1,13 @@
+kind: commitment
+id: cm-claude-corps
+layer: real
+title: Claude Corps
+order: 3
+summary: A paid one-year fellowship that places early-career fellows with nonprofits to help them use AI.
+committer_id: org-anthropic
+type: program
+phase: 1
+headline_field: amount
+links:
+- label: Claude Corps website
+  url: https://anthropic.com/claude-corps

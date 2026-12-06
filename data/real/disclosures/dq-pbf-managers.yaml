@@ -1,0 +1,10 @@
+kind: disclosure
+id: dq-pbf-managers
+layer: real
+subject_id: cm-public-benefit-fund
+question: Who manages the Fund
+detail: The people or body that manage the Fund and approve its giving.
+status: pending_check
+checked_sources:
+- src-anthropic-public-benefit-fund
+last_checked: '2026-12-05'

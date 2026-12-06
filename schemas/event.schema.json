@@ -1,0 +1,19 @@
+{
+  "$id": "event",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["kind", "id", "layer", "subject_id", "event_type", "date", "citation_id", "summary"],
+  "properties": {
+    "kind": { "const": "event" },
+    "id": { "allOf": [{ "$ref": "common#/$defs/slug" }, { "pattern": "^ev-" }] },
+    "layer": { "$ref": "common#/$defs/layer" },
+    "subject_id": { "$ref": "common#/$defs/slug" },
+    "event_type": { "enum": ["announced", "amended", "approved", "transferred", "released", "partly_released", "withheld", "disclosed", "layoff_notice", "renegotiated", "report_received", "graduated", "override"] },
+    "date": { "$ref": "common#/$defs/date" },
+    "date_qualifier": { "enum": ["on", "on_or_before"] },
+    "actor_id": { "$ref": "common#/$defs/slug" },
+    "citation_id": { "$ref": "common#/$defs/slug" },
+    "summary": { "type": "string" },
+    "rationale": { "type": "string", "description": "Decision record: why, for approvals, withholds, overrides and renegotiations." }
+  }
+}

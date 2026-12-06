@@ -1,0 +1,21 @@
+{
+  "$id": "program",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["kind", "id", "layer", "commitment_id", "name", "when_it_acts", "theory_of_change", "evidence_level", "ai_effect", "affected_group", "budget"],
+  "properties": {
+    "kind": { "const": "program" },
+    "id": { "allOf": [{ "$ref": "common#/$defs/slug" }, { "pattern": "^prg-" }] },
+    "layer": { "$ref": "common#/$defs/layer" },
+    "commitment_id": { "$ref": "common#/$defs/slug" },
+    "name": { "type": "string" },
+    "when_it_acts": { "enum": ["before", "during", "after", "throughout"] },
+    "mirrors": { "type": "string", "description": "Which real program this demonstration program is modeled on (text only; no link between layers)." },
+    "theory_of_change": { "type": "string" },
+    "evidence_level": { "$ref": "common#/$defs/evidence_level" },
+    "ai_effect": { "type": "array", "minItems": 1, "items": { "$ref": "common#/$defs/ai_effect" } },
+    "affected_group": { "type": "string" },
+    "budget": { "$ref": "common#/$defs/money" },
+    "order": { "type": "integer" }
+  }
+}

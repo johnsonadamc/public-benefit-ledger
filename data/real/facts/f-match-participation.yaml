@@ -1,0 +1,11 @@
+kind: fact
+id: f-match-participation
+layer: real
+subject_id: cm-employee-equity-match
+field: participation
+value: 50
+unit: percent_of_employees
+display: Approximately half of employees participate
+as_of: '2026-10-18'
+citation_id: cit-pbf-blog-match-participation
+change_reason: new

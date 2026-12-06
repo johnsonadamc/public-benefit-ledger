@@ -1,0 +1,15 @@
+name: Report an error
+description: A figure, quote or label on the site looks wrong.
+labels: [correction]
+body:
+  - type: input
+    id: page
+    attributes: { label: Page address, placeholder: 'https://…/commitments/cm-…/' }
+    validations: { required: true }
+  - type: textarea
+    id: what
+    attributes: { label: What looks wrong, description: The figure or wording, and what you expected. }
+    validations: { required: true }
+  - type: input
+    id: source
+    attributes: { label: Source that shows the correct value (if you have one), description: A link to a primary source is most helpful. }

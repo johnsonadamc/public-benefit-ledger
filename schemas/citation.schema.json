@@ -1,0 +1,15 @@
+{
+  "$id": "citation",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["kind", "id", "layer", "source_id", "locator"],
+  "properties": {
+    "kind": { "const": "citation" },
+    "id": { "allOf": [{ "$ref": "common#/$defs/slug" }, { "pattern": "^cit-" }] },
+    "layer": { "$ref": "common#/$defs/layer" },
+    "source_id": { "$ref": "common#/$defs/slug" },
+    "locator": { "type": "string", "description": "Section heading, page or anchor where the quote appears." },
+    "quote": { "type": "string", "minLength": 8, "maxLength": 400, "description": "Exact words from the source. Required on the real and context layers." },
+    "quote_verified_at": { "$ref": "common#/$defs/date" }
+  }
+}

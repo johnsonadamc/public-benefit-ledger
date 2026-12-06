@@ -1,0 +1,10 @@
+kind: fact
+id: f-pbf-ownership
+layer: real
+subject_id: cm-public-benefit-fund
+field: ownership
+value: wholly_owned_subsidiary
+display: A wholly owned subsidiary of Anthropic
+as_of: '2026-11-18'
+citation_id: cit-pro-pbf-wholly-owned
+change_reason: new

@@ -1,0 +1,279 @@
+# Illustrative data. These organizations and figures are fictional.
+- kind: grant
+  id: gr-demo-bellwind-stability
+  layer: demo
+  currency: USD
+  program_id: prg-demo-direct-support
+  grantee_id: org-demo-bellwind
+  title: Housing stability payments for displaced renters
+  description: Rent-gap payments for displaced workers at risk of eviction while they complete retraining.
+  purpose: Prevent housing loss during retraining.
+  funding_model: outcomes_based
+  evidence_level: pilot
+  approval_event_id: ev-demo-bellwind-approved
+  planned_start: '2025-10-01'
+  planned_end: '2026-12-31'
+  beneficiary_location: Pensacola, Florida
+  ai_effect:
+  - layoff
+  affected_group: Displaced renters enrolled in retraining
+  scenario: 'A partial, pro-rata release: the grantee reached 82% of its enrollment target and received 82% of the stage.'
+  context_indicator_ids:
+  - ind-bls-reemployed-jan-2026
+- kind: fact
+  id: f-demo-bellwind-stability-total
+  layer: demo
+  subject_id: gr-demo-bellwind-stability
+  field: total_amount
+  value: 900000
+  unit: USD
+  display: $900,000
+  as_of: '2025-10-01'
+  citation_id: cit-demo-records
+  change_reason: new
+- kind: event
+  id: ev-demo-bellwind-approved
+  layer: demo
+  citation_id: cit-demo-records
+  subject_id: gr-demo-bellwind-stability
+  event_type: approved
+  date: '2025-09-15'
+  actor_id: org-demo-bayline
+  summary: 'Grant approved: $900,000 in two stages.'
+  rationale: Second-stage payment set pro rata to enrollment so a partial result earns partial funding, with a floor at half so a weak start is not rewarded.
+- kind: event
+  id: ev-demo-bellwind-s1
+  layer: demo
+  citation_id: cit-demo-records
+  subject_id: st-demo-bellwind-1
+  event_type: released
+  date: '2025-10-14'
+  actor_id: org-demo-bayline
+  summary: 'Stage 1 released: $300,000.'
+- kind: event
+  id: ev-demo-bellwind-s2
+  layer: demo
+  citation_id: cit-demo-records
+  subject_id: st-demo-bellwind-2
+  event_type: partly_released
+  date: '2026-04-28'
+  actor_id: org-demo-bayline
+  summary: 'Stage 2 partly released: $492,000 of $600,000 (82%).'
+  rationale: 205 of 250 households enrolled by the end of Q1 2026 (82%). Above the 50% floor, so 82% of the stage was paid. The remaining $108,000 returns to the program budget.
+- kind: metric
+  id: m-demo-bellwind-enrolled
+  layer: demo
+  grant_id: gr-demo-bellwind-stability
+  name: Households enrolled
+  definition: Households receiving rent-gap payments at quarter end.
+  measure_type: unit
+  unit: households
+  direction: higher_is_better
+  level: output
+  rba_question: How much
+  grantee_controls: partly
+  data_owner: Bellwind Household Stability Project
+  measurements:
+  - period: 2025-Q4
+    value: 88
+    verification: independently_verified
+  - period: 2026-Q1
+    value: 205
+    verification: independently_verified
+  - period: 2026-Q2
+    value: 214
+    verification: independently_verified
+  - period: 2026-Q3
+    value: 221
+    verification: independently_verified
+  frequency: quarterly
+- kind: metric
+  id: m-demo-bellwind-housed
+  layer: demo
+  grant_id: gr-demo-bellwind-stability
+  name: Households stably housed six months after enrolling
+  definition: Households in the same or better housing six months after enrolling ÷ households enrolled six months earlier.
+  measure_type: percentage
+  unit: '%'
+  direction: higher_is_better
+  level: outcome
+  rba_question: Is anyone better off
+  grantee_controls: partly
+  framework_ref: Center for Guaranteed Income Research outcome domains (housing stability)
+  framework_url: https://www.impact.upenn.edu/guaranteed-income/
+  data_owner: Bellwind Household Stability Project
+  measurements:
+  - period: 2026-Q2
+    value: 91
+    verification: self_reported
+  - period: 2026-Q3
+    value: 89
+    verification: self_reported
+  frequency: quarterly
+- kind: metric
+  id: m-demo-bellwind-reemployment-weeks
+  layer: demo
+  grant_id: gr-demo-bellwind-stability
+  name: Time to reemployment
+  definition: Median weeks from last day of work to start of a new job, among participants reemployed in the period.
+  measure_type: unit
+  unit: weeks
+  direction: lower_is_better
+  level: outcome
+  rba_question: How well
+  framework_ref: BLS Displaced Worker Survey (weeks without work)
+  framework_url: https://www.bls.gov/news.release/archives/disp_08272026.htm
+  data_owner: Bellwind Household Stability Project
+  measurements:
+  - period: 2026-Q1
+    value: 29
+    verification: self_reported
+  - period: 2026-Q2
+    value: 26
+    verification: self_reported
+  - period: 2026-Q3
+    value: 25
+    verification: self_reported
+  core_set: ai_transition
+  frequency: quarterly
+  grantee_controls: partly
+- kind: metric
+  id: m-demo-bellwind-earnings-recovery
+  layer: demo
+  grant_id: gr-demo-bellwind-stability
+  name: Earnings recovery
+  definition: Median new quarterly earnings as a share of quarterly earnings before job loss, among reemployed participants.
+  measure_type: percentage
+  unit: '%'
+  direction: higher_is_better
+  level: outcome
+  rba_question: Is anyone better off
+  framework_ref: Pre-displacement earnings baseline, as used in wage-insurance studies
+  framework_url: https://andrew.cmu.edu/user/bkovak/WI_NonTechnical_Summary.pdf
+  data_owner: Bellwind Household Stability Project
+  measurements:
+  - period: 2026-Q1
+    value: 81
+    verification: self_reported
+  - period: 2026-Q2
+    value: 83
+    verification: self_reported
+  - period: 2026-Q3
+    value: 85
+    verification: self_reported
+  core_set: ai_transition
+  frequency: quarterly
+  grantee_controls: partly
+- kind: metric
+  id: m-demo-bellwind-first-job-entry
+  layer: demo
+  grant_id: gr-demo-bellwind-stability
+  name: First-job entry rate, ages 22 to 25
+  definition: Share of participants aged 22 to 25 with no prior full-time job who start one within two quarters of enrolling.
+  measure_type: percentage
+  unit: '%'
+  direction: higher_is_better
+  level: outcome
+  rba_question: Is anyone better off
+  framework_ref: Measure designed for this portfolio; motivated by Brynjolfsson, Chandar and Chen (2026), who find AI’s effect shows as reduced hiring of young workers
+  framework_url: https://digitaleconomy.stanford.edu/app/uploads/2026/08/Canaries_August2026.pdf
+  data_owner: Bellwind Household Stability Project
+  measurements:
+  - period: 2026-Q1
+    value: null
+    verification: self_reported
+    note: 'Suppressed: fewer than 10 participants in this group'
+  - period: 2026-Q2
+    value: null
+    verification: self_reported
+    note: 'Suppressed: fewer than 10 participants in this group'
+  - period: 2026-Q3
+    value: null
+    verification: self_reported
+    note: 'Suppressed: fewer than 10 participants in this group'
+  core_set: ai_transition
+  frequency: quarterly
+  grantee_controls: partly
+- kind: metric
+  id: m-demo-bellwind-equal-pay
+  layer: demo
+  grant_id: gr-demo-bellwind-stability
+  name: Share reemployed at equal or higher pay
+  definition: Share of reemployed participants whose new pay is at least their pay before job loss.
+  measure_type: percentage
+  unit: '%'
+  direction: higher_is_better
+  level: outcome
+  rba_question: Is anyone better off
+  framework_ref: BLS Displaced Worker Survey (earning as much or more)
+  framework_url: https://www.bls.gov/news.release/archives/disp_08272026.htm
+  data_owner: Bellwind Household Stability Project
+  measurements:
+  - period: 2026-Q1
+    value: 31
+    verification: self_reported
+  - period: 2026-Q2
+    value: 34
+    verification: self_reported
+  - period: 2026-Q3
+    value: 35
+    verification: self_reported
+  core_set: ai_transition
+  frequency: quarterly
+  grantee_controls: partly
+- kind: stage
+  id: st-demo-bellwind-1
+  layer: demo
+  grant_id: gr-demo-bellwind-stability
+  sequence: 1
+  label: Start-up
+  amount: 300000
+  planned_date: '2025-10-15'
+  payout_rule:
+    type: threshold
+  release_trigger:
+    type: date
+  state: released
+  released_amount: 300000
+  state_event_ids:
+  - ev-demo-bellwind-s1
+- kind: stage
+  id: st-demo-bellwind-2
+  layer: demo
+  grant_id: gr-demo-bellwind-stability
+  sequence: 2
+  label: Scale-up
+  amount: 600000
+  planned_date: '2026-04-30'
+  payout_rule:
+    type: pro_rata
+    floor_share: 0.5
+  release_trigger:
+    type: criteria
+  state: partly_released
+  released_amount: 492000
+  state_event_ids:
+  - ev-demo-bellwind-s2
+- kind: fact
+  id: f-demo-bellwind-enrolled-threshold
+  layer: demo
+  subject_id: cr-demo-bellwind-enrolled
+  field: threshold
+  value: 250
+  unit: households
+  display: 250 households
+  as_of: '2025-10-01'
+  citation_id: cit-demo-records
+  change_reason: new
+- kind: criterion
+  id: cr-demo-bellwind-enrolled
+  layer: demo
+  stage_id: st-demo-bellwind-2
+  description: 250 households enrolled; paid in proportion to the share reached, nothing below half
+  criterion_kind: output
+  grantee_controls: partly
+  metric_id: m-demo-bellwind-enrolled
+  operator: at_least
+  period: 2026-Q1
+  evidence_required: Enrollment records with lease verification
+  threshold_fact_id: f-demo-bellwind-enrolled-threshold

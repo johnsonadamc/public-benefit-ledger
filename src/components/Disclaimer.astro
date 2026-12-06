@@ -1,0 +1,12 @@
+---
+// Required on every page. scripts/check-dist.mjs fails the build if any page lacks it.
+interface Props { placement: 'header' | 'footer' }
+const { placement } = Astro.props;
+---
+{placement === 'header' ? (
+  <div class="notice" data-disclaimer="header">
+    <div class="wrap">Independent and unofficial. Not affiliated with, endorsed by or produced by Anthropic. <a href="/methodology/#independence">About this site</a></div>
+  </div>
+) : (
+  <p data-disclaimer="footer"><strong>Independent and unofficial.</strong> This site is not affiliated with, endorsed by or produced by Anthropic. It records public statements and filings; it does not speak for any organization it describes.</p>
+)}

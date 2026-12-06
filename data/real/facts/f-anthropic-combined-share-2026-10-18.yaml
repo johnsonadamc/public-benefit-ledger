@@ -1,0 +1,11 @@
+kind: fact
+id: f-anthropic-combined-share-2026-10-18
+layer: real
+subject_id: org-anthropic
+field: stated_share_for_public_good
+value: 20
+unit: percent_of_shares
+display: Roughly 20% of Anthropic shares, counting the Fund, the co-founders' pledges and the employee match, plus any milestone additions
+as_of: '2026-10-18'
+citation_id: cit-pbf-blog-combined-20pct
+change_reason: new

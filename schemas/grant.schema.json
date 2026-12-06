@@ -1,0 +1,28 @@
+{
+  "$id": "grant",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["kind", "id", "layer", "program_id", "grantee_id", "title", "description", "purpose", "funding_model", "evidence_level", "approval_event_id", "currency", "planned_start", "planned_end", "beneficiary_location", "ai_effect", "affected_group"],
+  "properties": {
+    "kind": { "const": "grant" },
+    "id": { "allOf": [{ "$ref": "common#/$defs/slug" }, { "pattern": "^gr-" }] },
+    "layer": { "$ref": "common#/$defs/layer" },
+    "program_id": { "$ref": "common#/$defs/slug" },
+    "grantee_id": { "$ref": "common#/$defs/slug" },
+    "title": { "type": "string" },
+    "description": { "type": "string" },
+    "purpose": { "type": "string" },
+    "funding_model": { "enum": ["staged", "unrestricted", "outcomes_based", "research"] },
+    "evidence_level": { "$ref": "common#/$defs/evidence_level" },
+    "approval_event_id": { "$ref": "common#/$defs/slug" },
+    "currency": { "const": "USD" },
+    "planned_start": { "$ref": "common#/$defs/date" },
+    "planned_end": { "$ref": "common#/$defs/date" },
+    "beneficiary_location": { "type": "string" },
+    "ai_effect": { "type": "array", "minItems": 1, "items": { "$ref": "common#/$defs/ai_effect" } },
+    "affected_group": { "type": "string" },
+    "follows_grant_id": { "$ref": "common#/$defs/slug", "description": "For a follow-on grant: the earlier grant it graduated from." },
+    "scenario": { "type": "string", "description": "Which teaching case this grant demonstrates." },
+    "context_indicator_ids": { "type": "array", "items": { "$ref": "common#/$defs/slug" } }
+  }
+}

@@ -1,0 +1,11 @@
+kind: fact
+id: f-cofounders-pledge-blog
+layer: real
+subject_id: cm-cofounder-pledges
+field: pledge
+value: 80
+unit: percent_of_personal_equity
+display: 80% of their equity holdings, pledged at founding
+as_of: '2026-10-18'
+citation_id: cit-pbf-blog-cofounders
+change_reason: new

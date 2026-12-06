@@ -1,0 +1,13 @@
+kind: fact
+id: f-pbf-equity-2026-11-18
+layer: real
+subject_id: cm-public-benefit-fund
+field: equity
+value: 846840960
+unit: class_n_shares
+display: 846,840,960 Class N shares contributed (5% of fully diluted shares as of June 30, 2026)
+as_of: '2026-11-18'
+citation_id: cit-pro-pbf-contributed
+supersedes_fact_id: f-pbf-equity-2026-10-18
+change_reason: update
+reason_note: The prospectus states the shares as contributed. The October announcement described the same 5% as subject to stockholder approval.

@@ -1,0 +1,69 @@
+name: Checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  data-and-build:
+    name: Validate data, test, build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Validate every record and the ledger's rules
+        run: npm run validate
+      - name: Unit tests and rule tests
+        run: npm test
+      - name: Build the site and check every page
+        run: npm run build
+      - name: Accessibility (axe-core, WCAG A and AA)
+        run: |
+          npm i --no-save playwright
+          npx playwright install --with-deps chromium
+          node scripts/a11y.mjs
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: site
+          path: dist
+          retention-days: 7
+
+  quotes:
+    name: Quotes match their sources
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - run: pip install pyyaml==6.0.2 pypdf==5.4.0
+      - name: Fetch each source and find each quotation
+        env:
+          SOURCE_USER_AGENT: ${{ vars.SOURCE_USER_AGENT }}
+        # Fails if a quote is missing from a source that loaded. A source that
+        # cannot be reached (for example, sec.gov refusing cloud runners) is a
+        # warning here and is listed in the job summary for a manual check.
+        run: |
+          python3 scripts/verify_quotes.py --json report.json
+          python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json; r = json.load(open('report.json'))
+          print(f"**{r['found']} of {r['checked']} quotes found word for word.**\n")
+          if r['unreachable']:
+              print('Sources that could not be fetched (check these quotes by hand):\n')
+              for k, v in r['unreachable'].items(): print(f'- `{k}`: {v}')
+          PY

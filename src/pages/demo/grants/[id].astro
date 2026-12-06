@@ -1,0 +1,131 @@
+---
+import Base from '../../../layouts/Base.astro';
+import MetricChart from '../../../components/MetricChart.astro';
+import AiEffects from '../../../components/AiEffects.astro';
+import { ledger, formatUsd, formatDate, grantUrl } from '../../../lib/demo-data';
+import { STATE_LABEL, MODEL_LABEL, EVIDENCE_LABEL, PAYOUT_LABEL, TRIGGER_LABEL, thresholdsFor } from '../../../lib/demo';
+
+export function getStaticPaths() {
+  return ledger.all('grant').map((g: any) => ({ params: { id: g.id }, props: { g } }));
+}
+const { g } = Astro.props as any;
+const grantee = ledger.get(g.grantee_id);
+const program = ledger.get(g.program_id);
+const total = ledger.grantTotal(g.id);
+const released = ledger.releasedForGrant(g.id);
+const stages = ledger.stagesOf(g.id);
+const metrics = ledger.metricsOf(g.id);
+const own = metrics.filter((m: any) => m.core_set !== 'ai_transition');
+const core = metrics.filter((m: any) => m.core_set === 'ai_transition');
+const ids = new Set([g.id, ...stages.map((s: any) => s.id)]);
+const events = ledger.all('event').filter((e: any) => ids.has(e.subject_id)).sort((a: any, b: any) => a.date.localeCompare(b.date));
+const followOn = ledger.all('grant').find((x: any) => x.follows_grant_id === g.id);
+const previous = g.follows_grant_id && ledger.get(g.follows_grant_id);
+const indicators = (g.context_indicator_ids ?? []).map((id: string) => ledger.get(id));
+const fmt = (v: any, unit: string) => (v === undefined || v === null ? '—' : `${v.toLocaleString('en-US')}${unit === '%' ? '%' : ` ${unit}`}`);
+const graduation = stages.flatMap((s: any) => ledger.criteriaOf(s.id)).filter((c: any) => c.graduation);
+---
+<Base title={g.title} demo description={`Illustrative grant: ${g.description}`}>
+  <p class="small muted"><a href="/demo/">Demonstration portfolio</a> / <a href={`/demo/#${program.id}`}>{program.name}</a> / Grant</p>
+  <h1>{g.title} <span class="demo-tag" style="vertical-align:middle">Illustrative</span></h1>
+  <p class="lede">{g.description}</p>
+  <div class="callout"><strong>What this grant demonstrates:</strong> {g.scenario}</div>
+
+  <div class="cards">
+    <div class="card"><div class="small muted">Grantee (fictional)</div><strong>{grantee.name}</strong><div class="small">{grantee.description}</div></div>
+    <div class="card"><div class="small muted">Amount</div><div class="num" style="font-size:1.4rem">{formatUsd(total)}</div><div class="small">{formatUsd(released)} released · {MODEL_LABEL[g.funding_model]}</div><div class="meter" aria-hidden="true"><span style={`width:${Math.round((released / total) * 100)}%`}></span></div></div>
+    <div class="card"><div class="small muted">Period and place</div><div>{formatDate(g.planned_start)} to {formatDate(g.planned_end)}</div><div class="small">{g.beneficiary_location}</div><div class="small">Evidence level: {EVIDENCE_LABEL[g.evidence_level]}</div></div>
+  </div>
+  <p><strong>Purpose:</strong> {g.purpose} <strong>For:</strong> {g.affected_group}.</p>
+  <AiEffects tags={g.ai_effect} link />
+  {previous && <p class="callout">Follow-on to <a href={grantUrl(previous.id)}>{previous.title}</a>, which met its graduation test.</p>}
+  {followOn && <p class="callout">This grant graduated to a larger follow-on grant: <a href={grantUrl(followOn.id)}>{followOn.title}</a>.</p>}
+
+  <h2 id="stages">Stages and release criteria</h2>
+  <ol class="stages">
+    {stages.map((s: any) => {
+      const exp = ledger.expectedStage(s);
+      const crits = ledger.criteriaOf(s.id).filter((c: any) => !c.graduation);
+      return (
+        <li class="stage" id={s.id}>
+          <header>
+            <h3 style="margin:0">Stage {s.sequence}: {s.label}</h3>
+            <span class={`state state-${s.state}`}>{STATE_LABEL[s.state]}</span>
+          </header>
+          <p class="num" style="margin:.4rem 0"><strong>{formatUsd(s.amount)}</strong>{s.released_amount !== undefined && s.released_amount !== s.amount && <> · {formatUsd(s.released_amount)} released</>} · planned {formatDate(s.planned_date)}</p>
+          <p class="small" style="margin:.2rem 0">Release trigger: {TRIGGER_LABEL(s)}. Payout rule: {PAYOUT_LABEL(s)}.</p>
+          {crits.length > 0 && (
+            <div class="table-wrap"><table class="stack">
+              <thead><tr><th scope="col">Criterion</th><th scope="col">Kind</th><th scope="col">Grantee controls</th><th scope="col" class="num">Threshold</th><th scope="col" class="num">Result</th></tr></thead>
+              <tbody>{crits.map((c: any) => {
+                const r = exp.results.find((x: any) => x.criterion.id === c.id);
+                const th = ledger.threshold(c);
+                const hist = th ? ledger.chain(th.id) : [];
+                const metric = c.metric_id && ledger.get(c.metric_id);
+                return (
+                  <tr>
+                    <td>{c.description}<div class="small muted">Evidence: {c.evidence_required}{c.period && <> · tested on {c.period.replace('-', ' ')}</>}</div></td>
+                    <td data-label="Kind">{c.criterion_kind}</td>
+                    <td data-label="Grantee controls">{c.grantee_controls}</td>
+                    <td class="num" data-label="Threshold">{c.operator === 'delivered' ? 'Delivered' : th.display}
+                      {hist.length > 1 && <div class="small" style="text-align:left"><s>{hist[0].display}</s><br />Revised {formatDate(th.as_of)}: {th.reason_note}</div>}
+                    </td>
+                    <td class="num" data-label="Result">{c.operator === 'delivered' ? (r.met ? '✓ Received' : 'Not yet') : r.missing ? 'Not yet measured' : <>{r.met ? '✓ ' : '✕ '}{fmt(r.actual, metric.unit)}{!r.met && s.payout_rule.type === 'pro_rata' && <div class="small">{Math.round(r.share * 100)}% of target</div>}</>}</td>
+                  </tr>
+                );
+              })}</tbody>
+            </table></div>
+          )}
+          {s.release_trigger.type === 'external_event' && <p class="small">{exp.triggerMet ? '✓ Trigger event recorded.' : 'Waiting for the trigger event.'}</p>}
+        </li>
+      );
+    })}
+  </ol>
+  {graduation.length > 0 && (
+    <>
+      <h3>Graduation test</h3>
+      <p class="small muted">Not a release condition. It decides whether the work earns a larger follow-on grant.</p>
+      <ul>{graduation.map((c: any) => { const r = ledger.evaluateCriterion(c); const m = ledger.get(c.metric_id); return <li>{c.description}: <strong>{r.missing ? 'not yet measured' : `${r.met ? '✓ met' : '✕ not met'} (${fmt(r.actual, m.unit)} against ${ledger.threshold(c).display})`}</strong></li>; })}</ul>
+    </>
+  )}
+
+  <h2 id="measures">Outcome measures</h2>
+  {own.map((m: any) => (
+    <div>
+      <MetricChart metric={m} thresholds={thresholdsFor(m)} />
+      <p class="small muted" style="margin-top:-.75rem">{m.definition} Level: {m.level}. {m.rba_question && <>Answers: “{m.rba_question}?” </>}Data from {m.data_owner}.{m.framework_ref && <> Definition borrowed from: {m.framework_url ? <a href={m.framework_url}>{m.framework_ref}</a> : m.framework_ref}.</>}</p>
+    </div>
+  ))}
+  {core.length > 0 && (
+    <>
+      <h3 id="core">AI transition core measures</h3>
+      <p class="small">Reported by every displacement grant in the same way, so results compare across the portfolio. Never used to release money.</p>
+      {core.map((m: any) => (
+        <div>
+          <MetricChart metric={m} />
+          <p class="small muted" style="margin-top:-.75rem">{m.definition} <a href={m.framework_url}>{m.framework_ref}</a>.</p>
+        </div>
+      ))}
+    </>
+  )}
+
+  {indicators.length > 0 && (
+    <section class="context-panel" id="context" aria-labelledby="context-h">
+      <h2 id="context-h">Context: public data on AI and work</h2>
+      <p class="small"><strong>Context, not caused by or attributed to this grant.</strong> These are real, national statistics from their publishers, stored as a dated snapshot and refreshed once a year. No Pensacola figure is shown because none is published.</p>
+      <ul>
+        {indicators.map((i: any) => { const cit = ledger.get(i.citation_id); const src = ledger.get(cit.source_id); return (
+          <li><strong>{i.name}:</strong> {i.display} ({i.period}, {i.geography}).
+            <div class="cite">“{cit.quote}” · <a href={src.url}>{src.title}</a>, {src.publisher}, {formatDate(src.published_date)} · snapshot {formatDate(i.snapshot_date)}</div></li>
+        ); })}
+      </ul>
+    </section>
+  )}
+
+  <h2 id="decisions">Decision log</h2>
+  <ol class="timeline">
+    {events.map((e: any) => (
+      <li><div class="when">{formatDate(e.date)}</div><div>{e.summary}</div>{e.rationale && <div class="small"><strong>Why:</strong> {e.rationale}</div>}</li>
+    ))}
+  </ol>
+</Base>

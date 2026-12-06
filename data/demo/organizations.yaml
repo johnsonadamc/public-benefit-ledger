@@ -1,0 +1,64 @@
+# Illustrative data. These organizations and figures are fictional.
+- kind: organization
+  id: org-demo-westwater
+  layer: demo
+  name: Westwater Transition Council
+  org_kind: grantee
+  city: Pensacola
+  state: FL
+  illustrative: true
+  description: Counseling and job-matching service for workers facing layoff. Fictional.
+- kind: organization
+  id: org-demo-kestrel
+  layer: demo
+  name: Kestrel Bridge Payments
+  org_kind: grantee
+  city: Pensacola
+  state: FL
+  illustrative: true
+  description: Runs a bridge-payment program for displaced workers. Fictional.
+- kind: organization
+  id: org-demo-bellwind
+  layer: demo
+  name: Bellwind Household Stability Project
+  org_kind: grantee
+  city: Pensacola
+  state: FL
+  illustrative: true
+  description: Rent-gap support for households in retraining. Fictional.
+- kind: organization
+  id: org-demo-saltmeadow
+  layer: demo
+  name: Saltmeadow Institute for Work Research
+  org_kind: grantee
+  city: Pensacola
+  state: FL
+  illustrative: true
+  description: Independent labor-market research institute. Fictional.
+- kind: organization
+  id: org-demo-northbank
+  layer: demo
+  name: Northbank Apprenticeship Works
+  org_kind: grantee
+  city: Pensacola
+  state: FL
+  illustrative: true
+  description: Sector training provider and apprenticeship intermediary. Fictional.
+- kind: organization
+  id: org-demo-crosswake
+  layer: demo
+  name: Crosswake Nonprofit Tech Fellows
+  org_kind: grantee
+  city: Pensacola
+  state: FL
+  illustrative: true
+  description: Places early-career technologists with nonprofits. Fictional.
+- kind: organization
+  id: org-demo-sandhollow
+  layer: demo
+  name: Sandhollow Community Commons
+  org_kind: grantee
+  city: Pensacola
+  state: FL
+  illustrative: true
+  description: Multi-service community center. Fictional.

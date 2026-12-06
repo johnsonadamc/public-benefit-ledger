@@ -1,0 +1,10 @@
+kind: fact
+id: f-pbf-ai-effect
+layer: real
+subject_id: cm-public-benefit-fund
+field: ai_effect
+value: general_labor_disruption
+display: Labor-market disruption (general)
+as_of: '2026-10-18'
+citation_id: cit-pbf-blog-labor
+change_reason: new

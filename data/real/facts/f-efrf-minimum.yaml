@@ -1,0 +1,11 @@
+kind: fact
+id: f-efrf-minimum
+layer: real
+subject_id: cm-economic-futures-research-fund
+field: minimum_grant
+value: 1000000
+unit: USD
+display: Nothing below $1 million
+as_of: '2026-07-22'
+citation_id: cit-efrf-min
+change_reason: new

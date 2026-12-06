@@ -1,0 +1,10 @@
+kind: fact
+id: f-efrf-sharing
+layer: real
+subject_id: cm-economic-futures-research-fund
+field: grantee_sharing
+value: public_at_key_milestones
+display: Grantees expected to share findings publicly at key milestones
+as_of: '2026-07-22'
+citation_id: cit-efrf-milestones
+change_reason: new

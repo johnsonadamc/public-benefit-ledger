@@ -1,0 +1,10 @@
+kind: event
+id: ev-match-described
+layer: real
+subject_id: cm-employee-equity-match
+event_type: disclosed
+date: '2026-10-18'
+date_qualifier: 'on'
+actor_id: org-anthropic
+citation_id: cit-pbf-blog-match
+summary: Anthropic describes the employee equity donation match, operated since its founding, in the Fund announcement.

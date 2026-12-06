@@ -1,0 +1,45 @@
+---
+import Base from '../../layouts/Base.astro';
+import { ledger, formatDate, factUrl, fieldLabel, docTypeLabel, quoteLink, commitmentUrl, grantUrl } from '../../lib/data';
+
+export function getStaticPaths() {
+  return ledger.all('fact').filter((f: any) => f.layer === 'real').map((f: any) => ({ params: { id: f.id }, props: { f } }));
+}
+const { f } = Astro.props as any;
+const subject = ledger.get(f.subject_id);
+const cit = ledger.get(f.citation_id);
+const src = ledger.get(cit.source_id);
+const chain = ledger.chain(f.id);
+const newer = ledger.supersededBy.get(f.id);
+const subjectName = subject.title ?? subject.name;
+const subjectHref = subject.kind === 'commitment' ? commitmentUrl(subject.id) : '/';
+const reasons: Record<string, string> = { new: 'New', update: 'Update', correction: 'Correction', retraction: 'Retraction' };
+---
+<Base title={`${fieldLabel(f.field)}: ${subjectName}`} description={`${f.display}. Source: ${src.title}.`}>
+  <p class="small muted"><a href={subjectHref}>{subjectName}</a> / Fact record</p>
+  {newer && <div class="callout" role="status">This statement was superseded on {formatDate(newer.as_of)}. <a href={factUrl(newer.id)}>See the newer statement</a>.</div>}
+  <h1>{fieldLabel(f.field)}: {f.display}</h1>
+  <dl>
+    <div class="fact"><dt>About</dt><dd><a href={subjectHref}>{subjectName}</a></dd></div>
+    {f.condition && <div class="fact"><dt>Condition as stated</dt><dd>{f.condition}</dd></div>}
+    <div class="fact"><dt>Exact words</dt><dd><blockquote class="quote">“{cit.quote}”</blockquote></dd></div>
+    <div class="fact"><dt>Where</dt><dd>{cit.locator}</dd></div>
+    <div class="fact"><dt>Source</dt><dd><a href={quoteLink(src.url, cit.quote)}>{src.title}</a><div class="small muted">{src.publisher} · {docTypeLabel(src.doc_type)} · published {formatDate(src.published_date)}{src.retrieved_at && <> · retrieved {formatDate(src.retrieved_at)}</>}</div>{src.archive_url && <div class="small"><a href={src.archive_url}>Archived copy</a></div>}</dd></div>
+    <div class="fact"><dt>Stated as of</dt><dd>{formatDate(f.as_of)}</dd></div>
+    <div class="fact"><dt>Kind of entry</dt><dd>{reasons[f.change_reason]}{f.reason_note && <div class="small muted">{f.reason_note}</div>}</dd></div>
+    <div class="fact"><dt>Record ID</dt><dd><code>{f.id}</code> · <a href={`https://github.com/johnsonadamc/public-benefit-ledger/blob/main/data/${f.__file}`}>view the file</a></dd></div>
+  </dl>
+  {chain.length > 1 && (
+    <>
+      <h2>History of this field</h2>
+      <ol class="timeline">
+        {chain.map((x: any) => (
+          <li class={x.id === f.id ? '' : 'superseded'}>
+            <div class="when">{formatDate(x.as_of)}</div>
+            <div>{x.id === f.id ? <strong>{x.display}</strong> : <a href={factUrl(x.id)}>{x.display}</a>}{x.id === f.id && ' (this record)'}</div>
+          </li>
+        ))}
+      </ol>
+    </>
+  )}
+</Base>

@@ -1,0 +1,346 @@
+# Illustrative data. These organizations and figures are fictional.
+- kind: grant
+  id: gr-demo-westwater-notice
+  layer: demo
+  currency: USD
+  program_id: prg-demo-early-notice
+  grantee_id: org-demo-westwater
+  title: Early-notice transition service for Ferrisport workers
+  description: Counselors, job matching and short training for workers from the day a layoff notice is filed, before their last day.
+  purpose: Help notified workers move to a new job without a gap in employment.
+  funding_model: staged
+  evidence_level: promising
+  approval_event_id: ev-demo-westwater-approved
+  planned_start: '2025-07-01'
+  planned_end: '2026-12-31'
+  beneficiary_location: Pensacola, Florida (Escambia County)
+  ai_effect:
+  - layoff
+  affected_group: About 140 claims-processing workers notified of layoff
+  scenario: 'A tranche released by an outside event, not a date: the first payment waits for a real layoff notice.'
+  context_indicator_ids:
+  - ind-bls-reemployed-jan-2026
+  - ind-bls-equal-pay-jan-2026
+- kind: fact
+  id: f-demo-westwater-notice-total
+  layer: demo
+  subject_id: gr-demo-westwater-notice
+  field: total_amount
+  value: 900000
+  unit: USD
+  display: $900,000
+  as_of: '2025-07-01'
+  citation_id: cit-demo-records
+  change_reason: new
+- kind: event
+  id: ev-demo-westwater-approved
+  layer: demo
+  citation_id: cit-demo-records
+  subject_id: gr-demo-westwater-notice
+  event_type: approved
+  date: '2025-06-20'
+  actor_id: org-demo-bayline
+  summary: 'Grant approved: $900,000 in three stages.'
+  rationale: Strong evidence base for notice-period services abroad; local partner already runs a dislocated-worker hotline. First stage held until a qualifying notice is filed, so money moves only when there are workers to serve.
+- kind: event
+  id: ev-demo-westwater-notice
+  layer: demo
+  citation_id: cit-demo-records
+  subject_id: gr-demo-westwater-notice
+  event_type: layoff_notice
+  date: '2025-08-12'
+  actor_id: org-demo-ferrisport
+  summary: 'Ferrisport Claims Services (fictional) files a WARN Act notice: 140 claims-processing jobs to end on October 31, 2025, citing automated claims review.'
+- kind: event
+  id: ev-demo-westwater-s1
+  layer: demo
+  citation_id: cit-demo-records
+  subject_id: st-demo-westwater-1
+  event_type: released
+  date: '2025-08-19'
+  actor_id: org-demo-bayline
+  summary: 'Stage 1 released: $300,000.'
+- kind: event
+  id: ev-demo-westwater-s2
+  layer: demo
+  citation_id: cit-demo-records
+  subject_id: st-demo-westwater-2
+  event_type: released
+  date: '2026-01-22'
+  actor_id: org-demo-bayline
+  summary: 'Stage 2 released: $350,000. Enrollment before last day reached 68%.'
+- kind: metric
+  id: m-demo-westwater-enrolled
+  layer: demo
+  grant_id: gr-demo-westwater-notice
+  name: Notified workers enrolled before their last day
+  definition: Enrolled before last day ÷ workers named in the layoff notice.
+  measure_type: percentage
+  unit: '%'
+  direction: higher_is_better
+  level: output
+  rba_question: How well
+  grantee_controls: partly
+  framework_ref: Swedish job security council model (intervention during notice)
+  framework_url: https://www.oecd.org/employment/back-to-work-sweden_9789264246812-en
+  baseline:
+    value: 0
+    period: 2025-Q3
+  data_owner: Westwater Transition Council
+  measurements:
+  - period: 2025-Q3
+    value: 41
+    verification: independently_verified
+  - period: 2025-Q4
+    value: 68
+    verification: independently_verified
+  - period: 2026-Q1
+    value: 71
+    verification: independently_verified
+  - period: 2026-Q2
+    value: 71
+    verification: independently_verified
+  frequency: quarterly
+- kind: metric
+  id: m-demo-westwater-followup
+  layer: demo
+  grant_id: gr-demo-westwater-notice
+  name: Enrollees with six-month follow-up data
+  definition: Enrollees with a completed six-month follow-up ÷ all enrollees.
+  measure_type: percentage
+  unit: '%'
+  direction: higher_is_better
+  level: implementation
+  rba_question: How well
+  grantee_controls: 'yes'
+  data_owner: Westwater Transition Council
+  measurements:
+  - period: 2026-Q1
+    value: 52
+    verification: self_reported
+  - period: 2026-Q2
+    value: 79
+    verification: self_reported
+  - period: 2026-Q3
+    value: 88
+    verification: self_reported
+  frequency: quarterly
+- kind: metric
+  id: m-demo-westwater-reemployment-weeks
+  layer: demo
+  grant_id: gr-demo-westwater-notice
+  name: Time to reemployment
+  definition: Median weeks from last day of work to start of a new job, among participants reemployed in the period.
+  measure_type: unit
+  unit: weeks
+  direction: lower_is_better
+  level: outcome
+  rba_question: How well
+  framework_ref: BLS Displaced Worker Survey (weeks without work)
+  framework_url: https://www.bls.gov/news.release/archives/disp_08272026.htm
+  data_owner: Westwater Transition Council
+  measurements:
+  - period: 2025-Q4
+    value: 9
+    verification: self_reported
+  - period: 2026-Q1
+    value: 7
+    verification: self_reported
+  - period: 2026-Q2
+    value: 6
+    verification: self_reported
+  - period: 2026-Q3
+    value: 6
+    verification: self_reported
+  core_set: ai_transition
+  frequency: quarterly
+  grantee_controls: partly
+- kind: metric
+  id: m-demo-westwater-earnings-recovery
+  layer: demo
+  grant_id: gr-demo-westwater-notice
+  name: Earnings recovery
+  definition: Median new quarterly earnings as a share of quarterly earnings before job loss, among reemployed participants.
+  measure_type: percentage
+  unit: '%'
+  direction: higher_is_better
+  level: outcome
+  rba_question: Is anyone better off
+  framework_ref: Pre-displacement earnings baseline, as used in wage-insurance studies
+  framework_url: https://andrew.cmu.edu/user/bkovak/WI_NonTechnical_Summary.pdf
+  data_owner: Westwater Transition Council
+  measurements:
+  - period: 2025-Q4
+    value: 88
+    verification: self_reported
+  - period: 2026-Q1
+    value: 91
+    verification: self_reported
+  - period: 2026-Q2
+    value: 93
+    verification: self_reported
+  - period: 2026-Q3
+    value: 94
+    verification: self_reported
+  core_set: ai_transition
+  frequency: quarterly
+  grantee_controls: partly
+- kind: metric
+  id: m-demo-westwater-first-job-entry
+  layer: demo
+  grant_id: gr-demo-westwater-notice
+  name: First-job entry rate, ages 22 to 25
+  definition: Share of participants aged 22 to 25 with no prior full-time job who start one within two quarters of enrolling.
+  measure_type: percentage
+  unit: '%'
+  direction: higher_is_better
+  level: outcome
+  rba_question: Is anyone better off
+  framework_ref: Measure designed for this portfolio; motivated by Brynjolfsson, Chandar and Chen (2026), who find AI’s effect shows as reduced hiring of young workers
+  framework_url: https://digitaleconomy.stanford.edu/app/uploads/2026/08/Canaries_August2026.pdf
+  data_owner: Westwater Transition Council
+  measurements:
+  - period: 2025-Q4
+    value: null
+    verification: self_reported
+    note: 'Suppressed: fewer than 10 participants in this group'
+  - period: 2026-Q1
+    value: null
+    verification: self_reported
+    note: 'Suppressed: fewer than 10 participants in this group'
+  - period: 2026-Q2
+    value: null
+    verification: self_reported
+    note: 'Suppressed: fewer than 10 participants in this group'
+  - period: 2026-Q3
+    value: null
+    verification: self_reported
+    note: 'Suppressed: fewer than 10 participants in this group'
+  core_set: ai_transition
+  frequency: quarterly
+  grantee_controls: partly
+- kind: metric
+  id: m-demo-westwater-equal-pay
+  layer: demo
+  grant_id: gr-demo-westwater-notice
+  name: Share reemployed at equal or higher pay
+  definition: Share of reemployed participants whose new pay is at least their pay before job loss.
+  measure_type: percentage
+  unit: '%'
+  direction: higher_is_better
+  level: outcome
+  rba_question: Is anyone better off
+  framework_ref: BLS Displaced Worker Survey (earning as much or more)
+  framework_url: https://www.bls.gov/news.release/archives/disp_08272026.htm
+  data_owner: Westwater Transition Council
+  measurements:
+  - period: 2025-Q4
+    value: 38
+    verification: self_reported
+  - period: 2026-Q1
+    value: 44
+    verification: self_reported
+  - period: 2026-Q2
+    value: 47
+    verification: self_reported
+  - period: 2026-Q3
+    value: 49
+    verification: self_reported
+  core_set: ai_transition
+  frequency: quarterly
+  grantee_controls: partly
+- kind: stage
+  id: st-demo-westwater-1
+  layer: demo
+  grant_id: gr-demo-westwater-notice
+  sequence: 1
+  label: Activation
+  amount: 300000
+  planned_date: '2025-08-31'
+  payout_rule:
+    type: threshold
+  release_trigger:
+    type: external_event
+    event_type: layoff_notice
+    description: A local employer files a WARN Act notice covering 50 or more Escambia County workers.
+  state: released
+  released_amount: 300000
+  state_event_ids:
+  - ev-demo-westwater-notice
+  - ev-demo-westwater-s1
+- kind: stage
+  id: st-demo-westwater-2
+  layer: demo
+  grant_id: gr-demo-westwater-notice
+  sequence: 2
+  label: Enrollment before last day
+  amount: 350000
+  planned_date: '2026-01-31'
+  payout_rule:
+    type: threshold
+  release_trigger:
+    type: criteria
+  state: released
+  released_amount: 350000
+  state_event_ids:
+  - ev-demo-westwater-s2
+- kind: fact
+  id: f-demo-westwater-enroll-threshold
+  layer: demo
+  subject_id: cr-demo-westwater-enroll
+  field: threshold
+  value: 60
+  unit: '%'
+  display: 60% of notified workers
+  as_of: '2025-07-01'
+  citation_id: cit-demo-records
+  change_reason: new
+- kind: criterion
+  id: cr-demo-westwater-enroll
+  layer: demo
+  stage_id: st-demo-westwater-2
+  description: At least 60% of notified workers enrolled before their last day
+  criterion_kind: output
+  grantee_controls: partly
+  metric_id: m-demo-westwater-enrolled
+  operator: at_least
+  period: 2025-Q4
+  evidence_required: Enrollment roster matched to the employer’s notice list
+  threshold_fact_id: f-demo-westwater-enroll-threshold
+- kind: stage
+  id: st-demo-westwater-3
+  layer: demo
+  grant_id: gr-demo-westwater-notice
+  sequence: 3
+  label: Follow-up
+  amount: 250000
+  planned_date: '2026-12-15'
+  payout_rule:
+    type: threshold
+  release_trigger:
+    type: criteria
+  state: eligible
+  state_event_ids: []
+- kind: fact
+  id: f-demo-westwater-followup-threshold
+  layer: demo
+  subject_id: cr-demo-westwater-followup
+  field: threshold
+  value: 85
+  unit: '%'
+  display: 85% of enrollees
+  as_of: '2025-07-01'
+  citation_id: cit-demo-records
+  change_reason: new
+- kind: criterion
+  id: cr-demo-westwater-followup
+  layer: demo
+  stage_id: st-demo-westwater-3
+  description: Six-month outcome data collected for at least 85% of enrollees
+  criterion_kind: implementation
+  grantee_controls: 'yes'
+  metric_id: m-demo-westwater-followup
+  operator: at_least
+  period: 2026-Q3
+  evidence_required: Follow-up survey file with response log
+  threshold_fact_id: f-demo-westwater-followup-threshold

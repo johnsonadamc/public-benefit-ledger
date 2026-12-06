@@ -1,0 +1,49 @@
+---
+// A small, dependency-free SVG line chart with its data table beneath.
+interface Props { metric: any; thresholds?: { value: number; label: string }[] }
+const { metric, thresholds = [] } = Astro.props;
+const pts = metric.measurements.filter((m: any) => m.value !== null);
+const W = 560, H = 190, P = { l: 48, r: 36, t: 16, b: 34 };
+const vals = [...pts.map((m: any) => m.value), ...thresholds.map((t) => t.value), ...(metric.baseline ? [metric.baseline.value] : [])];
+// "Nice" axis: round bounds to a 1-2-5 step so tick labels are readable. Line charts need not start at zero; ticks are labeled.
+let vmin = Math.min(...vals), vmax = Math.max(...vals);
+if (vmin === vmax) { vmin -= 1; vmax += 1; }
+const raw = (vmax - vmin) / 3;
+const mag = Math.pow(10, Math.floor(Math.log10(raw)));
+const step = [1, 2, 2.5, 5, 10].map((k) => k * mag).find((s) => s >= raw) ?? 10 * mag;
+let lo = Math.floor(vmin / step) * step, hi = Math.ceil(vmax / step) * step;
+if (vmin >= 0 && lo < 0) lo = 0;
+if (metric.unit === '%' && hi > 100 && vmax <= 100) hi = 100;
+const ticks: number[] = []; for (let t = lo; t <= hi + step / 2; t += step) ticks.push(Math.round(t * 100) / 100);
+const periods = metric.measurements.map((m: any) => m.period);
+const x = (i: number) => P.l + (periods.length <= 1 ? (W - P.l - P.r) / 2 : (i * (W - P.l - P.r)) / (periods.length - 1));
+const y = (v: number) => P.t + (H - P.t - P.b) * (1 - (v - lo) / (hi - lo));
+const fmt = (v: number | null) => (v === null ? '—' : `${v.toLocaleString('en-US')}${metric.unit === '%' ? '%' : ''}`);
+const line = metric.measurements.map((m: any, i: number) => (m.value === null ? null : `${x(i)},${y(m.value)}`)).filter(Boolean).join(' ');
+const last = pts[pts.length - 1];
+const summary = pts.length ? `${metric.name}: ${pts.map((m: any) => `${m.period} ${fmt(m.value)}`).join(', ')}.` : `${metric.name}: no measurements yet.`;
+const dirWord = metric.direction === 'higher_is_better' ? 'Higher is better' : 'Lower is better';
+---
+<figure class="chart">
+  <figcaption>{metric.name} <span class="small muted">({metric.unit}; {dirWord.toLowerCase()})</span></figcaption>
+  {pts.length === 0 ? <p class="small muted">{metric.measurements.length ? `Not reported: ${metric.measurements[0].note?.toLowerCase() ?? 'suppressed'} in every period so far.` : 'No measurements reported yet.'}</p> : (
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={summary}>
+    {ticks.map((t) => <g><line x1={P.l} x2={W - P.r} y1={y(t)} y2={y(t)} stroke="#e3e7eb" /><text x={P.l - 6} y={y(t) + 4} text-anchor="end" font-size="11" fill="#56606b">{t}</text></g>)}
+    {metric.baseline && <g><line x1={P.l} x2={W - P.r} y1={y(metric.baseline.value)} y2={y(metric.baseline.value)} stroke="#6b7580" stroke-dasharray="2 4" /><text x={W - P.r} y={y(metric.baseline.value) - 4} text-anchor="end" font-size="11" fill="#56606b">baseline {fmt(metric.baseline.value)}</text></g>}
+    {thresholds.map((t) => <g><line x1={P.l} x2={W - P.r} y1={y(t.value)} y2={y(t.value)} stroke="#7a2533" stroke-dasharray="6 4" /><text x={P.l + 4} y={y(t.value) - 4} font-size="11" fill="#7a2533">{t.label}</text></g>)}
+    <polyline points={line} fill="none" stroke="#0b5875" stroke-width="2.5" />
+    {metric.measurements.map((m: any, i: number) => m.value === null
+      ? <text x={x(i)} y={H - P.b - 6} text-anchor="middle" font-size="11" fill="#6b7580">n&lt;10</text>
+      : <circle cx={x(i)} cy={y(m.value)} r="4" fill={m.verification === 'self_reported' ? '#fff' : '#0b5875'} stroke="#0b5875" stroke-width="2" />)}
+    {periods.map((p: string, i: number) => <text x={x(i)} y={H - 10} text-anchor="middle" font-size="11" fill="#56606b">{p.replace('-', ' ')}</text>)}
+  </svg>)}
+  <p class="small muted" style="margin:.25rem 0">Filled dots: independently verified or audited. Hollow dots: self-reported.{last && <> Latest: <strong>{fmt(last.value)}</strong> ({last.period}).</>}</p>
+  {metric.measurements.length > 0 && (
+  <details class="data-table">
+    <summary>Data table</summary>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">Period</th><th scope="col" class="num">Value</th><th scope="col">Verification</th><th scope="col">Note</th></tr></thead>
+      <tbody>{metric.measurements.map((m: any) => <tr><td>{m.period}</td><td class="num">{fmt(m.value)}</td><td>{m.verification.replace(/_/g, ' ')}</td><td class="small">{m.note ?? ''}</td></tr>)}</tbody>
+    </table></div>
+  </details>)}
+</figure>

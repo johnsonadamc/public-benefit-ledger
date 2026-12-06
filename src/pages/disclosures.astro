@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import Disclosures from '../components/Disclosures.astro';
+import { ledger, commitmentUrl } from '../lib/data';
+const groups = ledger.commitments().map((c: any) => ({ c, items: ledger.disclosuresFor(c.id) })).filter((g: any) => g.items.length);
+const counts = ledger.all('disclosure').filter((d: any) => d.layer === 'real').reduce((a: any, d: any) => ({ ...a, [d.status]: (a[d.status] ?? 0) + 1 }), {});
+---
+<Base title="Not yet disclosed">
+  <h1>Not yet disclosed</h1>
+  <p class="lede">Questions the public record does not yet answer, listed neutrally. Where one of Anthropic’s own statements raised the question, that statement is quoted.</p>
+  <p>{counts.open ?? 0} open · {counts.pending_check ?? 0} being checked against the filings · {counts.resolved ?? 0} answered</p>
+  <p class="small muted">An item moves to “answered” only when a primary source states the answer; the answering fact is linked. “Being checked” means a filing may answer the question and this site has not yet confirmed it.</p>
+  {groups.map((g: any) => (
+    <section id={g.c.id}>
+      <h2><a href={commitmentUrl(g.c.id)}>{g.c.title}</a></h2>
+      <Disclosures items={g.items} />
+    </section>
+  ))}
+</Base>
