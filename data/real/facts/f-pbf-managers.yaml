@@ -1,0 +1,11 @@
+kind: fact
+id: f-pbf-managers
+layer: real
+subject_id: cm-public-benefit-fund
+field: initial_managers
+value: Dario Amodei, Daniela Amodei, Jack Clark, Neil “Buddy” Shah
+display: 'Initial managers: Dario Amodei, Daniela Amodei, Jack Clark and Dr. Neil “Buddy” Shah'
+condition: The board of directors decides the Fund’s allocations until it approves a governance structure for the Fund
+as_of: '2026-11-18'
+citation_id: cit-pro-pbf-managers
+change_reason: new

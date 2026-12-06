@@ -1,0 +1,11 @@
+kind: fact
+id: f-match-terms
+layer: real
+subject_id: cm-employee-equity-match
+field: match_terms
+value: 1_for_1_up_to_25_percent_of_initial_award
+display: 'Employees joining since May 2024: generally 1-for-1 on up to 25% of the initial equity award. Before that: generally 3-for-1 on up to 50% of equity awards'
+condition: The filing says "generally"
+as_of: '2026-11-18'
+citation_id: cit-pro-match-terms
+change_reason: new

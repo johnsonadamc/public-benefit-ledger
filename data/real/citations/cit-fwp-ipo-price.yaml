@@ -4,3 +4,4 @@ layer: real
 source_id: src-sec-fwp-pricing
 locator: Offering terms table
 quote: 'Price to Public: $83.00 per share'
+quote_verified_at: '2026-12-06'

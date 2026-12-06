@@ -5,7 +5,9 @@ subject_id: cm-public-benefit-fund
 question: Fund structure and governance
 detail: How the Fund is governed, and how decisions to give are made and approved.
 created_by_citation_id: cit-pbf-blog-coming-months
-status: pending_check
+status: resolved
+resolved_by_fact_id: f-pbf-decision-maker
 checked_sources:
 - src-anthropic-public-benefit-fund
-last_checked: '2026-12-05'
+- src-sec-prospectus-424b4
+last_checked: '2026-12-06'
