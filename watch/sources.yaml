@@ -1,0 +1,37 @@
+# Sources the watcher checks once a day (scripts/watch-sources.mjs).
+#
+# Every anthropic.com page already cited in data/real/sources/ is watched
+# automatically; list here only the extra things to watch.
+#
+# kinds:
+#   edgar  - EDGAR's list of Anthropic's filings; a new filing of a listed form opens an issue
+#   index  - a listing page; new links matching `link_pattern` open an issue
+#   page   - one page or PDF; a change to its text opens an issue with the changed lines
+
+- id: edgar-anthropic
+  kind: edgar
+  title: SEC filings for Anthropic, PBC (CIK 2130357)
+  url: https://data.sec.gov/submissions/CIK0002130357.json
+  forms: ['8-K', '8-K/A', '10-Q', '10-K', '10-K/A', 'DEF 14A', 'DEFA14A', 'S-8', '424B3', '424B4', 'S-1', 'S-1/A']
+
+- id: anthropic-newsroom
+  kind: index
+  title: Anthropic newsroom
+  url: https://www.anthropic.com/news
+  link_pattern: '^/news/[a-z0-9-]+$'
+  ignore_links: ['/news/announcements']
+
+- id: public-benefit-report-page
+  kind: page
+  title: Anthropic Public Benefit Report (web page)
+  url: https://www.anthropic.com/public-benefit-report
+
+- id: public-benefit-report-pdf
+  kind: page
+  title: Anthropic Public Benefit Report (PDF)
+  url: https://assets.claude.com/a9ceec76a54d28d27affffcdab6faf7c142cd587.pdf
+
+- id: job-posting
+  kind: page
+  title: Anthropic job posting
+  url: https://job-boards.greenhouse.io/anthropic/jobs/5437262008

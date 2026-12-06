@@ -30,6 +30,20 @@ Every pull request runs:
 | `scripts/a11y.mjs` | axe-core WCAG 2.2 A/AA checks on every page, at desktop and phone widths |
 | `scripts/verify_quotes.py` | Fetches each source and confirms each quotation appears word for word |
 
+## How updates arrive
+
+1. **Every day**, the `Watch sources` workflow checks Anthropic's SEC filings, the Anthropic newsroom, every
+   cited anthropic.com page, the Public Benefit Report and the extra items in `watch/sources.yaml`. For
+   anything new or changed it opens an issue labeled `source-change`, with the changed lines. It never
+   edits ledger data. Its memory is kept on the `watcher-state` branch.
+2. **Once a week**, a Claude Code scheduled task follows `.claude/skills/ingest-source` to turn each issue
+   into a pull request with exact quotes, or closes it with a one-line reason.
+3. **You** review the pull request and its preview, and merge it.
+
+Alerts: a source that fails three days running opens a `source-broken` issue (sec.gov often refuses
+GitHub's servers, so expect one for it). On Mondays a heartbeat opens a `watcher-alert` issue if
+`source-change` issues sit open more than 8 days or the live site stops loading.
+
 ## Repository layout
 
 ```
@@ -38,7 +52,8 @@ data/demo/       Fictional portfolio: one file per grant, holding its stages, cr
 data/context/    Real public statistics shown beside the demonstration as dated context
 schemas/         JSON Schema for each record kind
 lib/ledger.mjs   Loads records; all calculations (current facts, totals, stage eligibility, pro-rata)
-scripts/         Validation, quote checking, post-build and accessibility checks
+scripts/         Validation, quote checking, source watcher, post-build and accessibility checks
+watch/           Extra sources the watcher checks daily
 src/             The Astro site (pages, layout, components)
 tests/           node:test tests
 .claude/skills/  Instructions Claude follows to turn a changed source into a pull request

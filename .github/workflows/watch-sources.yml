@@ -1,0 +1,65 @@
+name: Watch sources
+
+# Once a day: check every watched source and open an issue for anything new or
+# changed. Mondays also run the heartbeat: it flags source-change issues left
+# open more than 8 days (a sign the weekly Claude update stopped) and checks
+# that the live site loads. This workflow never edits ledger data.
+#
+# Its memory (what it saw last time) is kept on the `watcher-state` branch, not
+# on main, so it never needs to get past your review rules. Those weekly commits
+# also keep GitHub from switching off this schedule after 60 quiet days.
+
+on:
+  schedule:
+    - cron: '17 11 * * *' # 11:17 UTC daily
+  workflow_dispatch:
+
+permissions:
+  contents: write # push to the watcher-state branch only
+  issues: write
+
+concurrency:
+  group: watch-sources
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    name: Check sources for changes
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Load the watcher's memory
+        run: |
+          if git fetch --depth=1 origin watcher-state; then
+            git worktree add -B watcher-state state FETCH_HEAD
+          else
+            git worktree add --orphan -b watcher-state state
+          fi
+      - name: Check sources
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SOURCE_USER_AGENT: ${{ vars.SOURCE_USER_AGENT }}
+        run: node scripts/watch-sources.mjs --state state
+      - name: Weekly heartbeat (Mondays, or when run by hand)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ "$(date -u +%u)" = "1" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            node scripts/watch-sources.mjs --state state --heartbeat
+          fi
+      - name: Save the watcher's memory
+        working-directory: state
+        run: |
+          # Stops Vercel from building a preview of this data-only branch.
+          echo '{ "git": { "deploymentEnabled": false } }' > vercel.json
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git commit -q -m "Watcher state $(date -u +%F)" || echo 'nothing changed'
+          git push -q origin HEAD:refs/heads/watcher-state

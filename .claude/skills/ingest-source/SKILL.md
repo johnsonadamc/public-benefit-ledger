@@ -26,3 +26,17 @@ Use this when a watched source changes, or when asked to add a new announcement 
 7. **Open one pull request per source.** In the description, list each fact as
    `field: old value → new value — "quote" — link`, and list anything you were unsure of, especially figures
    from tables in long PDFs.
+
+## The weekly run
+
+The weekly Claude scheduled task starts here. The source watcher (`.github/workflows/watch-sources.yml`)
+opens a GitHub issue labeled `source-change` for each new filing, new newsroom post or changed page.
+
+1. List open issues labeled `source-change`, oldest first. If there are none, say so in one line and stop.
+2. For each issue, read the linked source(s) and follow steps 1 to 7 above. Most newsroom posts and page
+   edits will not be about money or equity commitments: for those, comment one line saying why and close
+   the issue. Do not open a pull request with no ledger change.
+3. When you open a pull request, put `Closes #<issue number>` in its description so merging it closes the issue.
+4. If a source cannot be reached from your environment (sec.gov often refuses automated requests), leave the
+   issue open and add a comment saying which host was refused, so Adam can check it by hand.
+5. Never merge. Adam reviews and merges every pull request.

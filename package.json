@@ -14,8 +14,9 @@
     "preview": "astro preview",
     "validate": "node scripts/validate.mjs",
     "test": "node --test tests/*.test.mjs",
-    "verify-quotes": "node scripts/verify-quotes.mjs",
-    "check": "npm run validate && npm test && npm run build"
+    "verify-quotes": "python3 scripts/verify_quotes.py",
+    "check": "npm run validate && npm test && npm run build",
+    "watch": "node scripts/watch-sources.mjs --state .cache/watch --dry-run"
   },
   "dependencies": {
     "astro": "7.4.14"
