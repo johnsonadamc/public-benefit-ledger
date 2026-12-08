@@ -1,7 +1,7 @@
 {
   "edgar-anthropic": {
     "last_checked": "2026-12-08",
-    "failures": 3,
+    "failures": 4,
     "last_error": "HTTP 403"
   },
   "anthropic-newsroom": {
@@ -51,7 +51,7 @@
   "job-posting": {
     "last_checked": "2026-12-08",
     "failures": 0,
-    "hash": "6870a91c620f9643b2c027b4e6f55e7458f1eaa35e492017130e8f1aea54bf2c"
+    "hash": "db8c0cc7f5a29471637768446a21d9d80632f585cd591de3df23d318e00cdc7e"
   },
   "src-anthropic-claude-corps": {
     "last_checked": "2026-12-08",
