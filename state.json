@@ -1,11 +1,11 @@
 {
   "edgar-anthropic": {
-    "last_checked": "2026-12-06",
-    "failures": 2,
+    "last_checked": "2026-12-08",
+    "failures": 3,
     "last_error": "HTTP 403"
   },
   "anthropic-newsroom": {
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-08",
     "failures": 0,
     "seen": [
       "/news/public-benefit-fund",
@@ -39,32 +39,32 @@
     ]
   },
   "public-benefit-report-page": {
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-08",
     "failures": 0,
     "hash": "f559f87871fc0a7226e6aa323389f8f3214a4e1e558bc80ec0263d30bbec188b"
   },
   "public-benefit-report-pdf": {
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-08",
     "failures": 0,
     "hash": "1b3f5b38489a2f4245a584b62f3be8b05c04545acda0e23a87f73c611ac1ab8c"
   },
   "job-posting": {
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-08",
     "failures": 0,
-    "hash": "697b52084be5f47ff00f48de23a0f4f1ca826ad58ae759a49e9ff8ca4610e18c"
+    "hash": "6870a91c620f9643b2c027b4e6f55e7458f1eaa35e492017130e8f1aea54bf2c"
   },
   "src-anthropic-claude-corps": {
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-08",
     "failures": 0,
     "hash": "b614fcfde5c6487665a8e72ab2994ec4bc4423d269e0a88fd5915f2250a1c486"
   },
   "src-anthropic-efrf-agenda": {
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-08",
     "failures": 0,
     "hash": "5d5db623c5683472ac7ae6b806313c0cc436bd438737a5217066920f77a8985a"
   },
   "src-anthropic-public-benefit-fund": {
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-08",
     "failures": 0,
     "hash": "179afb5fac324e94381e45cccc9a306b5d5f7b37cfbdfb28574f1e1575602569"
   }
