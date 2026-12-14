@@ -1,0 +1,14 @@
+---
+// Two honest dates: when a person last updated the records, and when the daily
+// automated check last read the sources (as of this build). If the watcher's
+// memory was not available at build time, the second line is left out.
+import { formatDate, recordsUpdated, watcher } from '../lib/data';
+const unreachable = watcher?.unreachable ?? [];
+---
+<span data-freshness>
+  Records last updated {formatDate(recordsUpdated)}.
+  {watcher?.lastChecked && <> Sources last checked {formatDate(watcher.lastChecked)} by a daily automated check (as of when this page was built).</>}
+  {unreachable.map((s: any) => (
+    <> {s.title} could not be reached on the last {s.failures} {s.failures === 1 ? 'check' : 'checks'}{s.lastOk ? `; last reached ${formatDate(s.lastOk)}` : ''}, so anything new there may not be reflected here yet.</>
+  ))}
+</span>

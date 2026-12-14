@@ -1,0 +1,41 @@
+# Disclosures Anthropic said are coming, with a date after which to look for them.
+#
+# This list is for the maintainer, not the site. The Monday heartbeat in
+# scripts/watch-sources.mjs opens an `expected-disclosure` issue for each entry
+# whose look_after date has passed while it is still `status: expected`. The site
+# keeps describing open questions neutrally ("Not disclosed as of <date>"), never
+# as late.
+#
+# Fields:
+#   id                      permanent, lowercase-with-hyphens
+#   what                    the disclosure, in plain words
+#   created_by_citation_id  the ledger citation quoting the statement that promised it
+#   stated                  date of that statement
+#   look_after              the maintainer's own choice of when to start looking (not Anthropic's date)
+#   status                  expected | published
+#   published_source_id     once published: the ledger source that carries it
+#   note                    optional; shown in the issue
+#
+# The validator (npm run validate) checks every entry.
+
+- id: pbf-structure-and-governance
+  what: More about the Public Benefit Fund's structure and governance, including its valuation milestones
+  created_by_citation_id: cit-pbf-blog-coming-months
+  stated: '2026-10-18'
+  look_after: '2027-02-01'
+  status: expected
+  note: >-
+    The Nov 18 prospectus already answers part of this (who decides for the Fund and what triggers further
+    contributions), so the matching disclosure items are marked answered. This entry tracks the further detail
+    the Fund page said Anthropic would share.
+
+- id: public-benefit-report
+  what: The public benefit report on progress against Anthropic's mission
+  created_by_citation_id: cit-pbf-blog-upcoming-report
+  stated: '2026-10-18'
+  look_after: '2027-03-31'
+  status: expected
+  note: >-
+    anthropic.com/public-benefit-report already shows a "2026 Public Benefit Report". If it was published after
+    Oct 18, 2026, it may be the report this statement promised; if so, add it as a source and mark this entry
+    published.

@@ -10,15 +10,18 @@
 // State lives in <dir>/state.json and <dir>/snapshots/, which the workflow keeps
 // on the `watcher-state` branch. The first run of a source records a baseline
 // and opens no issue.
+//
+// The heartbeat (Mondays) also reads <dir>/state.json and watch/expected.yaml:
+// it alerts on sources that have failed several days running and on expected
+// disclosures whose look-after date has passed, and on the first Monday of a
+// month with nothing to report it posts a short "all quiet" note.
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { decode } from 'html-entities';
-import { loadRecords } from '../lib/ledger.mjs';
-import * as jsyaml from 'js-yaml';
+import { watchList as listSources, brokenSources, loadExpected, dueExpected, isFirstMondayOfMonth } from '../lib/watcher.mjs';
 
-const yaml = jsyaml.load ? jsyaml : jsyaml.default;
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const UA = process.env.SOURCE_USER_AGENT || 'PublicBenefitLedger/0.1 (+https://github.com/johnsonadamc/public-benefit-ledger)';
 export const BROKEN_AFTER = 3; // consecutive failed runs before a source-broken issue
@@ -94,6 +97,7 @@ export function compare(source, prev = {}, result, today) {
     return { state, issue };
   }
   state.failures = 0;
+  state.last_ok = today;
   delete state.last_error;
   const first = prev.seen === undefined && prev.hash === undefined;
 
@@ -141,13 +145,7 @@ export function compare(source, prev = {}, result, today) {
 // ---------- I/O ----------
 
 function watchList() {
-  const extra = yaml.load(fs.readFileSync(path.join(root, 'watch/sources.yaml'), 'utf8'), { schema: yaml.CORE_SCHEMA });
-  for (const s of extra) if (s.kind === 'edgar') s.cik = s.url.match(/CIK(\d+)/)[1];
-  const fromLedger = loadRecords(path.join(root, 'data/real'))
-    .filter((r) => r.kind === 'source' && /^https:\/\/www\.anthropic\.com\//.test(r.url ?? ''))
-    .map((r) => ({ id: r.id, kind: 'page', title: r.title, url: r.url, ledger_source_id: r.id }));
-  const urls = new Set(extra.map((s) => s.url));
-  return [...extra, ...fromLedger.filter((s) => !urls.has(s.url))];
+  return listSources(root);
 }
 
 async function get(url) {
@@ -215,21 +213,60 @@ async function closeBrokenIssue(source, dryRun) {
   }
 }
 
-async function heartbeat(dryRun) {
+/**
+ * The heartbeat's findings, as plain data (tested in tests/watch.test.mjs).
+ * Returns { problems: [string], expectedIssues: [issue], quiet: boolean }.
+ */
+export function heartbeatFindings({ state, titles, expected, staleIssues = [], siteProblem = null, today }) {
   const problems = [];
-  if (!dryRun) {
-    const stale = (await openIssues('source-change')).filter((i) => Date.now() - Date.parse(i.created_at) > STALE_DAYS * 864e5);
-    if (stale.length) problems.push(`${stale.length} source-change issue(s) have been open more than ${STALE_DAYS} days (${stale.map((i) => `#${i.number}`).join(', ')}). The weekly Claude update may have stopped: check its run history at claude.ai/code under scheduled tasks.`);
+  if (staleIssues.length) problems.push(`${staleIssues.length} source-change issue(s) have been open more than ${STALE_DAYS} days (${staleIssues.map((i) => `#${i.number}`).join(', ')}). The weekly Claude update may have stopped: check its run history at claude.ai/code under scheduled tasks.`);
+  if (siteProblem) problems.push(siteProblem);
+  for (const s of brokenSources(state, titles, BROKEN_AFTER)) {
+    problems.push(`${s.title} could not be loaded on the last ${s.failures} daily checks${s.lastError ? ` (last error: ${s.lastError})` : ''}${s.lastOk ? `; it last loaded on ${s.lastOk}` : '; it has not loaded since the watcher started tracking it'}. Changes to it are not being seen until this is fixed.`);
   }
+  const expectedIssues = dueExpected(expected, today).map((e) => ({
+    label: 'expected-disclosure',
+    title: `Look for: ${e.what}`,
+    body: `On ${e.stated}, Anthropic said this would be published (citation \`${e.created_by_citation_id}\`). The look-after date in \`watch/expected.yaml\` (${e.look_after}) has passed.\n\n` +
+      'Check Anthropic\'s newsroom and SEC filings for it. If it has been published, add it with the ingest-source skill and set the entry to `status: published` with its `published_source_id`. If not, move `look_after` to the next date worth checking. The site keeps describing it neutrally as not yet disclosed either way.' +
+      (e.note ? `\n\nNote on this entry: ${e.note}` : ''),
+  }));
+  return { problems, expectedIssues, quiet: problems.length === 0 && expectedIssues.length === 0 };
+}
+
+async function heartbeat(dryRun, stateDir) {
+  const statePath = path.join(stateDir, 'state.json');
+  const state = fs.existsSync(statePath) ? JSON.parse(fs.readFileSync(statePath, 'utf8')) : {};
+  const titles = Object.fromEntries(watchList().map((s) => [s.id, s.title]));
+  const expected = loadExpected(root);
+  const now = new Date();
+  const today = now.toISOString().slice(0, 10);
+
+  const staleIssues = dryRun ? [] : (await openIssues('source-change')).filter((i) => Date.now() - Date.parse(i.created_at) > STALE_DAYS * 864e5);
+  let siteProblem = null;
   try {
     const { body } = await get(SITE_URL);
-    if (!body.toString('utf8').toLowerCase().includes(SITE_MARKER)) problems.push(`${SITE_URL} loaded but the independence notice was not found on it.`);
+    if (!body.toString('utf8').toLowerCase().includes(SITE_MARKER)) siteProblem = `${SITE_URL} loaded but the independence notice was not found on it.`;
   } catch (e) {
-    problems.push(`${SITE_URL} did not load: ${e.message}`);
+    siteProblem = `${SITE_URL} did not load: ${e.message}`;
   }
-  if (!problems.length) { console.log('heartbeat: all good'); return; }
-  const today = new Date().toISOString().slice(0, 10);
-  await fileIssue({ label: 'watcher-alert', title: `Weekly check needs attention (${today})`, body: problems.map((p) => `- ${p}`).join('\n') }, dryRun);
+
+  const { problems, expectedIssues, quiet } = heartbeatFindings({ state, titles, expected, staleIssues, siteProblem, today });
+  if (problems.length) await fileIssue({ label: 'watcher-alert', title: `Weekly check needs attention (${today})`, body: problems.map((p) => `- ${p}`).join('\n') }, dryRun);
+  for (const issue of expectedIssues) await fileIssue(issue, dryRun);
+  if (!quiet) return;
+  console.log('heartbeat: all good');
+  if (isFirstMondayOfMonth(now)) await allQuiet(today, Object.keys(titles).length, dryRun);
+}
+
+/** Opens and immediately closes a short note, so a quiet month still sends one notification. */
+async function allQuiet(today, sourceCount, dryRun) {
+  const title = `All quiet: monthly watcher check (${today.slice(0, 7)})`;
+  const body = `Nothing needs you this month. None of the ${sourceCount} watched sources has failed ${BROKEN_AFTER} daily checks in a row, no source-change issue is waiting more than ${STALE_DAYS} days, no expected disclosure has passed its look-after date, and the live site loads with its independence notice.\n\nThis note closes itself. It is posted on the first Monday of each month so that silence from the watcher can be trusted.`;
+  if (dryRun) { console.log(`\n[dry run] would post and close [all-quiet] ${title}\n${body}\n`); return; }
+  const made = await gh('POST', 'issues', { title, body, labels: ['all-quiet'] });
+  await gh('PATCH', `issues/${made.number}`, { state: 'closed' });
+  console.log(`posted and closed #${made.number}: ${title}`);
 }
 
 async function main() {
@@ -237,7 +274,7 @@ async function main() {
   const dryRun = args.includes('--dry-run');
   const stateDir = args[args.indexOf('--state') + 1];
   if (!args.includes('--state') || !stateDir) throw new Error('Pass --state <dir>');
-  if (args.includes('--heartbeat')) return heartbeat(dryRun);
+  if (args.includes('--heartbeat')) return heartbeat(dryRun, stateDir);
 
   const statePath = path.join(stateDir, 'state.json');
   const snapDir = path.join(stateDir, 'snapshots');

@@ -1,6 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { extractText, indexLinks, edgarFilings, edgarUrl, lineDiff, compare, BROKEN_AFTER } from '../scripts/watch-sources.mjs';
+import { extractText, indexLinks, edgarFilings, edgarUrl, lineDiff, compare, heartbeatFindings, BROKEN_AFTER } from '../scripts/watch-sources.mjs';
+import { summarizeState, checkExpected, dueExpected, isFirstMondayOfMonth } from '../lib/watcher.mjs';
+import { Ledger } from '../lib/ledger.mjs';
 
 const page = { id: 'p', kind: 'page', title: 'A page', url: 'https://www.anthropic.com/news/x' };
 const today = '2026-12-06';
@@ -59,4 +61,74 @@ test('a source-broken issue opens once, on the third failure in a row, and succe
   assert.equal(issues.length, 1);
   assert.equal(issues[0].label, 'source-broken');
   assert.equal(compare(page, prev, { ok: true, text: 't', hash: 'h' }, today).state.failures, 0);
+});
+
+test('a successful check records the day it last loaded, and a failure keeps it', () => {
+  const ok = compare(page, {}, { ok: true, text: 't', hash: 'h' }, '2026-12-06').state;
+  assert.equal(ok.last_ok, '2026-12-06');
+  const failed = compare(page, ok, { ok: false, error: 'HTTP 500' }, '2026-12-07').state;
+  assert.equal(failed.last_ok, '2026-12-06');
+  assert.equal(failed.last_checked, '2026-12-07');
+});
+
+const titles = { sec: 'SEC filings', news: 'Newsroom' };
+const state = {
+  sec: { last_checked: '2026-12-14', failures: 9, last_error: 'HTTP 403' },
+  news: { last_checked: '2026-12-14', failures: 0, last_ok: '2026-12-14' },
+  retired: { last_checked: '2026-12-20', failures: 4 },
+};
+
+test('summarizeState gives the latest check and lists sources that did not load, ignoring sources no longer watched', () => {
+  const s = summarizeState(state, titles);
+  assert.equal(s.lastChecked, '2026-12-14');
+  assert.deepEqual(s.unreachable.map((u) => [u.id, u.failures, u.lastOk]), [['sec', 9, null]]);
+  assert.deepEqual(summarizeState({}, titles), { lastChecked: null, unreachable: [] });
+});
+
+const expected = [
+  { id: 'a', what: 'Fund governance', created_by_citation_id: 'cit-x', stated: '2026-10-18', look_after: '2027-02-01', status: 'expected' },
+  { id: 'b', what: 'Report', created_by_citation_id: 'cit-x', stated: '2026-10-18', look_after: '2027-01-01', status: 'published', published_source_id: 'src-x' },
+];
+
+test('dueExpected lists only unpublished entries whose look-after date has arrived', () => {
+  assert.deepEqual(dueExpected(expected, '2027-01-31'), []);
+  assert.deepEqual(dueExpected(expected, '2027-02-01').map((e) => e.id), ['a']);
+});
+
+test('the heartbeat alerts on a source broken three days running and on a due expected disclosure', () => {
+  const r = heartbeatFindings({ state, titles, expected, today: '2027-02-08' });
+  assert.equal(r.problems.length, 1);
+  assert.match(r.problems[0], /SEC filings could not be loaded on the last 9 daily checks \(last error: HTTP 403\)/);
+  assert.equal(r.expectedIssues.length, 1);
+  assert.equal(r.expectedIssues[0].label, 'expected-disclosure');
+  assert.equal(r.expectedIssues[0].title, 'Look for: Fund governance');
+  assert.equal(r.quiet, false);
+});
+
+test('the heartbeat is quiet when nothing is broken or due, and a short failure streak is not an alert', () => {
+  const calm = { sec: { failures: BROKEN_AFTER - 1 }, news: { failures: 0 } };
+  const r = heartbeatFindings({ state: calm, titles, expected, today: '2026-12-21' });
+  assert.deepEqual(r, { problems: [], expectedIssues: [], quiet: true });
+  assert.equal(heartbeatFindings({ state: calm, titles, expected: [], siteProblem: 'site down', today: '2026-12-21' }).quiet, false);
+});
+
+test('the all-quiet note is posted only on the first Monday of a month', () => {
+  assert.equal(isFirstMondayOfMonth(new Date('2027-01-04T11:17:00Z')), true);
+  assert.equal(isFirstMondayOfMonth(new Date('2027-01-11T11:17:00Z')), false);
+  assert.equal(isFirstMondayOfMonth(new Date('2027-01-05T11:17:00Z')), false);
+});
+
+test('checkExpected rejects broken entries in watch/expected.yaml', () => {
+  const L = new Ledger([
+    { kind: 'citation', id: 'cit-x', layer: 'real', source_id: 'src-x', locator: 'x', quote: 'exact words here' },
+    { kind: 'source', id: 'src-x', layer: 'real' },
+  ]);
+  assert.deepEqual(checkExpected(expected, L), []);
+  const bad = [
+    { id: 'Bad Id', what: 'x', created_by_citation_id: 'cit-missing', stated: '2026-10-18', look_after: '2026-10-01', status: 'late' },
+    { ...expected[0] }, { ...expected[0] },
+    { ...expected[1], published_source_id: undefined },
+  ];
+  const errs = checkExpected(bad, L).join('\n');
+  for (const want of [/needs an id/, /not a citation/, /look_after must come after stated/, /status must be/, /duplicate id/, /published entry needs published_source_id/]) assert.match(errs, want);
 });

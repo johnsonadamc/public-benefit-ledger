@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
-import { SITE, ledger, formatDate, lastChecked } from '../lib/data';
+import Freshness from '../components/Freshness.astro';
+import { SITE, ledger } from '../lib/data';
 const counts = { facts: ledger.all('fact').filter((f: any) => f.layer === 'real').length, sources: ledger.all('source').filter((s: any) => s.layer === 'real').length };
 ---
 <Base title="Methodology and data">
@@ -25,6 +26,7 @@ const counts = { facts: ledger.all('fact').filter((f: any) => f.layer === 'real'
 
   <h2 id="changes">How changes are made</h2>
   <p>The data lives in a <a href={SITE.repo}>public GitHub repository</a>. Every change is a pull request that passes the validation, test and build checks and is approved by the maintainer before it reaches this site. The repository history is the full audit trail.</p>
+  <p>An automated check reads every watched source once a day: Anthropic’s SEC filings, its newsroom and each cited page. When something is new or changed, it opens a public issue in the repository; it never edits the ledger. A weekly review reads the source and proposes any change as a pull request for the maintainer to approve. “Sources last checked” is the date of that automated check, as of when this page was built. “Records last updated” is the date the records were last reviewed against their sources.</p>
 
   <h2 id="errors">Report an error</h2>
   <p>Open an issue on <a href={SITE.issues}>GitHub</a> with the page, the figure and, if you can, the source that shows the correct value. Corrections are published as labeled corrections.</p>
@@ -35,5 +37,5 @@ const counts = { facts: ledger.all('fact').filter((f: any) => f.layer === 'real'
     <li><a href="/data/facts.csv">facts.csv</a>: one row per fact with its quotation and source.</li>
     <li><a href="/data/demo-360giving.json">demo-360giving.json</a> and <a href="/data/demo-iati-results.json">demo-iati-results.json</a>: the fictional portfolio in 360Giving and IATI-style formats, labeled as fictional.</li>
   </ul>
-  <p class="small muted">Code: MIT license. Data written for this ledger: CC BY 4.0. Quotations remain the property of their sources and are used as citations. Records last checked {formatDate(lastChecked)}.</p>
+  <p class="small muted">Code: MIT license. Data written for this ledger: CC BY 4.0. Quotations remain the property of their sources and are used as citations. <Freshness /></p>
 </Base>

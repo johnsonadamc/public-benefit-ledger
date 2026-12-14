@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 import Ajv from 'ajv';
 import addFormats from 'ajv-formats';
 import { Ledger, loadRecords, KINDS, CORE_METRICS, DISPLACEMENT_EFFECTS } from '../lib/ledger.mjs';
+import { loadExpected, checkExpected } from '../lib/watcher.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -188,6 +189,7 @@ export function validate(records) {
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const records = loadRecords(path.join(root, 'data'));
   const { errors, ledger } = validate(records);
+  errors.push(...checkExpected(loadExpected(root), ledger));
   const count = (k) => ledger.all(k).length;
   console.log(`Checked ${records.length} records: ${count('commitment')} commitments, ${count('fact')} facts, ${count('citation')} citations, ${count('grant')} grants, ${count('stage')} stages, ${count('metric')} metrics.`);
   if (errors.length) {
