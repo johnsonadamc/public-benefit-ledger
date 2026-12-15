@@ -44,9 +44,7 @@ ML/Research Engineer, Safeguards
 San Francisco, CA | New York City, NY
 Performance Engineer
 San Francisco, CA | New York City, NY | Seattle, WA
-Performance Engineer, Inference Systems
-San Francisco, CA | New York City, NY | Seattle, WA
-Product Engineer, Finetuning New
+Product Engineer, Finetuning
 New York City, NY; San Francisco, CA; Seattle, WA
 Product Manager, Claude Science
 San Francisco, CA | New York City, NY | Seattle, WA
@@ -109,6 +107,8 @@ Remote-Friendly (Travel-Required) | San Francisco, CA | Seattle, WA | New York C
 Research Engineer / Scientist, Pretraining Alignment New
 New York City, NY; San Francisco, CA | New York City, NY; Seattle, WA
 Research Engineer, Visual Knowledge Work
+New York City, NY; San Francisco, CA; Seattle, WA
+Research Engineer, Visual Safety
 New York City, NY; San Francisco, CA; Seattle, WA
 1
 2
