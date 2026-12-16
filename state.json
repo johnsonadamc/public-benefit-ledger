@@ -48,7 +48,8 @@
       "/news/barclays-scales-claude",
       "/news/risk-report-updates",
       "/news/disrupting-deceptive-recruitment-russia",
-      "/news/policy-principles-embedded-evaluators"
+      "/news/policy-principles-embedded-evaluators",
+      "/news/model-hardware-standard-arm"
     ],
     "last_ok": "2026-12-16"
   },
@@ -67,7 +68,7 @@
   "job-posting": {
     "last_checked": "2026-12-16",
     "failures": 0,
-    "hash": "e7f74749ac5dd0e0a3ecd3eec7b31cfe8283fab79423786634acf376474a0430",
+    "hash": "d840a375a0c5a89d17c426703c57b371274bf039c0b7a32a23951a2383088564",
     "last_ok": "2026-12-16"
   },
   "src-anthropic-claude-corps": {
