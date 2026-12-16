@@ -20,7 +20,8 @@ except ImportError:
 
 ROOT = Path(__file__).resolve().parent.parent
 CACHE = ROOT / '.cache' / 'sources'
-UA = os.environ.get('SOURCE_USER_AGENT') or 'PublicBenefitLedger/0.1 (+https://github.com/johnsonadamc/public-benefit-ledger)'
+# sec.gov refuses requests unless the user agent names a contact email.
+UA = os.environ.get('SOURCE_USER_AGENT') or 'Public Benefit Ledger pensacolaatlas@proton.me'
 
 
 class TextExtractor(HTMLParser):
@@ -116,6 +117,8 @@ def main():
         except Exception as e:
             report['unreachable'][sid] = str(e)
             print(f'UNREACHABLE  {sid}: {e}')
+            if os.environ.get('GITHUB_ACTIONS'):
+                print(f'::warning title=Source not reachable::{sid}: {e} (check its quotes by hand)')
 
     for phrase in args.context:
         n = normalize(phrase)
@@ -134,6 +137,11 @@ def main():
         else:
             report['missing'].append({'citation': c['id'], 'source': sid, 'quote': c['quote']})
             print(f'MISSING  {c["id"]} in {sid}: "{c["quote"]}"')
+            if os.environ.get('GITHUB_ACTIONS'):
+                # Shown on the pull request, so a missing quote is visible without opening the log.
+                t = texts[sid]
+                print(f'::error title=Quote not found::{c["id"]} not found in {sid} '
+                      f'(page text loaded: {len(t):,} chars, starting "{t[:160]}")')
 
     print(f"\n{report['found']} of {report['checked']} quotes found; "
           f"{len(report['missing'])} missing; {len(report['unreachable'])} sources unreachable.")
