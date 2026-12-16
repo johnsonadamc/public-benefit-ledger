@@ -20,7 +20,8 @@ import * as jsyaml from 'js-yaml';
 
 const yaml = jsyaml.load ? jsyaml : jsyaml.default;
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const UA = process.env.SOURCE_USER_AGENT || 'PublicBenefitLedger/0.1 (+https://github.com/johnsonadamc/public-benefit-ledger)';
+// sec.gov refuses requests unless the user agent names a contact email.
+const UA = process.env.SOURCE_USER_AGENT || 'Public Benefit Ledger pensacolaatlas@proton.me';
 export const BROKEN_AFTER = 3; // consecutive failed runs before a source-broken issue
 export const STALE_DAYS = 8; // source-change issues older than this trigger the heartbeat issue
 const SITE_URL = 'https://public-benefit-ledger.vercel.app/';

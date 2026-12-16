@@ -20,7 +20,8 @@ except ImportError:
 
 ROOT = Path(__file__).resolve().parent.parent
 CACHE = ROOT / '.cache' / 'sources'
-UA = os.environ.get('SOURCE_USER_AGENT') or 'PublicBenefitLedger/0.1 (+https://github.com/johnsonadamc/public-benefit-ledger)'
+# sec.gov refuses requests unless the user agent names a contact email.
+UA = os.environ.get('SOURCE_USER_AGENT') or 'Public Benefit Ledger pensacolaatlas@proton.me'
 
 
 class TextExtractor(HTMLParser):
