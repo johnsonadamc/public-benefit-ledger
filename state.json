@@ -1,11 +1,21 @@
 {
   "edgar-anthropic": {
-    "last_checked": "2026-12-15",
-    "failures": 10,
-    "last_error": "HTTP 403"
+    "last_checked": "2026-12-16",
+    "failures": 0,
+    "last_ok": "2026-12-16",
+    "seen": [
+      "0001628280-26-075973",
+      "0001628280-26-074944",
+      "0001628280-26-074934",
+      "0001628280-26-074931",
+      "0001628280-26-074338",
+      "0001628280-26-072484",
+      "0001628280-26-068676",
+      "0001628280-26-067168"
+    ]
   },
   "anthropic-newsroom": {
-    "last_checked": "2026-12-15",
+    "last_checked": "2026-12-16",
     "failures": 0,
     "seen": [
       "/news/public-benefit-fund",
@@ -36,37 +46,46 @@
       "/news/cyber-verification-program",
       "/news/claude-frontier-academy",
       "/news/barclays-scales-claude",
-      "/news/risk-report-updates"
-    ]
+      "/news/risk-report-updates",
+      "/news/disrupting-deceptive-recruitment-russia",
+      "/news/policy-principles-embedded-evaluators"
+    ],
+    "last_ok": "2026-12-16"
   },
   "public-benefit-report-page": {
-    "last_checked": "2026-12-15",
+    "last_checked": "2026-12-16",
     "failures": 0,
-    "hash": "f559f87871fc0a7226e6aa323389f8f3214a4e1e558bc80ec0263d30bbec188b"
+    "hash": "f559f87871fc0a7226e6aa323389f8f3214a4e1e558bc80ec0263d30bbec188b",
+    "last_ok": "2026-12-16"
   },
   "public-benefit-report-pdf": {
-    "last_checked": "2026-12-15",
+    "last_checked": "2026-12-16",
     "failures": 0,
-    "hash": "1b3f5b38489a2f4245a584b62f3be8b05c04545acda0e23a87f73c611ac1ab8c"
+    "hash": "1b3f5b38489a2f4245a584b62f3be8b05c04545acda0e23a87f73c611ac1ab8c",
+    "last_ok": "2026-12-16"
   },
   "job-posting": {
-    "last_checked": "2026-12-15",
+    "last_checked": "2026-12-16",
     "failures": 0,
-    "hash": "31d4c18146e575188fdf4dc098aaf696979067a63eb201f8a5c6a697045bd120"
+    "hash": "e7f74749ac5dd0e0a3ecd3eec7b31cfe8283fab79423786634acf376474a0430",
+    "last_ok": "2026-12-16"
   },
   "src-anthropic-claude-corps": {
-    "last_checked": "2026-12-15",
+    "last_checked": "2026-12-16",
     "failures": 0,
-    "hash": "b614fcfde5c6487665a8e72ab2994ec4bc4423d269e0a88fd5915f2250a1c486"
+    "hash": "b614fcfde5c6487665a8e72ab2994ec4bc4423d269e0a88fd5915f2250a1c486",
+    "last_ok": "2026-12-16"
   },
   "src-anthropic-efrf-agenda": {
-    "last_checked": "2026-12-15",
+    "last_checked": "2026-12-16",
     "failures": 0,
-    "hash": "5d5db623c5683472ac7ae6b806313c0cc436bd438737a5217066920f77a8985a"
+    "hash": "5d5db623c5683472ac7ae6b806313c0cc436bd438737a5217066920f77a8985a",
+    "last_ok": "2026-12-16"
   },
   "src-anthropic-public-benefit-fund": {
-    "last_checked": "2026-12-15",
+    "last_checked": "2026-12-16",
     "failures": 0,
-    "hash": "179afb5fac324e94381e45cccc9a306b5d5f7b37cfbdfb28574f1e1575602569"
+    "hash": "179afb5fac324e94381e45cccc9a306b5d5f7b37cfbdfb28574f1e1575602569",
+    "last_ok": "2026-12-16"
   }
 }
