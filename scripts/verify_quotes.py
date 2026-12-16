@@ -117,6 +117,8 @@ def main():
         except Exception as e:
             report['unreachable'][sid] = str(e)
             print(f'UNREACHABLE  {sid}: {e}')
+            if os.environ.get('GITHUB_ACTIONS'):
+                print(f'::warning title=Source not reachable::{sid}: {e} (check its quotes by hand)')
 
     for phrase in args.context:
         n = normalize(phrase)
