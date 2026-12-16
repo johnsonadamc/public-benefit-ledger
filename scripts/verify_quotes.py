@@ -135,6 +135,11 @@ def main():
         else:
             report['missing'].append({'citation': c['id'], 'source': sid, 'quote': c['quote']})
             print(f'MISSING  {c["id"]} in {sid}: "{c["quote"]}"')
+            if os.environ.get('GITHUB_ACTIONS'):
+                # Shown on the pull request, so a missing quote is visible without opening the log.
+                t = texts[sid]
+                print(f'::error title=Quote not found::{c["id"]} not found in {sid} '
+                      f'(page text loaded: {len(t):,} chars, starting "{t[:160]}")')
 
     print(f"\n{report['found']} of {report['checked']} quotes found; "
           f"{len(report['missing'])} missing; {len(report['unreachable'])} sources unreachable.")
