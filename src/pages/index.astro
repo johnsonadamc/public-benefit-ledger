@@ -2,7 +2,8 @@
 import Base from '../layouts/Base.astro';
 import NotDisclosed from '../components/NotDisclosed.astro';
 import Cite from '../components/Cite.astro';
-import { ledger, formatDate, formatUsd, commitmentUrl, factUrl, docTypeLabel, lastChecked } from '../lib/data';
+import Freshness from '../components/Freshness.astro';
+import { ledger, formatDate, formatUsd, commitmentUrl, factUrl, docTypeLabel } from '../lib/data';
 
 const rows = ledger.commitments().map((c: any) => {
   const headline = ledger.current(c.id, c.headline_field);
@@ -27,7 +28,7 @@ const typeLabel: Record<string, string> = { equity: 'Equity', cash: 'Cash', prog
   <p class="lede">A record of the money and equity Anthropic has publicly committed to the public benefit, built only from its own announcements and SEC filings. Every figure links to the exact words that support it. Where something has not been made public, the ledger says so.</p>
 
   <div class="callout">
-    <p style="margin:0">This ledger records statements. It does not grade them. It compares only against what Anthropic itself said it would do, with both sides shown as dated facts. Records last checked {formatDate(lastChecked)}.</p>
+    <p style="margin:0">This ledger records statements. It does not grade them. It compares only against what Anthropic itself said it would do, with both sides shown as dated facts. <Freshness /></p>
   </div>
 
   <h2 id="company">Company commitments</h2>

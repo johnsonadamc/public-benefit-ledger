@@ -42,7 +42,14 @@ Every pull request runs:
 
 Alerts: a source that fails three days running opens a `source-broken` issue (sec.gov often refuses
 GitHub's servers, so expect one for it). On Mondays a heartbeat opens a `watcher-alert` issue if
-`source-change` issues sit open more than 8 days or the live site stops loading.
+`source-change` issues sit open more than 8 days, any source is still failing after three days, or the live
+site stops loading. It also opens an `expected-disclosure` issue for each entry in `watch/expected.yaml`
+whose look-after date has passed. On the first Monday of a month with nothing to report, it posts a
+self-closing `all-quiet` note, so silence from the watcher can be trusted.
+
+Freshness: every build copies the watcher's memory from the `watcher-state` branch, so the site shows
+"Sources last checked" (the latest daily check, as of that build) beside "Records last updated" (the
+latest review of the records), and names any source that could not be reached.
 
 ## Repository layout
 
@@ -53,7 +60,7 @@ data/context/    Real public statistics shown beside the demonstration as dated 
 schemas/         JSON Schema for each record kind
 lib/ledger.mjs   Loads records; all calculations (current facts, totals, stage eligibility, pro-rata)
 scripts/         Validation, quote checking, source watcher, post-build and accessibility checks
-watch/           Extra sources the watcher checks daily
+watch/           Extra sources the watcher checks daily, and disclosures Anthropic said are coming
 src/             The Astro site (pages, layout, components)
 tests/           node:test tests
 .claude/skills/  Instructions Claude follows to turn a changed source into a pull request

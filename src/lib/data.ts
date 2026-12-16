@@ -1,5 +1,7 @@
+import fs from 'node:fs';
 import path from 'node:path';
 import { Ledger, AI_EFFECT_LABELS, formatUsd, formatDate } from '../../lib/ledger.mjs';
+import { watchList, summarizeState } from '../../lib/watcher.mjs';
 
 export const ledger: any = Ledger.fromDir(path.resolve(process.cwd(), 'data'));
 export { AI_EFFECT_LABELS, formatUsd, formatDate };
@@ -13,6 +15,24 @@ export const SITE = {
 
 /** The most recent date any real-layer disclosure item was checked. */
 export const lastChecked: string = ledger.all('disclosure').map((d: any) => d.last_checked).sort().pop();
+
+/** The most recent date a person reviewed the records: a disclosure item checked or a source retrieved. */
+export const recordsUpdated: string = [
+  ...ledger.all('disclosure').filter((d: any) => d.layer === 'real').map((d: any) => d.last_checked),
+  ...ledger.all('source').filter((s: any) => s.layer === 'real').map((s: any) => s.retrieved_at),
+].filter(Boolean).sort().pop();
+
+/**
+ * What the daily source watcher last recorded, copied in at build time by
+ * scripts/fetch-watcher-state.mjs. Null when that copy was not available.
+ */
+function readWatcher() {
+  const p = path.resolve(process.cwd(), '.cache/watcher-state.json');
+  if (!fs.existsSync(p)) return null;
+  const titles = Object.fromEntries(watchList(process.cwd()).map((s: any) => [s.id, s.title]));
+  return summarizeState(JSON.parse(fs.readFileSync(p, 'utf8')), titles);
+}
+export const watcher: { lastChecked: string | null; unreachable: any[] } | null = readWatcher();
 
 export const base = (p: string) => (p.startsWith('/') ? p : `/${p}`);
 export const factUrl = (id: string) => `/facts/${id}/`;
