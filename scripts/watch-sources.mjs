@@ -100,7 +100,10 @@ export function compare(source, prev = {}, result, today) {
   state.failures = 0;
   state.last_ok = today;
   delete state.last_error;
-  const first = prev.seen === undefined && prev.hash === undefined;
+  // A source the watcher has tracked but never loaded (every earlier check failed) is not new:
+  // for EDGAR, list everything on its first successful load rather than silently baselining it.
+  const neverLoaded = prev.last_checked !== undefined && prev.last_ok === undefined;
+  const first = prev.seen === undefined && prev.hash === undefined && !(source.kind === 'edgar' && neverLoaded);
 
   if (source.kind === 'edgar' || source.kind === 'index') {
     const seen = new Set(prev.seen ?? []);

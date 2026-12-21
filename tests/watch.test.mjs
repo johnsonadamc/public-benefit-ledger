@@ -50,6 +50,15 @@ test('an index opens an issue only for links not seen before', () => {
   assert.doesNotMatch(r.issue.body, /news\/a\b/);
 });
 
+test('EDGAR filings are listed when the source first loads after only failed checks', () => {
+  const edgar = { id: 'e', kind: 'edgar', title: 'SEC filings', url: 'https://data.sec.gov/x.json', cik: '0002130357' };
+  const items = [{ accession: '0001-26-000009', form: '8-K', date: '2026-11-25', doc: 'a.htm', description: '' }];
+  assert.equal(compare(edgar, {}, { ok: true, items }, today).issue, null, 'a brand-new source still records a baseline');
+  const r = compare(edgar, { last_checked: '2026-12-05', failures: 10, last_error: 'HTTP 403' }, { ok: true, items }, today);
+  assert.match(r.issue.body, /8-K filed 2026-11-25/);
+  assert.deepEqual(r.state.seen, ['0001-26-000009']);
+});
+
 test('a source-broken issue opens once, on the third failure in a row, and success resets the count', () => {
   let prev = {};
   const issues = [];
