@@ -1,8 +1,8 @@
 {
   "edgar-anthropic": {
-    "last_checked": "2026-12-20",
+    "last_checked": "2026-12-21",
     "failures": 0,
-    "last_ok": "2026-12-20",
+    "last_ok": "2026-12-21",
     "seen": [
       "0001628280-26-075973",
       "0001628280-26-074944",
@@ -15,7 +15,7 @@
     ]
   },
   "anthropic-newsroom": {
-    "last_checked": "2026-12-20",
+    "last_checked": "2026-12-21",
     "failures": 0,
     "seen": [
       "/news/public-benefit-fund",
@@ -50,44 +50,45 @@
       "/news/disrupting-deceptive-recruitment-russia",
       "/news/policy-principles-embedded-evaluators",
       "/news/model-hardware-standard-arm",
-      "/news/expanding-safeguards-ai-research"
+      "/news/expanding-safeguards-ai-research",
+      "/news/updating-claudes-constitution"
     ],
-    "last_ok": "2026-12-20"
+    "last_ok": "2026-12-21"
   },
   "public-benefit-report-page": {
-    "last_checked": "2026-12-20",
+    "last_checked": "2026-12-21",
     "failures": 0,
     "hash": "f559f87871fc0a7226e6aa323389f8f3214a4e1e558bc80ec0263d30bbec188b",
-    "last_ok": "2026-12-20"
+    "last_ok": "2026-12-21"
   },
   "public-benefit-report-pdf": {
-    "last_checked": "2026-12-20",
+    "last_checked": "2026-12-21",
     "failures": 0,
     "hash": "1b3f5b38489a2f4245a584b62f3be8b05c04545acda0e23a87f73c611ac1ab8c",
-    "last_ok": "2026-12-20"
+    "last_ok": "2026-12-21"
   },
   "job-posting": {
-    "last_checked": "2026-12-20",
+    "last_checked": "2026-12-21",
     "failures": 0,
-    "hash": "585d9ce03300b6e96c74376f1afb5543ec5c75b9df03b32fd65b5921b2549dde",
-    "last_ok": "2026-12-20"
+    "hash": "8c0ae94c3b4764df3021a0e18a349e1b214c0c5589968b7c2e12145961681341",
+    "last_ok": "2026-12-21"
   },
   "src-anthropic-claude-corps": {
-    "last_checked": "2026-12-20",
+    "last_checked": "2026-12-21",
     "failures": 0,
     "hash": "b614fcfde5c6487665a8e72ab2994ec4bc4423d269e0a88fd5915f2250a1c486",
-    "last_ok": "2026-12-20"
+    "last_ok": "2026-12-21"
   },
   "src-anthropic-efrf-agenda": {
-    "last_checked": "2026-12-20",
+    "last_checked": "2026-12-21",
     "failures": 0,
     "hash": "5d5db623c5683472ac7ae6b806313c0cc436bd438737a5217066920f77a8985a",
-    "last_ok": "2026-12-20"
+    "last_ok": "2026-12-21"
   },
   "src-anthropic-public-benefit-fund": {
-    "last_checked": "2026-12-20",
+    "last_checked": "2026-12-21",
     "failures": 0,
     "hash": "179afb5fac324e94381e45cccc9a306b5d5f7b37cfbdfb28574f1e1575602569",
-    "last_ok": "2026-12-20"
+    "last_ok": "2026-12-21"
   }
 }
