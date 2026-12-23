@@ -7,7 +7,7 @@ Department
 Select...
 Office
 Select...
-730 jobs
+737 jobs
 AI Research & Engineering
 Job
 Anthropic Fellows Program, AI Safety & Security
@@ -36,8 +36,6 @@ Head of Laboratory Facilities
 San Francisco, CA
 Life Sciences Operator, External Research
 San Francisco, CA
-Machine Learning Infrastructure Engineer, Safeguards Research
-San Francisco, CA | New York City, NY
 ML/Research Engineer, Safeguards
 San Francisco, CA | New York City, NY
 Performance Engineer
@@ -110,6 +108,8 @@ Research Engineer, Visual Safety
 New York City, NY; San Francisco, CA; Seattle, WA
 Research Operations, External Artifacts
 Remote-Friendly, United States
+Research Operations Lead, Biology
+Boston, MA
 1
 2
 3
